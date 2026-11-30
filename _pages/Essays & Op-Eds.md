@@ -132,6 +132,18 @@ ESSAYS
   mix-blend-mode: multiply;
 }
 
+/* Marca de fuente en TEXTO (para revistas sin logo usable) */
+.essay .essay-link .essay-logo-text {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: inherit;
+  opacity: 0.55;
+  flex-shrink: 0;
+}
+
 .essay .essay-link:hover {
   opacity: 1;
   text-decoration: underline;
@@ -172,6 +184,10 @@ ESSAYS
   .essay .essay-link .essay-logo {
     height: 13px;
   }
+
+  .essay .essay-link .essay-logo-text {
+    font-size: 0.56rem;
+  }
 }
 </style>
 
@@ -180,7 +196,7 @@ ESSAYS
   <h2>Signal Transmission</h2>
   <h1><span class="am-welcome">Political Economy · Social Theory · Individual Liberty</span><span class="am-main-title">Essays &amp; Op-Eds</span></h1>
   <p>Analytical essays and opinion pieces addressing contemporary economic policy and institutional reform — selected writing beyond formal academic publications.</p>
-<span class="am-depth">05 Published · Mises Institute — Mises Wire · Revista de Abogacía</span>
+  <span class="am-depth">05 Published · Mises Institute — Mises Wire · Revista de Abogacía</span>
 </header>
 
 <div class="essay-grid">
@@ -257,23 +273,23 @@ ESSAYS
     </a>
   </article>
 
- <article class="essay">
-  <div class="essay-top">
-    <span class="essay-number">05</span>
-    <p class="category">International Law · Human Rights</p>
-  </div>
+  <article class="essay">
+    <div class="essay-top">
+      <span class="essay-number">05</span>
+      <p class="category">International Law · Human Rights</p>
+    </div>
 
-  <h3>Genocide and Dolus Specialis: The Case of Israel under International Law</h3>
+    <h3>Genocide and Dolus Specialis: The Case of Israel under International Law</h3>
 
-  <p class="publication">Jonathan Simon P. · Revista de Abogacía</p>
+    <p class="publication">Jonathan Simon P. · Revista de Abogacía</p>
 
-  <p class="description">A legal analysis of genocide as defined by the 1948 Genocide Convention and the doctrine of dolus specialis — the specific intent to destroy — applied to Israel's military conduct in Gaza. Published in Spanish; also examines avenues for strengthening the enforcement of international human rights law.</p>
+    <p class="description">A legal analysis of genocide as defined by the 1948 Genocide Convention and the doctrine of dolus specialis — the specific intent to destroy — applied to Israel's military conduct in Gaza. Published in Spanish; also examines avenues for strengthening the enforcement of international human rights law.</p>
 
-  <a class="essay-link" href="https://www.revistaabogacia.com/genocidio-y-dolus-specialis-el-caso-de-israel-en-el-derecho-internacional/" target="_blank" rel="noopener noreferrer">
-    <span>Read original essay ↗</span>
-    <span class="essay-logo-text">Revista de Abogacía</span>
-  </a>
-</article>
+    <a class="essay-link" href="https://www.revistaabogacia.com/genocidio-y-dolus-specialis-el-caso-de-israel-en-el-derecho-internacional/" target="_blank" rel="noopener noreferrer">
+      <span>Read original essay ↗</span>
+      <span class="essay-logo-text">Revista de Abogacía</span>
+    </a>
+  </article>
 
 </div>
 
