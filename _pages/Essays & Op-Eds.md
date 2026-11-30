@@ -257,6 +257,24 @@ ESSAYS
     </a>
   </article>
 
+  <article class="essay">
+  <div class="essay-top">
+    <span class="essay-number">05</span>
+    <p class="category">International Law · Human Rights</p>
+  </div>
+
+  <h3>Genocide and Dolus Specialis: The Case of Israel under International Law</h3>
+
+  <p class="publication">Jonathan Simon P. · Revista de Abogacía</p>
+
+  <p class="description">A legal analysis of genocide as defined by the 1948 Genocide Convention and the doctrine of dolus specialis — the specific intent to destroy — applied to Israel's military conduct in Gaza. Published in Spanish; also examines avenues for strengthening the enforcement of international human rights law.</p>
+
+  <a class="essay-link" href="https://www.revistaabogacia.com/genocidio-y-dolus-specialis-el-caso-de-israel-en-el-derecho-internacional/" target="_blank" rel="noopener noreferrer">
+    <span>Read original essay ↗</span>
+    <img class="essay-logo" src="/assets/img/logo-revista-abogacia.png" alt="Revista de Abogacía" loading="lazy">
+  </a>
+</article>
+
 </div>
 
 <p class="essays-note">Selected writing beyond formal academic publications.</p>
