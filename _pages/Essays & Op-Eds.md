@@ -257,7 +257,7 @@ ESSAYS
     </a>
   </article>
 
-  <article class="essay">
+ <article class="essay">
   <div class="essay-top">
     <span class="essay-number">05</span>
     <p class="category">International Law · Human Rights</p>
@@ -271,7 +271,7 @@ ESSAYS
 
   <a class="essay-link" href="https://www.revistaabogacia.com/genocidio-y-dolus-specialis-el-caso-de-israel-en-el-derecho-internacional/" target="_blank" rel="noopener noreferrer">
     <span>Read original essay ↗</span>
-    <img class="essay-logo" src="/assets/img/logo-revista-abogacia.png" alt="Revista de Abogacía" loading="lazy">
+    <span class="essay-logo-text">Revista de Abogacía</span>
   </a>
 </article>
 
