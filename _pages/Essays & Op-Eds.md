@@ -180,7 +180,7 @@ ESSAYS
   <h2>Signal Transmission</h2>
   <h1><span class="am-welcome">Political Economy · Social Theory · Individual Liberty</span><span class="am-main-title">Essays &amp; Op-Eds</span></h1>
   <p>Analytical essays and opinion pieces addressing contemporary economic policy and institutional reform — selected writing beyond formal academic publications.</p>
-  <span class="am-depth">04 Published · Mises Institute — Mises Wire</span>
+<span class="am-depth">05 Published · Mises Institute — Mises Wire · Revista de Abogacía</span>
 </header>
 
 <div class="essay-grid">
