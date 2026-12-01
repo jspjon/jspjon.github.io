@@ -71,25 +71,32 @@ html[data-theme="dark"] .cv-page,body[data-theme="dark"] .cv-page{--line:#3b3529
 .cv-generated li{padding:17px 0;border-bottom:1px solid var(--line);font-size:.75rem;line-height:1.9}
 .cv-generated li:last-child{border-bottom:0}
 
-/* SECTION 07 — CERTIFICATION LEDGER */
-.cl-wrap{--cl-line:var(--line);--cl-muted:var(--muted);--cl-accent:var(--accent);--cl-text:var(--text);font-family:"JetBrains Mono",monospace}
-.cl-summary{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 26px}
-.cl-summary span{font-size:.58rem;letter-spacing:.22em;text-transform:uppercase;color:var(--cl-accent);padding:5px 12px;border:1px solid var(--cl-line);background:rgba(154,141,120,.05)}
-.cl-inst{margin-bottom:26px}
-.cl-inst:last-child{margin-bottom:0}
-.cl-head{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 16px;margin-bottom:12px;border:1px solid var(--cl-line)}
-.cl-head-info{flex:1;min-width:0}
-.cl-head-info h3{margin:0 0 3px;font-family:"JetBrains Mono",monospace;font-size:1rem;line-height:1.6;font-weight:600;color:var(--cl-text)}
-.cl-meta{margin:0;font-size:.68rem;line-height:1.6;color:var(--cl-muted);letter-spacing:.06em}
-.cl-count{flex-shrink:0;font-size:.58rem;letter-spacing:.18em;text-transform:uppercase;color:var(--cl-accent);padding:4px 10px;border:1px solid var(--cl-line);background:rgba(154,141,120,.05);white-space:nowrap}
-.cl-courses{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.cl-course{display:flex;align-items:flex-start;gap:12px;padding:12px 14px;border:1px solid var(--cl-line);transition:border-color .25s ease,background .25s ease,transform .25s ease}
-.cl-course:hover{border-color:var(--cl-accent);background:rgba(154,141,120,.05);transform:translateX(6px)}
-.cl-no{flex-shrink:0;font-size:.6rem;font-weight:700;letter-spacing:.1em;color:var(--cl-accent);font-variant-numeric:tabular-nums;padding-top:2px}
-.cl-body{min-width:0}
-.cl-course-name{display:block;font-size:.72rem;line-height:1.7;color:var(--cl-text)}
-.cl-course-type{display:block;margin-top:2px;font-size:.55rem;letter-spacing:.14em;text-transform:uppercase;color:var(--cl-muted)}
-@media (max-width:768px){.cl-courses{grid-template-columns:1fr}.cl-head{flex-direction:column;align-items:flex-start;gap:8px}}
+/* SECTION 07 — CERTIFICATION ARCHIVE (buscador + filtros) */
+.ca-chips{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 0}
+.ca-chips span{font-size:.58rem;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);padding:5px 12px;border:1px solid var(--line);background:rgba(154,141,120,.05)}
+.ca-controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:20px}
+.ca-search{flex:1 1 240px;font-family:inherit;font-size:.68rem;letter-spacing:.04em;color:var(--text);background:transparent;border:1px solid var(--line);padding:9px 12px;border-radius:3px}
+.ca-search:focus{outline:none;border-color:var(--accent)}
+.ca-chip{font-family:inherit;font-size:.55rem;letter-spacing:.14em;text-transform:uppercase;padding:7px 11px;background:transparent;color:var(--muted);border:1px solid var(--line);border-radius:3px;cursor:pointer;transition:all .2s}
+.ca-chip.active{color:var(--accent);border-color:var(--accent);background:rgba(154,141,120,.07)}
+.ca-count{font-size:.58rem;letter-spacing:.14em;color:var(--muted);margin-left:auto;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ca-tbl-wrap{overflow-x:auto;margin-top:14px}
+.ca-tbl{width:100%;border-collapse:collapse}
+.ca-tbl thead th{font-size:.52rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);font-weight:500;text-align:left;padding:0 12px 9px;border-bottom:1px solid var(--text)}
+.ca-tbl td{padding:8px 12px;border-bottom:1px solid var(--line);font-size:.7rem}
+.ca-tbl tbody tr{transition:background .15s,box-shadow .15s}
+.ca-tbl tbody tr:hover{background:rgba(154,141,120,.05);box-shadow:inset 2px 0 0 var(--accent)}
+.ca-no{font-size:.62rem;font-weight:700;letter-spacing:.08em;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.ca-rg{font-size:.55rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.ca-ins{font-size:.66rem;color:var(--muted);white-space:nowrap}
+.ca-tp{display:inline-block;font-size:.52rem;letter-spacing:.16em;text-transform:uppercase;padding:3px 8px;white-space:nowrap;border-radius:2px}
+.ca-tp-diploma{color:var(--accent);border:1px solid var(--accent);background:rgba(154,141,120,.08)}
+.ca-tp-course{color:var(--muted);border:1px solid var(--line)}
+.ca-tp-sim{color:var(--accent);border:1px dashed var(--accent)}
+.ca-pn{font-size:.72rem}
+.ca-ps{display:block;font-size:.56rem;letter-spacing:.06em;color:var(--muted);margin-top:2px}
+.ca-empty td{text-align:center;color:var(--muted);padding:22px;font-size:.68rem}
+@media (max-width:640px){.ca-ins{display:none}}
 
 /* SECTION 10 — CV ON REQUEST */
 .cv-btn{display:inline-block;font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;padding:10px 14px;border:1px solid var(--line);color:var(--muted);text-decoration:none;transition:all .25s ease}
@@ -338,175 +345,105 @@ html[data-theme="dark"] .cv-page,body[data-theme="dark"] .cv-page{--line:#3b3529
   <section class="cv-section">
     <h2 class="cv-heading"><span class="cv-number">07</span> Diplomas, Courses &amp; Certifications</h2>
 
-    <div class="cl-wrap">
-
-      <div class="cl-summary">
-        <span>39 Programs</span>
-        <span>10 Institutions</span>
-        <span>Worldwide</span>
-        <span>Archive Operational</span>
-      </div>
-
-      <div class="cl-inst">
-        <div class="cl-head">
-          <div class="cl-head-info">
-            <h3>Forage</h3>
-            <p class="cl-meta">Online Platform · Global</p>
-          </div>
-          <span class="cl-count">6 Simulations</span>
-        </div>
-        <div class="cl-courses">
-          <div class="cl-course"><span class="cl-no">C.01</span><div class="cl-body"><span class="cl-course-name">Investment Banking Job Simulation</span><span class="cl-course-type">JPMorganChase</span></div></div>
-          <div class="cl-course"><span class="cl-no">C.02</span><div class="cl-body"><span class="cl-course-name">Tax Job Simulation</span><span class="cl-course-type">PwC US</span></div></div>
-          <div class="cl-course"><span class="cl-no">C.03</span><div class="cl-body"><span class="cl-course-name">Litigation Job Simulation</span><span class="cl-course-type">Morrison Foerster</span></div></div>
-          <div class="cl-course"><span class="cl-no">C.04</span><div class="cl-body"><span class="cl-course-name">UK Law 101 Job Simulation</span><span class="cl-course-type">BCLP</span></div></div>
-          <div class="cl-course"><span class="cl-no">C.05</span><div class="cl-body"><span class="cl-course-name">US Capital Markets Job Simulation</span><span class="cl-course-type">Freshfields</span></div></div>
-          <div class="cl-course"><span class="cl-no">C.06</span><div class="cl-body"><span class="cl-course-name">Alternative Dispute Resolution Job Simulation</span><span class="cl-course-type">CIArb — Chartered Institute of Arbitrators</span></div></div>
-        </div>
-      </div>
-
-      <div class="cl-inst">
-        <div class="cl-head">
-          <div class="cl-head-info">
-            <h3>Hunt ADR</h3>
-            <p class="cl-meta">Alternative Dispute Resolution Provider · United Kingdom</p>
-          </div>
-          <span class="cl-count">2 Courses</span>
-        </div>
-        <div class="cl-courses">
-          <div class="cl-course"><span class="cl-no">C.07</span><div class="cl-body"><span class="cl-course-name">All About Arbitration</span><span class="cl-course-type">Course</span></div></div>
-          <div class="cl-course"><span class="cl-no">C.08</span><div class="cl-body"><span class="cl-course-name">All About Mediation</span><span class="cl-course-type">Course</span></div></div>
-        </div>
-      </div>
-
-      <div class="cl-inst">
-        <div class="cl-head">
-          <div class="cl-head-info">
-            <h3>The World Bank Group</h3>
-            <p class="cl-meta">International Organization · Washington, D.C.</p>
-          </div>
-          <span class="cl-count">5 Courses</span>
-        </div>
-        <div class="cl-courses">
-          <div class="cl-course"><span class="cl-no">C.09</span><div class="cl-body"><span class="cl-course-name">Introduction to Behavioral Science in Public Policy</span><span class="cl-course-type">Course</span></div></div>
-          <div class="cl-course"><span class="cl-no">C.10</span><div class="cl-body"><span class="cl-course-name">Documenting Development Data Using Metadata Standards</span><span class="cl-course-type">Course</span></div></div>
-          <div class="cl-course"><span class="cl-no">C.11</span><div class="cl-body"><span class="cl-course-name">Understanding Citizen Data for Better Decision-Making</span><span class="cl-course-type">Course</span></div></div>
-          <div class="cl-course"><span class="cl-no">C.12</span><div class="cl-body"><span class="cl-course-name">Manage Successful Field Research</span><span class="cl-course-type">Course</span></div></div>
-          <div class="cl-course"><span class="cl-no">C.13</span><div class="cl-body"><span class="cl-course-name">Behavioral Diagnostics for Public Policy</span><span class="cl-course-type">Course</span></div></div>
-        </div>
-      </div>
-
-      <div class="cl-inst">
-        <div class="cl-head">
-          <div class="cl-head-info">
-            <h3>National Human Rights Commission (CNDH)</h3>
-            <p class="cl-meta">Government Agency · Mexico</p>
-          </div>
-          <span class="cl-count">1 Course</span>
-        </div>
-        <div class="cl-courses">
-          <div class="cl-course"><span class="cl-no">C.14</span><div class="cl-body"><span class="cl-course-name">Freedom of Expression</span><span class="cl-course-type">Course</span></div></div>
-        </div>
-      </div>
-
-      <div class="cl-inst">
-        <div class="cl-head">
-          <div class="cl-head-info">
-            <h3>CONDUSEF</h3>
-            <p class="cl-meta">National Commission for the Protection of Financial Services Users · Mexico</p>
-          </div>
-          <span class="cl-count">2 Diplomas</span>
-        </div>
-        <div class="cl-courses">
-          <div class="cl-course"><span class="cl-no">C.15</span><div class="cl-body"><span class="cl-course-name">Diploma in Financial Education</span><span class="cl-course-type">Diploma</span></div></div>
-          <div class="cl-course"><span class="cl-no">C.16</span><div class="cl-body"><span class="cl-course-name">Diploma in Insurance</span><span class="cl-course-type">Diploma</span></div></div>
-        </div>
-      </div>
-
-      <div class="cl-inst">
-        <div class="cl-head">
-          <div class="cl-head-info">
-            <h3>Supreme Court of Justice of the Nation (SCJN)</h3>
-            <p class="cl-meta">Supreme Court · Mexico</p>
-          </div>
-          <span class="cl-count">1 Diploma</span>
-        </div>
-        <div class="cl-courses">
-          <div class="cl-course"><span class="cl-no">C.17</span><div class="cl-body"><span class="cl-course-name">Diploma in Amparo Law</span><span class="cl-course-type">Diploma</span></div></div>
-        </div>
-      </div>
-
-      <div class="cl-inst">
-        <div class="cl-head">
-          <div class="cl-head-info">
-            <h3>Electoral Judicial School — Federal Electoral Tribunal (TEPJF)</h3>
-            <p class="cl-meta">Electoral Judicial Branch · Mexico</p>
-          </div>
-          <span class="cl-count">1 Diploma</span>
-        </div>
-        <div class="cl-courses">
-          <div class="cl-course"><span class="cl-no">C.18</span><div class="cl-body"><span class="cl-course-name">Diploma in Legal Epistemology</span><span class="cl-course-type">Diploma</span></div></div>
-        </div>
-      </div>
-
-      <div class="cl-inst">
-        <div class="cl-head">
-          <div class="cl-head-info">
-            <h3>CAF — Development Bank of Latin America and the Caribbean</h3>
-            <p class="cl-meta">Multilateral Development Bank · Latin America</p>
-          </div>
-          <span class="cl-count">4 Courses</span>
-        </div>
-        <div class="cl-courses">
-          <div class="cl-course"><span class="cl-no">C.19</span><div class="cl-body"><span class="cl-course-name">Macroeconomics I (2nd Edition)</span><span class="cl-course-type">Course</span></div></div>
-          <div class="cl-course"><span class="cl-no">C.20</span><div class="cl-body"><span class="cl-course-name">Monetary Economics (2nd Edition)</span><span class="cl-course-type">Course</span></div></div>
-          <div class="cl-course"><span class="cl-no">C.21</span><div class="cl-body"><span class="cl-course-name">Economic Growth (2nd Edition)</span><span class="cl-course-type">Course</span></div></div>
-          <div class="cl-course"><span class="cl-no">C.22</span><div class="cl-body"><span class="cl-course-name">Dynamic Macroeconomics (2nd Edition)</span><span class="cl-course-type">Course</span></div></div>
-        </div>
-      </div>
-
-      <div class="cl-inst">
-        <div class="cl-head">
-          <div class="cl-head-info">
-            <h3>University of Urbino "Carlo Bo"</h3>
-            <p class="cl-meta">Public University · Urbino, Italy</p>
-          </div>
-          <span class="cl-count">6 Courses</span>
-        </div>
-        <div class="cl-courses">
-          <div class="cl-course"><span class="cl-no">C.23</span><div class="cl-body"><span class="cl-course-name">The Rise of Artificial Intelligence</span><span class="cl-course-type">Course</span></div></div>
-          <div class="cl-course"><span class="cl-no">C.24</span><div class="cl-body"><span class="cl-course-name">Artificial Intelligence</span><span class="cl-course-type">Course</span></div></div>
-          <div class="cl-course"><span class="cl-no">C.25</span><div class="cl-body"><span class="cl-course-name">What Is Sustainability</span><span class="cl-course-type">Course</span></div></div>
-          <div class="cl-course"><span class="cl-no">C.26</span><div class="cl-body"><span class="cl-course-name">Money and Payments</span><span class="cl-course-type">Course</span></div></div>
-          <div class="cl-course"><span class="cl-no">C.27</span><div class="cl-body"><span class="cl-course-name">English4U2</span><span class="cl-course-type">Course</span></div></div>
-          <div class="cl-course"><span class="cl-no">C.28</span><div class="cl-body"><span class="cl-course-name">Digital Human (Human in the Digital Age)</span><span class="cl-course-type">Course</span></div></div>
-        </div>
-      </div>
-
-      <div class="cl-inst">
-        <div class="cl-head">
-          <div class="cl-head-info">
-            <h3>University of Naples Federico II — Federica Web Learning</h3>
-            <p class="cl-meta">Public University · Naples, Italy</p>
-          </div>
-          <span class="cl-count">11 Courses</span>
-        </div>
-        <div class="cl-courses">
-          <div class="cl-course"><span class="cl-no">C.29</span><div class="cl-body"><span class="cl-course-name">Macroeconomics</span><span class="cl-course-type">Course</span></div></div>
-          <div class="cl-course"><span class="cl-no">C.30</span><div class="cl-body"><span class="cl-course-name">Heterogeneous Agent Models in Macroeconomics</span><span class="cl-course-type">Course</span></div></div>
-          <div class="cl-course"><span class="cl-no">C.31</span><div class="cl-body"><span class="cl-course-name">Mathematical Methods for Economics</span><span class="cl-course-type">Course</span></div></div>
-          <div class="cl-course"><span class="cl-no">C.32</span><div class="cl-body"><span class="cl-course-name">Financial Intermediation</span><span class="cl-course-type">Course</span></div></div>
-          <div class="cl-course"><span class="cl-no">C.33</span><div class="cl-body"><span class="cl-course-name">Business English</span><span class="cl-course-type">Course</span></div></div>
-          <div class="cl-course"><span class="cl-no">C.34</span><div class="cl-body"><span class="cl-course-name">Tax Law</span><span class="cl-course-type">Course</span></div></div>
-          <div class="cl-course"><span class="cl-no">C.35</span><div class="cl-body"><span class="cl-course-name">Python Programming</span><span class="cl-course-type">Course</span></div></div>
-          <div class="cl-course"><span class="cl-no">C.36</span><div class="cl-body"><span class="cl-course-name">International Cyber Law</span><span class="cl-course-type">Course</span></div></div>
-          <div class="cl-course"><span class="cl-no">C.37</span><div class="cl-body"><span class="cl-course-name">Human Rights: Global and Local Protection</span><span class="cl-course-type">Course</span></div></div>
-          <div class="cl-course"><span class="cl-no">C.38</span><div class="cl-body"><span class="cl-course-name">Global Economic Strategies and Economic Intelligence</span><span class="cl-course-type">Course</span></div></div>
-          <div class="cl-course"><span class="cl-no">C.39</span><div class="cl-body"><span class="cl-course-name">Corporate Governance</span><span class="cl-course-type">Course</span></div></div>
-        </div>
-      </div>
-
+    <div class="ca-chips">
+      <span>42 Programs</span>
+      <span>4 Diplomas</span>
+      <span>32 Courses</span>
+      <span>6 Simulations</span>
+      <span>10 Institutions</span>
+      <span>Worldwide</span>
+      <span>Archive Operational</span>
     </div>
+
+    <div class="ca-controls">
+      <input class="ca-search" id="ca-q" type="text" placeholder="Buscar programa, institución, país…">
+      <button class="ca-chip active" data-f="All">All</button>
+      <button class="ca-chip" data-f="Diploma">Diploma</button>
+      <button class="ca-chip" data-f="Course">Course</button>
+      <button class="ca-chip" data-f="Simulation">Simulation</button>
+      <span class="ca-count" id="ca-count">42 / 42</span>
+    </div>
+
+    <div class="ca-tbl-wrap">
+      <table class="ca-tbl">
+        <thead><tr><th>No.</th><th>Program</th><th>Institution</th><th>Type</th><th>Region</th></tr></thead>
+        <tbody id="ca-b"></tbody>
+      </table>
+    </div>
+
+    <script>
+    var CA_DATA=[
+    {n:"C.01",t:"Investment Banking Job Simulation",i:"Forage",type:"Simulation",p:"JPMorganChase",r:"Global"},
+    {n:"C.02",t:"Tax Job Simulation",i:"Forage",type:"Simulation",p:"PwC US",r:"Global"},
+    {n:"C.03",t:"Litigation Job Simulation",i:"Forage",type:"Simulation",p:"Morrison Foerster",r:"Global"},
+    {n:"C.04",t:"UK Law 101 Job Simulation",i:"Forage",type:"Simulation",p:"BCLP",r:"Global"},
+    {n:"C.05",t:"US Capital Markets Job Simulation",i:"Forage",type:"Simulation",p:"Freshfields",r:"Global"},
+    {n:"C.06",t:"Alternative Dispute Resolution Job Simulation",i:"Forage",type:"Simulation",p:"CIArb — Chartered Institute of Arbitrators",r:"Global"},
+    {n:"C.07",t:"All About Arbitration",i:"Hunt ADR",type:"Course",r:"United Kingdom"},
+    {n:"C.08",t:"All About Mediation",i:"Hunt ADR",type:"Course",r:"United Kingdom"},
+    {n:"C.09",t:"Introduction to Behavioral Science in Public Policy",i:"World Bank Group",type:"Course",r:"Washington, D.C."},
+    {n:"C.10",t:"Documenting Development Data Using Metadata Standards",i:"World Bank Group",type:"Course",r:"Washington, D.C."},
+    {n:"C.11",t:"Understanding Citizen Data for Better Decision-Making",i:"World Bank Group",type:"Course",r:"Washington, D.C."},
+    {n:"C.12",t:"Manage Successful Field Research",i:"World Bank Group",type:"Course",r:"Washington, D.C."},
+    {n:"C.13",t:"Behavioral Diagnostics for Public Policy",i:"World Bank Group",type:"Course",r:"Washington, D.C."},
+    {n:"C.14",t:"Freedom of Expression",i:"CNDH",type:"Course",r:"Mexico"},
+    {n:"C.15",t:"Diploma in Financial Education",i:"CONDUSEF",type:"Diploma",r:"Mexico"},
+    {n:"C.16",t:"Diploma in Insurance",i:"CONDUSEF",type:"Diploma",r:"Mexico"},
+    {n:"C.17",t:"Diploma in Amparo Law",i:"SCJN",type:"Diploma",r:"Mexico"},
+    {n:"C.18",t:"Diploma in Legal Epistemology",i:"TEPJF",type:"Diploma",r:"Mexico"},
+    {n:"C.19",t:"Macroeconomics I (2nd Edition)",i:"CAF",type:"Course",r:"Latin America"},
+    {n:"C.20",t:"Monetary Economics (2nd Edition)",i:"CAF",type:"Course",r:"Latin America"},
+    {n:"C.21",t:"Economic Growth (2nd Edition)",i:"CAF",type:"Course",r:"Latin America"},
+    {n:"C.22",t:"Dynamic Macroeconomics (2nd Edition)",i:"CAF",type:"Course",r:"Latin America"},
+    {n:"C.23",t:"Introduction to Impact Evaluation for Public Management (2nd Edition)",i:"CAF",type:"Course",r:"Latin America"},
+    {n:"C.24",t:"Finance I: Financial Economics (2nd Edition)",i:"CAF",type:"Course",r:"Latin America"},
+    {n:"C.25",t:"Environmental and Social Risk Management for Financial Institutions (2nd Edition)",i:"CAF",type:"Course",r:"Latin America"},
+    {n:"C.26",t:"The Rise of Artificial Intelligence",i:'Urbino "Carlo Bo"',type:"Course",r:"Italy"},
+    {n:"C.27",t:"Artificial Intelligence",i:'Urbino "Carlo Bo"',type:"Course",r:"Italy"},
+    {n:"C.28",t:"What Is Sustainability",i:'Urbino "Carlo Bo"',type:"Course",r:"Italy"},
+    {n:"C.29",t:"Money and Payments",i:'Urbino "Carlo Bo"',type:"Course",r:"Italy"},
+    {n:"C.30",t:"English4U2",i:'Urbino "Carlo Bo"',type:"Course",r:"Italy"},
+    {n:"C.31",t:"Digital Human (Human in the Digital Age)",i:'Urbino "Carlo Bo"',type:"Course",r:"Italy"},
+    {n:"C.32",t:"Macroeconomics",i:"Naples Federico II",type:"Course",r:"Italy"},
+    {n:"C.33",t:"Heterogeneous Agent Models in Macroeconomics",i:"Naples Federico II",type:"Course",r:"Italy"},
+    {n:"C.34",t:"Mathematical Methods for Economics",i:"Naples Federico II",type:"Course",r:"Italy"},
+    {n:"C.35",t:"Financial Intermediation",i:"Naples Federico II",type:"Course",r:"Italy"},
+    {n:"C.36",t:"Business English",i:"Naples Federico II",type:"Course",r:"Italy"},
+    {n:"C.37",t:"Tax Law",i:"Naples Federico II",type:"Course",r:"Italy"},
+    {n:"C.38",t:"Python Programming",i:"Naples Federico II",type:"Course",r:"Italy"},
+    {n:"C.39",t:"International Cyber Law",i:"Naples Federico II",type:"Course",r:"Italy"},
+    {n:"C.40",t:"Human Rights: Global and Local Protection",i:"Naples Federico II",type:"Course",r:"Italy"},
+    {n:"C.41",t:"Global Economic Strategies and Economic Intelligence",i:"Naples Federico II",type:"Course",r:"Italy"},
+    {n:"C.42",t:"Corporate Governance",i:"Naples Federico II",type:"Course",r:"Italy"}
+    ];
+
+    function caBadge(t){return '<span class="ca-tp ca-tp-'+t.toLowerCase()+'">'+t+'</span>'}
+
+    var b='';
+    for(var i=0;i<CA_DATA.length;i++){var d=CA_DATA[i];
+      var q=(d.t+' '+d.i+' '+(d.p||'')+' '+d.r+' '+d.type).toLowerCase().replace(/"/g,'');
+      b+='<tr data-type="'+d.type+'" data-q="'+q+'"><td class="ca-no">'+d.n+'</td><td><span class="ca-pn">'+d.t+'</span>'+(d.p?'<span class="ca-ps">with '+d.p+'</span>':'')+'</td><td class="ca-ins">'+d.i+'</td><td>'+caBadge(d.type)+'</td><td class="ca-rg">'+d.r+'</td></tr>'}
+    b+='<tr id="ca-empty" class="ca-empty" style="display:none"><td colspan="5">No records match your search.</td></tr>';
+    document.getElementById('ca-b').innerHTML=b;
+
+    var caq='',caft='All';
+    function caFilt(){
+      var rows=document.querySelectorAll('#ca-b tr');var vis=0;
+      for(var i=0;i<rows.length;i++){var r=rows[i];
+        var dq=r.getAttribute('data-q');if(dq===null)continue;
+        var ok=(caft==='All'||r.getAttribute('data-type')===caft)&&(caq===''||dq.indexOf(caq)>-1);
+        r.style.display=ok?'':'none';if(ok)vis++}
+      document.getElementById('ca-count').textContent=vis+' / '+CA_DATA.length;
+      document.getElementById('ca-empty').style.display=vis?'none':'';
+    }
+    document.getElementById('ca-q').addEventListener('input',function(){caq=this.value.toLowerCase().trim();caFilt()});
+    var caChips=document.querySelectorAll('.ca-chip');
+    for(var i=0;i<caChips.length;i++){caChips[i].addEventListener('click',function(){
+      for(var j=0;j<caChips.length;j++)caChips[j].classList.remove('active');
+      this.classList.add('active');caft=this.getAttribute('data-f');caFilt()
+    })}
+    caFilt();
+    </script>
   </section>
 
   <section class="cv-section">
