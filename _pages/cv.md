@@ -16,290 +16,97 @@ redirect_from:
 <link rel="stylesheet" href="/assets/css/system.css">
 
 <style>
-/* =========================================
-HEADER DEL SISTEMA (versión compacta) — INTACTO
-========================================= */
-h1 { display: none; }
-.am-header h1 { display: block !important; }
-.am-header { text-align: center; margin: 0 auto 6px; padding: 0 20px 24px; border-bottom: 1px solid #e5e1d9; }
-.am-header h2 { font-size: .7rem; letter-spacing: .3em; text-transform: uppercase; color: #9a8d78; font-weight: 500; margin-bottom: 18px; }
-.am-header h1 { font-size: clamp(1.8rem, 4vw, 2.4rem); font-weight: 700; letter-spacing: -.02em; line-height: 1.3; margin-bottom: 14px; color: #2a2a2a; }
-.am-welcome { display: block; font-size: .55em; font-weight: 500; letter-spacing: .02em; color: #817766; margin-bottom: 8px; }
-.am-main-title { display: block; font-size: 1em; font-weight: 700; letter-spacing: -.02em; }
-.am-header > p { font-size: .78rem; color: #817766; max-width: 700px; margin: 0 auto; line-height: 1.75; }
-.am-depth { display: inline-block; font-size: .58rem; letter-spacing: .28em; text-transform: uppercase; color: #9a8d78; padding: 5px 12px; border: 1px solid #e5e1d9; background: rgba(154,141,120,.05); margin-top: 18px; }
+/* HEADER DEL SISTEMA — INTACTO */
+h1{display:none}
+.am-header h1{display:block!important}
+.am-header{text-align:center;margin:0 auto 6px;padding:0 20px 24px;border-bottom:1px solid #e5e1d9}
+.am-header h2{font-size:.7rem;letter-spacing:.3em;text-transform:uppercase;color:#9a8d78;font-weight:500;margin-bottom:18px}
+.am-header h1{font-size:clamp(1.8rem,4vw,2.4rem);font-weight:700;letter-spacing:-.02em;line-height:1.3;margin-bottom:14px;color:#2a2a2a}
+.am-welcome{display:block;font-size:.55em;font-weight:500;letter-spacing:.02em;color:#817766;margin-bottom:8px}
+.am-main-title{display:block;font-size:1em;font-weight:700;letter-spacing:-.02em}
+.am-header>p{font-size:.78rem;color:#817766;max-width:700px;margin:0 auto;line-height:1.75}
+.am-depth{display:inline-block;font-size:.58rem;letter-spacing:.28em;text-transform:uppercase;color:#9a8d78;padding:5px 12px;border:1px solid #e5e1d9;background:rgba(154,141,120,.05);margin-top:18px}
 
-/* =========================================
-CURRICULUM VITAE (escala Essays)
-========================================= */
-.cv-page {
-  --line: #e5e1d9;
-  --muted: #817766;
-  --accent: #9a8d78;
-  --text: #2a2a2a;
-  color: var(--text);
-  margin: 0 0 36px;
-  font-family: "JetBrains Mono", monospace;
-  font-size: 0.75rem;
-  line-height: 1.9;
-}
+/* CV — PALETA ÚNICA (opción B) */
+.cv-page{--line:#e5e1d9;--muted:#817766;--accent:#9a8d78;--text:#2a2a2a;color:var(--text);margin:0 0 36px;font-family:"JetBrains Mono",monospace;font-size:.75rem;line-height:1.9}
+html[data-theme="dark"] .cv-page,body[data-theme="dark"] .cv-page{--line:#3b3529;--muted:#a89d88;--accent:#c9b48c;--text:#ece5d6}
+.cv-section{margin-top:36px}
+.cv-heading{display:flex;align-items:baseline;gap:15px;margin:0 0 20px;padding-bottom:12px;border-bottom:1px solid var(--line);font-family:"JetBrains Mono",monospace;font-size:1.12rem;line-height:1.7;font-weight:600}
+.cv-number{color:var(--accent);font-size:.72rem;font-weight:400;letter-spacing:.08em}
+.cv-entry{display:flex;flex-direction:row;justify-content:space-between;align-items:center;gap:25px;padding:24px 22px 20px;border:1px solid var(--line);border-radius:4px;margin-bottom:14px;background-color:transparent;transition:border-color .25s ease,transform .25s ease,box-shadow .25s ease}
+.cv-entry:hover{border-color:var(--accent);transform:translateY(-2px);box-shadow:0 4px 12px rgba(154,141,120,.1)}
+.cv-entry:last-child{margin-bottom:0}
+.cv-entry .cv-info{flex:1;display:flex;flex-direction:column;gap:6px}
+.cv-entry .cv-date{color:var(--accent);font-size:.72rem;font-weight:700;letter-spacing:.08em;margin-bottom:2px}
+.cv-entry h3{margin:0 0 4px;font-family:"JetBrains Mono",monospace;font-size:1rem;line-height:1.7;font-weight:600}
+.cv-institution{margin:0;font-size:.78rem;line-height:1.7;font-weight:600;opacity:.8}
+.cv-abbr{margin-left:7px;padding:2px 7px;border:1px solid var(--line);border-radius:3px;color:var(--accent);font-size:.62rem;letter-spacing:.06em;white-space:nowrap}
+.cv-detail{margin:4px 0 0;font-size:.75rem;line-height:1.9;color:var(--muted)}
+.cv-logo-box{flex-shrink:0;width:110px;height:110px;display:flex;align-items:center;justify-content:center;padding:12px;border:1px solid var(--line);border-radius:4px;background:#fff;transition:border-color .25s ease}
+.cv-entry:hover .cv-logo-box{border-color:var(--accent)}
+.cv-university-logo{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;display:block}
+.cv-experience-list{display:grid;gap:14px}
+.cv-card{padding:24px 22px 20px;border:1px solid var(--line);border-radius:4px;transition:border-color .25s ease,transform .25s ease}
+.cv-card:hover{border-color:var(--accent);transform:translateY(-2px)}
+.cv-card-top{display:flex;justify-content:space-between;align-items:baseline;gap:15px}
+.cv-card h3,.cv-skill h3{margin:0 0 10px;font-family:"JetBrains Mono",monospace;font-size:1rem;line-height:1.7;font-weight:600}
+.cv-card-date{color:var(--muted);font-size:.62rem;letter-spacing:.06em;line-height:1.6;text-transform:uppercase;white-space:nowrap}
+.cv-org{margin:0 0 16px;color:var(--muted);font-size:.78rem;line-height:1.7;opacity:.8}
+.cv-label{display:block;margin:17px 0 8px;color:var(--muted);font-size:.62rem;letter-spacing:.06em;text-transform:uppercase}
+.cv-list{margin:0;padding-left:24px;font-size:.75rem;line-height:1.9;list-style:disc}
+.cv-list li::marker{color:var(--accent)}
+.cv-list li{margin-bottom:6px}
+.cv-supervisor{margin:17px 0 0;padding-top:13px;border-top:1px solid var(--line);color:var(--muted);font-size:.68rem;line-height:1.9}
+.cv-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.cv-skill{padding:24px 22px 20px;border:1px solid var(--line);border-radius:4px;transition:border-color .25s ease}
+.cv-skill:hover{border-color:var(--accent)}
+.cv-skill p{margin:0;font-size:.75rem;line-height:1.9;opacity:.8}
+.cv-language-list{display:flex;flex-wrap:wrap;gap:13px}
+.cv-language{flex:1 1 160px;display:flex;justify-content:space-between;align-items:center;padding:17px 18px;border:1px solid var(--line);border-radius:4px}
+.cv-language>div{display:flex;flex-direction:column;align-items:center}
+.cv-language strong{display:block;font-size:.85rem;margin-bottom:4px;text-align:center}
+.cv-language span{display:block;color:var(--muted);font-size:.68rem;text-align:center;margin:0}
+.cv-language-flag{width:48px;height:48px;border-radius:50%;object-fit:cover;flex-shrink:0}
+.cv-generated ul{margin:0;padding:0;list-style:none}
+.cv-generated li{padding:17px 0;border-bottom:1px solid var(--line);font-size:.75rem;line-height:1.9}
+.cv-generated li:last-child{border-bottom:0}
 
-/* MODO OSCURO — la paleta de la sección 07 para TODO el CV */
-html[data-theme="dark"] .cv-page,
-body[data-theme="dark"] .cv-page {
-  --line: #3b3529;
-  --muted: #a89d88;
-  --accent: #c9b48c;
-  --text: #ece5d6;
-}
+/* SECTION 07 — CERTIFICATION LEDGER */
+.cl-wrap{--cl-line:var(--line);--cl-muted:var(--muted);--cl-accent:var(--accent);--cl-text:var(--text);font-family:"JetBrains Mono",monospace}
+.cl-summary{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 26px}
+.cl-summary span{font-size:.58rem;letter-spacing:.22em;text-transform:uppercase;color:var(--cl-accent);padding:5px 12px;border:1px solid var(--cl-line);background:rgba(154,141,120,.05)}
+.cl-inst{margin-bottom:26px}
+.cl-inst:last-child{margin-bottom:0}
+.cl-head{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 16px;margin-bottom:12px;border:1px solid var(--cl-line)}
+.cl-head-info{flex:1;min-width:0}
+.cl-head-info h3{margin:0 0 3px;font-family:"JetBrains Mono",monospace;font-size:1rem;line-height:1.6;font-weight:600;color:var(--cl-text)}
+.cl-meta{margin:0;font-size:.68rem;line-height:1.6;color:var(--cl-muted);letter-spacing:.06em}
+.cl-count{flex-shrink:0;font-size:.58rem;letter-spacing:.18em;text-transform:uppercase;color:var(--cl-accent);padding:4px 10px;border:1px solid var(--cl-line);background:rgba(154,141,120,.05);white-space:nowrap}
+.cl-courses{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.cl-course{display:flex;align-items:flex-start;gap:12px;padding:12px 14px;border:1px solid var(--cl-line);transition:border-color .25s ease,background .25s ease,transform .25s ease}
+.cl-course:hover{border-color:var(--cl-accent);background:rgba(154,141,120,.05);transform:translateX(6px)}
+.cl-no{flex-shrink:0;font-size:.6rem;font-weight:700;letter-spacing:.1em;color:var(--cl-accent);font-variant-numeric:tabular-nums;padding-top:2px}
+.cl-body{min-width:0}
+.cl-course-name{display:block;font-size:.72rem;line-height:1.7;color:var(--cl-text)}
+.cl-course-type{display:block;margin-top:2px;font-size:.55rem;letter-spacing:.14em;text-transform:uppercase;color:var(--cl-muted)}
+@media (max-width:768px){.cl-courses{grid-template-columns:1fr}.cl-head{flex-direction:column;align-items:flex-start;gap:8px}}
 
-.cv-section { margin-top: 36px; }
+/* SECTION 10 — CV ON REQUEST */
+.cv-btn{display:inline-block;font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;padding:10px 14px;border:1px solid var(--line);color:var(--muted);text-decoration:none;transition:all .25s ease}
+.cv-btn:hover{border-color:var(--accent);color:var(--accent)}
+.cv-details{margin-top:14px}
+.cv-details summary{cursor:pointer;font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);padding:12px 16px;border:1px solid var(--line);transition:all .25s ease}
+.cv-details summary:hover{color:var(--accent);border-color:var(--accent)}
+.cv-details[open] summary{color:var(--accent);border-color:var(--accent)}
+.cv-footer{margin-top:30px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:.68rem;line-height:1.9}
+#cv-pdf iframe{min-height:800px}
 
-.cv-heading {
-  display: flex;
-  align-items: baseline;
-  gap: 15px;
-  margin: 0 0 20px;
-  padding-bottom: 12px;
-  border-bottom: 1px solid var(--line);
-  font-family: "JetBrains Mono", monospace;
-  font-size: 1.12rem;
-  line-height: 1.7;
-  font-weight: 600;
-}
+/* PALETA ÚNICA — aplicada a todo el CV (cabecera y logos intactos: fondo blanco SIEMPRE) */
+.cv-heading,.cv-entry h3,.cv-card h3,.cv-skill h3,.cv-institution{color:var(--text);opacity:1}
+.cv-detail,.cv-org,.cv-card-date,.cv-label,.cv-supervisor,.cv-language span,.cv-skill p,.cv-footer{color:var(--muted);opacity:1}
+.cv-number,.cv-entry .cv-date,.cv-abbr,.cv-list li::marker{color:var(--accent);opacity:1}
 
-.cv-number { color: var(--accent); font-size: .72rem; font-weight: 400; letter-spacing: 0.08em; }
-
-.cv-entry {
-  display: flex;
-  flex-direction: row;
-  justify-content: space-between;
-  align-items: center;
-  gap: 25px;
-  padding: 24px 22px 20px;
-  border: 1px solid var(--line);
-  border-radius: 4px;
-  margin-bottom: 14px;
-  background-color: transparent;
-  transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
-}
-
-.cv-entry:hover {
-  border-color: var(--accent);
-  transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(154, 141, 120, 0.1);
-}
-
-.cv-entry:last-child { margin-bottom: 0; }
-
-.cv-entry .cv-info { flex: 1; display: flex; flex-direction: column; gap: 6px; }
-
-.cv-entry .cv-date { color: var(--accent); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; margin-bottom: 2px; }
-
-.cv-entry h3 { margin: 0 0 4px; font-family: "JetBrains Mono", monospace; font-size: 1rem; line-height: 1.7; font-weight: 600; }
-
-.cv-institution { margin: 0; font-size: 0.78rem; line-height: 1.7; font-weight: 600; opacity: 0.8; }
-
-.cv-abbr { margin-left: 7px; padding: 2px 7px; border: 1px solid var(--line); border-radius: 3px; color: var(--accent); font-size: 0.62rem; letter-spacing: 0.06em; white-space: nowrap; }
-
-.cv-detail { margin: 4px 0 0; font-size: 0.75rem; line-height: 1.9; color: var(--muted); }
-
-.cv-logo-box {
-  flex-shrink: 0;
-  width: 110px;
-  height: 110px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 12px;
-  border: 1px solid var(--line);
-  border-radius: 4px;
-  background: #fff;
-  transition: border-color 0.25s ease;
-}
-
-.cv-entry:hover .cv-logo-box { border-color: var(--accent); }
-
-.cv-university-logo { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; display: block; }
-
-.cv-experience-list { display: grid; gap: 14px; }
-
-.cv-card {
-  padding: 24px 22px 20px;
-  border: 1px solid var(--line);
-  border-radius: 4px;
-  transition: border-color .25s ease, transform .25s ease;
-}
-
-.cv-card:hover { border-color: var(--accent); transform: translateY(-2px); }
-
-.cv-card-top { display: flex; justify-content: space-between; align-items: baseline; gap: 15px; }
-
-.cv-card h3, .cv-skill h3 { margin: 0 0 10px; font-family: "JetBrains Mono", monospace; font-size: 1rem; line-height: 1.7; font-weight: 600; }
-
-.cv-card-date { color: var(--muted); font-size: .62rem; letter-spacing: 0.06em; line-height: 1.6; text-transform: uppercase; white-space: nowrap; }
-
-.cv-org { margin: 0 0 16px; color: var(--muted); font-size: .78rem; line-height: 1.7; opacity: 0.8; }
-
-.cv-label { display: block; margin: 17px 0 8px; color: var(--muted); font-size: .62rem; letter-spacing: 0.06em; text-transform: uppercase; }
-
-.cv-list { margin: 0; padding-left: 24px; font-size: .75rem; line-height: 1.9; list-style: disc; }
-.cv-list li::marker { color: var(--accent); }
-.cv-list li { margin-bottom: 6px; }
-
-.cv-supervisor { margin: 17px 0 0; padding-top: 13px; border-top: 1px solid var(--line); color: var(--muted); font-size: .68rem; line-height: 1.9; }
-
-.cv-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
-
-.cv-skill { padding: 24px 22px 20px; border: 1px solid var(--line); border-radius: 4px; transition: border-color .25s ease; }
-
-.cv-skill:hover { border-color: var(--accent); }
-
-.cv-skill p { margin: 0; font-size: .75rem; line-height: 1.9; opacity: 0.8; }
-
-.cv-language-list { display: flex; flex-wrap: wrap; gap: 13px; }
-
-.cv-language { flex: 1 1 160px; display: flex; justify-content: space-between; align-items: center; padding: 17px 18px; border: 1px solid var(--line); border-radius: 4px; }
-
-.cv-language > div { display: flex; flex-direction: column; align-items: center; }
-
-.cv-language strong { display: block; font-size: .85rem; margin-bottom: 4px; text-align: center; }
-
-.cv-language span { display: block; color: var(--muted); font-size: .68rem; text-align: center; margin: 0; }
-
-.cv-language-flag { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; flex-shrink: 0; }
-
-.cv-generated ul { margin: 0; padding: 0; list-style: none; }
-
-.cv-generated li { padding: 17px 0; border-bottom: 1px solid var(--line); font-size: .75rem; line-height: 1.9; }
-
-.cv-generated li:last-child { border-bottom: 0; }
-
-/* =========================================
-SECTION 07 — CERTIFICATION LEDGER
-========================================= */
-.cl-wrap{
-  --cl-line:var(--line); --cl-muted:var(--muted); --cl-accent:var(--accent); --cl-text:var(--text);
-  font-family:"JetBrains Mono",monospace;
-}
-
-.cl-summary{ display:flex; flex-wrap:wrap; gap:10px; margin:0 0 26px; }
-.cl-summary span{
-  font-size:.58rem; letter-spacing:.22em; text-transform:uppercase;
-  color:var(--cl-accent); padding:5px 12px;
-  border:1px solid var(--cl-line); background:rgba(154,141,120,.05);
-}
-
-.cl-inst{ margin-bottom:26px; }
-.cl-inst:last-child{ margin-bottom:0; }
-
-.cl-head{
-  display:flex; align-items:center; justify-content:space-between; gap:16px;
-  padding:14px 16px; margin-bottom:12px;
-  border:1px solid var(--cl-line);
-}
-.cl-head-info{ flex:1; min-width:0; }
-.cl-head-info h3{
-  margin:0 0 3px; font-family:"JetBrains Mono",monospace;
-  font-size:1rem; line-height:1.6; font-weight:600; color:var(--cl-text);
-}
-.cl-meta{ margin:0; font-size:.68rem; line-height:1.6; color:var(--cl-muted); letter-spacing:.06em; }
-.cl-count{
-  flex-shrink:0; font-size:.58rem; letter-spacing:.18em; text-transform:uppercase;
-  color:var(--cl-accent); padding:4px 10px; border:1px solid var(--cl-line);
-  background:rgba(154,141,120,.05); white-space:nowrap;
-}
-
-.cl-courses{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
-
-.cl-course{
-  display:flex; align-items:flex-start; gap:12px;
-  padding:12px 14px;
-  border:1px solid var(--cl-line);
-  transition:border-color .25s ease, background .25s ease, transform .25s ease;
-}
-.cl-course:hover{
-  border-color:var(--cl-accent); background:rgba(154,141,120,.05); transform:translateX(6px);
-}
-.cl-no{
-  flex-shrink:0; font-size:.6rem; font-weight:700; letter-spacing:.1em;
-  color:var(--cl-accent); font-variant-numeric:tabular-nums; padding-top:2px;
-}
-.cl-body{ min-width:0; }
-.cl-course-name{ display:block; font-size:.72rem; line-height:1.7; color:var(--cl-text); }
-.cl-course-type{
-  display:block; margin-top:2px; font-size:.55rem; letter-spacing:.14em;
-  text-transform:uppercase; color:var(--cl-muted);
-}
-
-@media (max-width:768px){
-  .cl-courses{ grid-template-columns:1fr; }
-  .cl-head{ flex-direction:column; align-items:flex-start; gap:8px; }
-}
-
-/* =========================================
-SECTION 10 — CV ON REQUEST
-========================================= */
-.cv-btn{
-  display:inline-block;
-  font-size:.62rem; letter-spacing:.16em; text-transform:uppercase;
-  padding:10px 14px; border:1px solid var(--line);
-  color:var(--muted); text-decoration:none;
-  transition:all .25s ease;
-}
-.cv-btn:hover{ border-color:var(--accent); color:var(--accent); }
-
-.cv-details{ margin-top:14px; }
-.cv-details summary{
-  cursor:pointer; font-size:.62rem; letter-spacing:.14em; text-transform:uppercase;
-  color:var(--muted); padding:12px 16px; border:1px solid var(--line);
-  transition:all .25s ease;
-}
-.cv-details summary:hover{ color:var(--accent); border-color:var(--accent); }
-.cv-details[open] summary{ color:var(--accent); border-color:var(--accent); }
-
-.cv-footer { margin-top: 30px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: .68rem; line-height: 1.9; }
-
-#cv-pdf iframe { min-height: 800px; }
-
-/* =========================================
-PALETA ÚNICA — el look de la sección 07 en TODO el CV
-(la cabecera .am-header NO se toca)
-========================================= */
-html[data-theme="dark"] .cv-logo-box,
-body[data-theme="dark"] .cv-logo-box{ background: transparent; }
-
-.cv-heading,
-.cv-entry h3,
-.cv-card h3,
-.cv-skill h3,
-.cv-institution{ color: var(--text); opacity: 1; }
-
-.cv-detail,
-.cv-org,
-.cv-card-date,
-.cv-label,
-.cv-supervisor,
-.cv-language span,
-.cv-skill p,
-.cv-footer{ color: var(--muted); opacity: 1; }
-
-.cv-number,
-.cv-entry .cv-date,
-.cv-abbr,
-.cv-list li::marker{ color: var(--accent); opacity: 1; }
-
-@media (max-width: 768px) {
-  .cv-heading { font-size: 1rem; }
-  .cv-entry { flex-direction: column; align-items: flex-start; gap: 15px; padding: 20px; }
-  .cv-entry h3 { font-size: 0.95rem; }
-  .cv-logo-box { width: 80px; height: 80px; align-self: flex-end; }
-  .cv-card { padding: 21px 19px; }
-  .cv-card-top { flex-direction: column; gap: 4px; }
-  .cv-grid { grid-template-columns: 1fr; }
-  .cv-section { margin-top: 30px; }
-  #cv-pdf iframe { min-height: 550px; }
-}
+@media (max-width:768px){.cv-heading{font-size:1rem}.cv-entry{flex-direction:column;align-items:flex-start;gap:15px;padding:20px}.cv-entry h3{font-size:.95rem}.cv-logo-box{width:80px;height:80px;align-self:flex-end}.cv-card{padding:21px 19px}.cv-card-top{flex-direction:column;gap:4px}.cv-grid{grid-template-columns:1fr}.cv-section{margin-top:30px}#cv-pdf iframe{min-height:550px}}
 </style>
 
 <!-- CABECERA DEL SISTEMA -->
@@ -313,18 +120,13 @@ body[data-theme="dark"] .cv-logo-box{ background: transparent; }
 <div class="cv-page">
 
   <section class="cv-section">
-    <h2 class="cv-heading">
-      <span class="cv-number">01</span> Education
-    </h2>
+    <h2 class="cv-heading"><span class="cv-number">01</span> Education</h2>
 
     <div class="cv-entry">
       <div class="cv-info">
         <div class="cv-date">2026</div>
         <h3>Bachelor of Laws (LL.B.)</h3>
-        <p class="cv-institution">
-          Autonomous University of Chihuahua
-          <span class="cv-abbr">UACH</span>
-        </p>
+        <p class="cv-institution">Autonomous University of Chihuahua <span class="cv-abbr">UACH</span></p>
         <p class="cv-detail">Legal Specializations · Corporate, International & Tax Law</p>
       </div>
       <div class="cv-logo-box">
@@ -336,10 +138,7 @@ body[data-theme="dark"] .cv-logo-box{ background: transparent; }
       <div class="cv-info">
         <div class="cv-date">2022</div>
         <h3>Bachelor of Business Administration (BBA)</h3>
-        <p class="cv-institution">
-          Tecmilenio University
-          <span class="cv-abbr">UTM</span>
-        </p>
+        <p class="cv-institution">Tecmilenio University <span class="cv-abbr">UTM</span></p>
         <p class="cv-detail">Major in Finance.</p>
       </div>
       <div class="cv-logo-box">
@@ -351,10 +150,7 @@ body[data-theme="dark"] .cv-logo-box{ background: transparent; }
       <div class="cv-info">
         <div class="cv-date">2017</div>
         <h3>Bachelor of Accounting (BAcc)</h3>
-        <p class="cv-institution">
-          National Polytechnic Institute
-          <span class="cv-abbr">IPN</span>
-        </p>
+        <p class="cv-institution">National Polytechnic Institute <span class="cv-abbr">IPN</span></p>
         <p class="cv-detail">Major in Taxation.</p>
       </div>
       <div class="cv-logo-box">
@@ -366,10 +162,7 @@ body[data-theme="dark"] .cv-logo-box{ background: transparent; }
       <div class="cv-info">
         <div class="cv-date">Until 2014 · Incomplete</div>
         <h3>Bachelor of Science in Financial Economics Engineering</h3>
-        <p class="cv-institution">
-          University
-          <span class="cv-abbr">UNIVERSITY</span>
-        </p>
+        <p class="cv-institution">University <span class="cv-abbr">UNIVERSITY</span></p>
         <p class="cv-detail">Completed 4 of 8 semesters, plus part of the fifth.</p>
       </div>
       <div class="cv-logo-box">
@@ -379,9 +172,7 @@ body[data-theme="dark"] .cv-logo-box{ background: transparent; }
   </section>
 
   <section class="cv-section">
-    <h2 class="cv-heading">
-      <span class="cv-number">02</span> Professional Experience
-    </h2>
+    <h2 class="cv-heading"><span class="cv-number">02</span> Professional Experience</h2>
 
     <div class="cv-experience-list">
 
@@ -434,9 +225,7 @@ body[data-theme="dark"] .cv-logo-box{ background: transparent; }
   </section>
 
   <section class="cv-section">
-    <h2 class="cv-heading">
-      <span class="cv-number">03</span> Research Interests
-    </h2>
+    <h2 class="cv-heading"><span class="cv-number">03</span> Research Interests</h2>
 
     <div class="cv-grid">
       <article class="cv-skill">
@@ -467,9 +256,7 @@ body[data-theme="dark"] .cv-logo-box{ background: transparent; }
   </section>
 
   <section class="cv-section">
-    <h2 class="cv-heading">
-      <span class="cv-number">04</span> Skills & Competencies
-    </h2>
+    <h2 class="cv-heading"><span class="cv-number">04</span> Skills & Competencies</h2>
 
     <div class="cv-grid">
       <article class="cv-skill">
@@ -492,9 +279,7 @@ body[data-theme="dark"] .cv-logo-box{ background: transparent; }
   </section>
 
   <section class="cv-section">
-    <h2 class="cv-heading">
-      <span class="cv-number">05</span> Languages
-    </h2>
+    <h2 class="cv-heading"><span class="cv-number">05</span> Languages</h2>
 
     <div class="cv-language-list">
 
@@ -526,9 +311,7 @@ body[data-theme="dark"] .cv-logo-box{ background: transparent; }
   </section>
 
   <section class="cv-section">
-    <h2 class="cv-heading">
-      <span class="cv-number">06</span> Publications
-    </h2>
+    <h2 class="cv-heading"><span class="cv-number">06</span> Publications</h2>
 
     <article class="cv-card">
       <div class="cv-card-top">
@@ -553,9 +336,7 @@ body[data-theme="dark"] .cv-logo-box{ background: transparent; }
   </section>
 
   <section class="cv-section">
-    <h2 class="cv-heading">
-      <span class="cv-number">07</span> Diplomas, Courses &amp; Certifications
-    </h2>
+    <h2 class="cv-heading"><span class="cv-number">07</span> Diplomas, Courses &amp; Certifications</h2>
 
     <div class="cl-wrap">
 
@@ -729,45 +510,33 @@ body[data-theme="dark"] .cv-logo-box{ background: transparent; }
   </section>
 
   <section class="cv-section">
-    <h2 class="cv-heading">
-      <span class="cv-number">08</span> Awards & Academic Distinctions
-    </h2>
+    <h2 class="cv-heading"><span class="cv-number">08</span> Awards & Academic Distinctions</h2>
 
     <article class="cv-card">
       <h3>Example Academic Distinction</h3>
       <p class="cv-org">Example University · 20XX</p>
-      <p class="cv-detail">
-        Recognition for academic achievement and outstanding performance.
-      </p>
+      <p class="cv-detail">Recognition for academic achievement and outstanding performance.</p>
     </article>
 
     <article class="cv-card" style="margin-top: 14px;">
       <h3>Example Research Recognition</h3>
       <p class="cv-org">Example Academic Institution · 20XX</p>
-      <p class="cv-detail">
-        Recognition for research contributions in economics, finance, law, or public policy.
-      </p>
+      <p class="cv-detail">Recognition for research contributions in economics, finance, law, or public policy.</p>
     </article>
   </section>
 
   <section class="cv-section">
-    <h2 class="cv-heading">
-      <span class="cv-number">09</span> Academic Service & Leadership
-    </h2>
+    <h2 class="cv-heading"><span class="cv-number">09</span> Academic Service & Leadership</h2>
 
     <article class="cv-card">
       <h3>Academic Mentorship</h3>
-      <p class="cv-detail">
-        Supported students across disciplines through academic guidance, intellectual development, and assistance with educational goals.
-      </p>
+      <p class="cv-detail">Supported students across disciplines through academic guidance, intellectual development, and assistance with educational goals.</p>
     </article>
 
     <article class="cv-card" style="margin-top: 14px;">
       <h3>Example Academic Committee Member</h3>
       <p class="cv-org">Example Academic Organization · 20XX–20XX</p>
-      <p class="cv-detail">
-        Example responsibilities: academic coordination, event planning, peer support, and research-related activities.
-      </p>
+      <p class="cv-detail">Example responsibilities: academic coordination, event planning, peer support, and research-related activities.</p>
     </article>
   </section>
 
