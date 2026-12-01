@@ -89,10 +89,12 @@ html[data-theme="dark"] .cv-page,body[data-theme="dark"] .cv-page{--line:#3b3529
 .ca-no{font-size:.62rem;font-weight:700;letter-spacing:.08em;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
 .ca-rg{font-size:.55rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
 .ca-ins{font-size:.66rem;color:var(--muted);white-space:nowrap}
-.ca-tp{display:inline-block;font-size:.52rem;letter-spacing:.16em;text-transform:uppercase;padding:3px 8px;white-space:nowrap;border-radius:2px}
-.ca-tp-diploma{color:var(--accent);border:1px solid var(--accent);background:rgba(154,141,120,.08)}
-.ca-tp-course{color:var(--muted);border:1px solid var(--line)}
-.ca-tp-sim{color:var(--accent);border:1px dashed var(--accent)}
+
+/* BADGES — ESQUEMA 1 · TINTE DORADO (misma caja, baño sutil) */
+.ca-tp{display:inline-block;font-size:.52rem;letter-spacing:.16em;text-transform:uppercase;padding:3px 8px;white-space:nowrap;border-radius:2px;border:1px solid var(--line);color:var(--muted);background:transparent}
+.ca-tp-diploma{background:rgba(154,141,120,.10);color:var(--accent)}
+.ca-tp-simulation{background:rgba(154,141,120,.05);color:var(--accent)}
+.ca-tp-course{color:var(--muted)}
 .ca-pn{font-size:.72rem}
 .ca-ps{display:block;font-size:.56rem;letter-spacing:.06em;color:var(--muted);margin-top:2px}
 .ca-empty td{text-align:center;color:var(--muted);padding:22px;font-size:.68rem}
