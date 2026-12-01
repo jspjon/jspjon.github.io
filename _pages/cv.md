@@ -17,7 +17,7 @@ redirect_from:
 
 <style>
 /* =========================================
-HEADER DEL SISTEMA (versión compacta)
+HEADER DEL SISTEMA (versión compacta) — INTACTO
 ========================================= */
 h1 { display: none; }
 .am-header h1 { display: block !important; }
@@ -36,18 +36,21 @@ CURRICULUM VITAE (escala Essays)
   --line: #e5e1d9;
   --muted: #817766;
   --accent: #9a8d78;
+  --text: #2a2a2a;
+  color: var(--text);
   margin: 0 0 36px;
   font-family: "JetBrains Mono", monospace;
   font-size: 0.75rem;
   line-height: 1.9;
-} 
-html[data-theme="dark"] .cv-page .cv-detail,
-html[data-theme="dark"] .cv-page .cv-org,
-html[data-theme="dark"] .cv-page .cv-card-date,
-html[data-theme="dark"] .cv-page .cv-label,
-html[data-theme="dark"] .cv-page .cv-supervisor{
-  color:inherit;
-  opacity:.8;
+}
+
+/* MODO OSCURO — la paleta de la sección 07 para TODO el CV */
+html[data-theme="dark"] .cv-page,
+body[data-theme="dark"] .cv-page {
+  --line: #3b3529;
+  --muted: #a89d88;
+  --accent: #c9b48c;
+  --text: #ece5d6;
 }
 
 .cv-section { margin-top: 36px; }
@@ -176,12 +179,8 @@ html[data-theme="dark"] .cv-page .cv-supervisor{
 SECTION 07 — CERTIFICATION LEDGER
 ========================================= */
 .cl-wrap{
-  --cl-line:#e5e1d9; --cl-muted:#817766; --cl-accent:#9a8d78; --cl-text:#2a2a2a;
+  --cl-line:var(--line); --cl-muted:var(--muted); --cl-accent:var(--accent); --cl-text:var(--text);
   font-family:"JetBrains Mono",monospace;
-}
-html[data-theme="dark"] .cl-wrap,
-body[data-theme="dark"] .cl-wrap{
-  --cl-line:#3b3529; --cl-muted:#a89d88; --cl-accent:#c9b48c; --cl-text:#ece5d6;
 }
 
 .cl-summary{ display:flex; flex-wrap:wrap; gap:10px; margin:0 0 26px; }
@@ -263,6 +262,33 @@ SECTION 10 — CV ON REQUEST
 
 #cv-pdf iframe { min-height: 800px; }
 
+/* =========================================
+PALETA ÚNICA — el look de la sección 07 en TODO el CV
+(la cabecera .am-header NO se toca)
+========================================= */
+html[data-theme="dark"] .cv-logo-box,
+body[data-theme="dark"] .cv-logo-box{ background: transparent; }
+
+.cv-heading,
+.cv-entry h3,
+.cv-card h3,
+.cv-skill h3,
+.cv-institution{ color: var(--text); opacity: 1; }
+
+.cv-detail,
+.cv-org,
+.cv-card-date,
+.cv-label,
+.cv-supervisor,
+.cv-language span,
+.cv-skill p,
+.cv-footer{ color: var(--muted); opacity: 1; }
+
+.cv-number,
+.cv-entry .cv-date,
+.cv-abbr,
+.cv-list li::marker{ color: var(--accent); opacity: 1; }
+
 @media (max-width: 768px) {
   .cv-heading { font-size: 1rem; }
   .cv-entry { flex-direction: column; align-items: flex-start; gap: 15px; padding: 20px; }
@@ -337,19 +363,19 @@ SECTION 10 — CV ON REQUEST
     </div>
 
     <div class="cv-entry">
-  <div class="cv-info">
-    <div class="cv-date">Until 2014 · Incomplete</div>
-    <h3>Bachelor of Science in Financial Economics Engineering</h3>
-    <p class="cv-institution">
-       University
-      <span class="cv-abbr">UNIVERSITY</span>
-    </p>
-    <p class="cv-detail">Completed 4 of 8 semesters, plus part of the fifth.</p>
-  </div>
-  <div class="cv-logo-box">
-<img src="sin_letras.svg" alt="Universidad Logo" class="cv-university-logo">
-  </div>
-</div>
+      <div class="cv-info">
+        <div class="cv-date">Until 2014 · Incomplete</div>
+        <h3>Bachelor of Science in Financial Economics Engineering</h3>
+        <p class="cv-institution">
+          University
+          <span class="cv-abbr">UNIVERSITY</span>
+        </p>
+        <p class="cv-detail">Completed 4 of 8 semesters, plus part of the fifth.</p>
+      </div>
+      <div class="cv-logo-box">
+        <img src="sin_letras.svg" alt="Universidad Logo" class="cv-university-logo">
+      </div>
+    </div>
   </section>
 
   <section class="cv-section">
@@ -498,8 +524,6 @@ SECTION 10 — CV ON REQUEST
 
     </div>
   </section>
-
-    </section>
 
   <section class="cv-section">
     <h2 class="cv-heading">
