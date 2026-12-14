@@ -13,7 +13,7 @@ footer-label: "Field Notes"
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Jonathan Simon P. — Field Notes</title>
 <meta name="description" content="Underground Exploration System — eight subterranean levels of academic architecture: research, teaching, and professional practice.">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛗</text></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100"><text y='.9em' font-size='90'>🛗</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
@@ -46,7 +46,7 @@ footer-label: "Field Notes"
 }
 
 /* =========================================
-   ASCENSOR v3 — inercia + riel dorado
+   ASCENSOR v4 — cable confinado + tope en piso 07
    ========================================= */
 .elevator-container{
   position: fixed;
@@ -110,9 +110,10 @@ footer-label: "Field Notes"
   width: var(--cabin-width);
   z-index: 3; will-change: transform;
 }
-.elevator-cabin::before{
-  content: ''; position: absolute; top: -100vh; left: 50%;
-  transform: translateX(-50%); width: 2px; height: 100vh;
+/* [v4] El "cable" vive DENTRO del contenedor — aparece/desaparece con él */
+.elevator-cable{
+  position: absolute; top: -6vh; bottom: -6vh; left: 50%;
+  width: 2px; margin-left: -1px;
   background: var(--muted); opacity: .25; z-index: -1;
 }
 .elevator-cabin svg{ width: 100%; height: auto; display: block; overflow: visible; transition: filter .4s ease; }
@@ -159,7 +160,6 @@ footer-label: "Field Notes"
   background:var(--sys-hover); border-color:var(--gold); transform:translateX(8px);
   box-shadow:0 12px 30px -10px rgba(223,181,106,.15);
 }
-/* Esquinas de plano (blueprint) al hover */
 .sys-content-card::before, .sys-content-card::after{
   content:''; position:absolute; width:16px; height:16px;
   border:1px solid var(--gold); opacity:0; transition:opacity .35s;
@@ -186,7 +186,6 @@ footer-label: "Field Notes"
 .sys-level.ground-zero .sys-content-card{ border-left:3px solid var(--gold); background:linear-gradient(to right, rgba(223,181,106,.05), transparent); }
 .sys-level.ground-zero .depth-number{ color:var(--gold); }
 
-/* Niveles compactos — 42vh por piso */
 @media (min-width:769px){
   .sys-level{ min-height:42vh; align-items:center; }
   .sys-level.ground-zero{ align-items:start; padding-top:44px; }
@@ -240,7 +239,7 @@ footer-label: "Field Notes"
   <div class="scroll-cue">Scroll to descend ↓</div>
 </header>
 
-<!-- ============ MARQUEE (mapa del sitio) ============ -->
+<!-- ============ MARQUEE ============ -->
 <div class="marquee" aria-hidden="true">
   <div class="marquee-track">
     <span class="m-seq">About Me <i>✦</i> Essays &amp; Op-Eds <i>✦</i> Mentorship <i>✦</i> Research Papers <i>✦</i> Books <i>✦</i> Curriculum Vitae <i>✦</i> Intellectual Foundations <i>✦</i>&nbsp;</span>
@@ -262,6 +261,7 @@ footer-label: "Field Notes"
     <div class="floor-marker" data-floor="7" data-label="LEVEL -07" style="top: 100%"></div>
 
     <div class="elevator-cabin" id="elevatorCabin">
+      <div class="elevator-cable" aria-hidden="true"></div>
       <svg viewBox="0 0 120 160" xmlns="http://www.w3.org/2000/svg" aria-label="Elevator">
         <defs>
           <linearGradient id="frameGrad" x1="0" y1="0" x2="0" y2="1">
@@ -329,7 +329,7 @@ footer-label: "Field Notes"
 <!-- ============ FOOTER ============ -->
 {% include fieldnotes-footer.html %}
 
-<!-- Ascensor v3 — lógica autocontenida (inercia + riel + sombra + zona) -->
+<!-- Ascensor v4 — cable confinado + tope en piso 07 -->
 <script>
 (function(){
   "use strict";
@@ -578,7 +578,7 @@ footer-label: "Field Notes"
     var vh = window.innerHeight;
     var sysRect = main.getBoundingClientRect();
 
-    /* zona: visible solo dentro de los niveles (piso 00 en adelante) */
+    /* zona: visible solo dentro de los niveles */
     var off = !(sysRect.top < 0 && sysRect.bottom > vh * 0.30);
     if (container) container.classList.toggle('elevator-off', off);
 
@@ -588,6 +588,9 @@ footer-label: "Field Notes"
       });
       var viewCenter = window.scrollY + vh / 2;
       var progress;
+      /* [v4] PROGRESO FIJADO AL ÚLTIMO PISO:
+         al pasar el centro del piso 07, progress se queda en 7 —
+         el ascensor NO baja más allá de la última línea. */
       if (viewCenter <= centers[0]) progress = 0;
       else if (viewCenter >= centers[last]) progress = last;
       else {
@@ -597,7 +600,7 @@ footer-label: "Field Notes"
         progress = i + Math.min(Math.max((viewCenter - centers[i]) / span, 0), 1);
       }
 
-      /* inercia — la cabina flota hacia su objetivo */
+      /* inercia */
       lerp += (progress - lerp) * ease;
       if (lerp < 0) lerp = 0; if (lerp > last) lerp = last;
 
@@ -609,13 +612,9 @@ footer-label: "Field Notes"
       var m = (lerp / last) * 100;
       if (depthDisplay) depthDisplay.textContent = lerp < 0.005 ? '±0.0m' : '−' + m.toFixed(1) + 'm';
 
-      /* riel dorado que se llena con la profundidad */
       if (fill) fill.style.height = (lerp / last * 100) + '%';
-
-      /* capa de profundidad — el descenso oscurece */
       if (shade) shade.style.opacity = (lerp / last * 1.1).toFixed(3);
 
-      /* piso atracado */
       var docked = Math.min(last, Math.max(0, Math.round(lerp)));
       var near = Math.abs(lerp - docked) < 0.13;
       if (near && docked !== lastDocked && lastDocked !== -1) doorsSound();
