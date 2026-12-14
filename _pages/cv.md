@@ -226,7 +226,7 @@ redirect_from:
     <div class="cv-entry" data-rv>
       <div class="cv-info">
         <div class="cv-date">Until 2014 · Incomplete</div>
-        <h3>Bachelor of Science in Financial Economics Engineering</h3>
+        <h3>Bachelor of Science in Finance and Economics</h3>
         <p class="cv-institution">University <span class="cv-abbr">UNIVERSITY</span></p>
         <p class="cv-detail">Completed 4 of 8 semesters, plus part of the fifth.</p>
       </div>
