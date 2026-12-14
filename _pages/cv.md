@@ -182,6 +182,9 @@ redirect_from:
   <!-- ============ 01 · EDUCATION ============ -->
   <section class="cv-section" id="cv-edu" data-reveal>
     <p class="sec-label" data-rv><b>01</b> — Education</p>
+    <h2 class="sec-title fn-type" aria-label="Academic Credentials">
+      <span class="fn-type-text" data-type="Academic Credentials"></span><span class="fn-cursor" aria-hidden="true">_</span>
+    </h2>
 
     <div class="cv-entry" data-rv>
       <div class="cv-info">
@@ -235,6 +238,9 @@ redirect_from:
   <!-- ============ 02 · EXPERIENCE ============ -->
   <section class="cv-section" id="cv-exp" data-reveal>
     <p class="sec-label" data-rv><b>02</b> — Professional Experience</p>
+    <h2 class="sec-title fn-type" aria-label="Professional Journey">
+      <span class="fn-type-text" data-type="Professional Journey"></span><span class="fn-cursor" aria-hidden="true">_</span>
+    </h2>
     <div class="cv-experience-list">
 
       <article class="cv-card" data-rv>
@@ -288,6 +294,9 @@ redirect_from:
   <!-- ============ 03 · RESEARCH INTERESTS ============ -->
   <section class="cv-section" id="cv-int" data-reveal>
     <p class="sec-label" data-rv><b>03</b> — Research Interests</p>
+    <h2 class="sec-title fn-type" aria-label="Lines of Inquiry">
+      <span class="fn-type-text" data-type="Lines of Inquiry"></span><span class="fn-cursor" aria-hidden="true">_</span>
+    </h2>
     <div class="cv-grid">
       <article class="cv-skill" data-rv><h3>Political Economy &amp; Institutions</h3><p>Economic theory, public choice, institutional economics, classical liberalism, and economic freedom.</p></article>
       <article class="cv-skill" data-rv><h3>Macroeconomics &amp; Monetary Policy</h3><p>Inflation, monetary stabilization, fiscal-monetary interactions, and macroeconomic performance.</p></article>
@@ -301,6 +310,9 @@ redirect_from:
   <!-- ============ 04 · SKILLS ============ -->
   <section class="cv-section" id="cv-skills" data-reveal>
     <p class="sec-label" data-rv><b>04</b> — Skills &amp; Competencies</p>
+    <h2 class="sec-title fn-type" aria-label="The Toolkit">
+      <span class="fn-type-text" data-type="The Toolkit"></span><span class="fn-cursor" aria-hidden="true">_</span>
+    </h2>
     <div class="cv-grid">
       <article class="cv-skill" data-rv><h3>Legal Research</h3><p>Legal research, statutory interpretation, regulatory analysis, and corporate law.</p></article>
       <article class="cv-skill" data-rv><h3>Economic Analysis</h3><p>Macroeconomic indicators, fiscal policy assessment, and comparative analysis.</p></article>
@@ -312,6 +324,9 @@ redirect_from:
   <!-- ============ 05 · LANGUAGES ============ -->
   <section class="cv-section" id="cv-lang" data-reveal>
     <p class="sec-label" data-rv><b>05</b> — Languages</p>
+    <h2 class="sec-title fn-type" aria-label="Fluent In">
+      <span class="fn-type-text" data-type="Fluent In"></span><span class="fn-cursor" aria-hidden="true">_</span>
+    </h2>
     <div class="cv-language-list">
       <div class="cv-language" data-rv>
         <div><strong>Spanish</strong><span>Fluent</span></div>
@@ -331,6 +346,9 @@ redirect_from:
   <!-- ============ 06 · PUBLICATIONS ============ -->
   <section class="cv-section" id="cv-pub" data-reveal>
     <p class="sec-label" data-rv><b>06</b> — Publications</p>
+    <h2 class="sec-title fn-type" aria-label="Written Work">
+      <span class="fn-type-text" data-type="Written Work"></span><span class="fn-cursor" aria-hidden="true">_</span>
+    </h2>
     <article class="cv-card" data-rv>
       <div class="cv-card-top">
         <h3>Macroeconomic Effects of Fiscal Consolidation and Monetary Stabilization: Evidence from Argentina, 2023–2026</h3>
@@ -464,6 +482,9 @@ redirect_from:
   <!-- ============ 08 · AWARDS ============ -->
   <section class="cv-section" id="cv-awards" data-reveal>
     <p class="sec-label" data-rv><b>08</b> — Awards &amp; Academic Distinctions</p>
+    <h2 class="sec-title fn-type" aria-label="Honors & Distinctions">
+      <span class="fn-type-text" data-type="Honors &amp; Distinctions"></span><span class="fn-cursor" aria-hidden="true">_</span>
+    </h2>
     <article class="cv-card" data-rv>
       <h3>Example Academic Distinction</h3>
       <p class="cv-org">Example University · 20XX</p>
@@ -479,6 +500,9 @@ redirect_from:
   <!-- ============ 09 · SERVICE ============ -->
   <section class="cv-section" id="cv-service" data-reveal>
     <p class="sec-label" data-rv><b>09</b> — Academic Service &amp; Leadership</p>
+    <h2 class="sec-title fn-type" aria-label="Beyond the Classroom">
+      <span class="fn-type-text" data-type="Beyond the Classroom"></span><span class="fn-cursor" aria-hidden="true">_</span>
+    </h2>
     <article class="cv-card" data-rv>
       <h3>Academic Mentorship</h3>
       <p class="cv-detail">Supported students across disciplines through academic guidance, intellectual development, and assistance with educational goals.</p>
@@ -493,6 +517,9 @@ redirect_from:
   <!-- ============ 10 · CV PDF ============ -->
   <section class="cv-section" id="cv-pdf" data-reveal>
     <p class="sec-label" data-rv><b>10</b> — Curriculum Vitae</p>
+    <h2 class="sec-title fn-type" aria-label="The Full Dossier">
+      <span class="fn-type-text" data-type="The Full Dossier"></span><span class="fn-cursor" aria-hidden="true">_</span>
+    </h2>
     <article class="cv-card" data-rv>
       <h3>Available upon request</h3>
       <p class="cv-detail">
