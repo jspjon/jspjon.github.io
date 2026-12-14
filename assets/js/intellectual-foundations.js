@@ -1,122 +1,10 @@
 /* ============================================================
-   INTELLECTUAL FOUNDATIONS
-   Este archivo construye toda la sección: estilos, cabecera,
-   las 48 placas y su lógica. El .md solo lo invoca.
+   INTELLECTUAL FOUNDATIONS — Field Notes edition
+   Construye el muro de 48 placas dentro de #ref-grid.
+   La página provee: nav, hero, footer y estilos.
    ============================================================ */
 
-/* ---------- 1. ESTILOS ---------- */
-const REF_CSS = `
-:root{
-  --ref-bg:#faf9f7; --ref-border:#e5e1d9; --ref-accent:#9a8d78; --ref-muted:#817766;
-  --ref-text:#2a2a2a; --ref-num:#a69a84;
-  --ref-plate-hi:#f3f1ec; --ref-plate-lo:#eceae4;
-  --ref-photo-bg:#e6e3dc;
-  --ref-noimg-hi:#efede7; --ref-noimg-lo:#ded9cf;
-  --ref-frame:rgba(250,249,247,.5);
-  --ref-sys-bg:transparent;
-}
-.ref-system,.ref-system *{box-sizing:border-box;margin:0;padding:0}
-.ref-system{
-  font-family:"JetBrains Mono",monospace;-webkit-font-smoothing:antialiased;
-  background:var(--ref-sys-bg);color:var(--ref-text);margin:20px 0 80px;
-}
-
-/* ---------- El título del theme, fuera... ---------- */
-h1{display:none}
-/* ---------- ...pero el nuestro, dentro ---------- */
-.ref-header h1{display:block !important}
-
-/* ---------- Cabecera (compacta, mismo ritmo que am-header) ---------- */
-.ref-header{text-align:center;margin:0 auto 6px;padding:0 20px 24px;border-bottom:1px solid var(--ref-border)}
-.ref-header h2{font-size:.7rem;letter-spacing:.3em;text-transform:uppercase;color:var(--ref-accent);font-weight:500;margin-bottom:18px}
-.ref-header h1{font-size:clamp(1.8rem,4vw,2.4rem);font-weight:700;letter-spacing:-.02em;line-height:1.3;margin-bottom:14px}
-.ref-welcome{display:block;font-size:.55em;font-weight:500;letter-spacing:.02em;color:var(--ref-muted);margin-bottom:8px}
-.ref-main-title{display:block;font-size:1em;font-weight:700;letter-spacing:-.02em}
-.ref-header p{font-size:.78rem;color:var(--ref-muted);max-width:700px;margin:0 auto;line-height:1.75}
-.ref-actions-top{margin-top:18px;display:flex;justify-content:center}
-.ref-depth{font-size:.58rem;letter-spacing:.28em;text-transform:uppercase;color:var(--ref-accent);padding:5px 12px;border:1px solid var(--ref-border);background:rgba(154,141,120,.05)}
-
-/* ---------- Botón Source ---------- */
-.btn-src{
-  font-family:inherit;font-size:.58rem;letter-spacing:.16em;text-transform:uppercase;
-  padding:10px 12px;border:1px solid var(--ref-border);background:transparent;color:var(--ref-muted);
-  cursor:pointer;text-decoration:none;display:inline-block;transition:all .25s ease;
-}
-.btn-src:hover{border-color:var(--ref-accent);color:var(--ref-accent)}
-
-/* ---------- Muro de placas ---------- */
-.ref-grid{margin:52px auto 0;padding:0 20px;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
-.ref-card{
-  position:relative;overflow:hidden;display:flex;flex-direction:column;
-  background:var(--ref-bg);border:1px solid var(--ref-border);
-  opacity:0;transform:translateY(22px);
-  transition:opacity .7s ease,transform .7s cubic-bezier(.23,1,.32,1),border-color .35s ease,box-shadow .4s ease;
-}
-.ref-card.on{opacity:1;transform:none}
-.ref-card:hover{border-color:var(--ref-accent);transform:translateY(-5px);box-shadow:0 16px 34px -14px rgba(154,141,120,.25)}
-
-.ref-plate{padding:16px 16px 12px;border-bottom:1px solid var(--ref-border);background:linear-gradient(180deg,var(--ref-plate-hi),var(--ref-plate-lo))}
-.ref-photo{position:relative;aspect-ratio:4/5;border:1px solid var(--ref-border);overflow:hidden;background:var(--ref-photo-bg)}
-.ref-photo img{width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(1) contrast(1.07) brightness(1.01);transition:filter .5s ease,transform .8s cubic-bezier(.23,1,.32,1)}
-.ref-card:hover .ref-photo img{filter:grayscale(1) contrast(1.14);transform:scale(1.03)}
-.ref-photo::after{content:"";position:absolute;inset:7px;border:1px solid var(--ref-frame);pointer-events:none;z-index:2}
-.ref-photo.noimg img{display:none}
-.ref-photo.noimg::before{content:attr(data-mono);position:absolute;inset:0;display:grid;place-items:center;font-size:2.6rem;font-weight:800;letter-spacing:.06em;color:var(--ref-accent);z-index:1}
-.ref-photo.noimg{background:linear-gradient(160deg,var(--ref-noimg-hi),var(--ref-noimg-lo))}
-
-.ref-body{padding:18px 18px 16px;flex:1}
-.ref-row{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px;gap:8px}
-.ref-no{font-size:.62rem;letter-spacing:.22em;color:var(--ref-num);font-weight:700}
-.ref-dates{font-size:.6rem;letter-spacing:.1em;color:var(--ref-muted);text-align:right}
-.ref-name{font-size:1.02rem;font-weight:700;letter-spacing:-.01em;margin-bottom:10px}
-.ref-tag{display:inline-block;font-size:.58rem;letter-spacing:.2em;text-transform:uppercase;color:var(--ref-accent);padding:4px 9px;border:1px solid var(--ref-border);background:rgba(154,141,120,.05);margin-bottom:12px}
-.ref-desc{font-size:.66rem;line-height:1.6;color:var(--ref-muted)}
-.ref-quote{margin-top:14px;padding-left:12px;border-left:2px solid var(--ref-accent);font-style:italic;font-size:.64rem;line-height:1.8;opacity:.92}
-.ref-work{margin-top:13px;font-size:.58rem;letter-spacing:.16em;text-transform:uppercase;color:var(--ref-accent)}
-
-.ref-actions{display:flex;justify-content:center;padding:13px 18px;border-top:1px solid var(--ref-border)}
-
-/* ---------- Pie ---------- */
-.ref-footer{margin:44px auto 0;padding:20px;border-top:1px solid var(--ref-border);display:flex;justify-content:space-between;align-items:center;font-size:.62rem;color:var(--ref-muted);letter-spacing:.15em;text-transform:uppercase;flex-wrap:wrap;gap:14px}
-.ref-status{display:flex;align-items:center;gap:8px}
-.ref-dot{width:6px;height:6px;border-radius:50%;background:var(--ref-accent);animation:refPulse 2.5s ease-in-out infinite}
-@keyframes refPulse{0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(154,141,120,.4)}50%{opacity:.5;box-shadow:0 0 0 4px rgba(154,141,120,0)}}
-
-/* ---------- MODO OSCURO — Crema Nocturno 🌙 ---------- */
-html[data-theme="dark"] .ref-system,
-body[data-theme="dark"] .ref-system,
-body.dark .ref-system,
-body.dark-mode .ref-system,
-body.theme-dark .ref-system,
-html.dark .ref-system,
-html.dark-mode .ref-system{
-  --ref-bg:#211e19; --ref-border:#3b3529; --ref-accent:#c9b48c; --ref-muted:#a89d88;
-  --ref-text:#ece5d6; --ref-num:#c9b48c;
-  --ref-plate-hi:#2a261f; --ref-plate-lo:#211e19;
-  --ref-photo-bg:#26221c;
-  --ref-noimg-hi:#2a261f; --ref-noimg-lo:#1c1915;
-  --ref-frame:rgba(233,226,214,.15);
-  --ref-sys-bg:transparent;
-}
-
-@media(max-width:560px){
-  .ref-grid{padding:0 14px}
-  .ref-plate{padding:12px 12px 10px}
-  .ref-body{padding:16px 15px 14px}
-  .ref-name{font-size:.95rem}
-}
-@media(prefers-reduced-motion:reduce){
-  .ref-card{opacity:1;transform:none;transition:none}
-  .ref-dot{animation:none}
-}
-
-/* ---------- Reclamar el hueco vacío de la derecha (reservado por el tema para el índice/TOC, que no usas) ---------- */
-@media(min-width:1024px){
-  .page,.archive{padding-right:0 !important}
-}
-`;
-
-/* ---------- 2. DATOS — 48 referentes ---------- */
+/* ---------- DATOS — 48 referentes ---------- */
 const PLATES=[
 { no:"REF.01", name:"Aristotle", slug:"aristotle", dates:"384–322 BC", origin:"Stagira, Greece",
   role:"Political Philosophy · Natural Law",
@@ -457,56 +345,15 @@ const PLATES=[
   files:["Javier Milei - Presidencia (crop).jpg","Javier Milei 2023 (cropped).jpg","Javier Milei.jpg","Retrato oficial de Javier Milei (cropped).jpg","Javier Milei - Davos 2024 (cropped).jpg"], pos:[50,15] }
 ];
 
-/* ---------- 3. CONSTRUCCIÓN ---------- */
+/* ---------- CONSTRUCCIÓN ---------- */
 const HOST=r=>r.host||"commons.wikimedia.org";
 const special=(r,f,w)=>`https://${HOST(r)}/wiki/Special:FilePath/${encodeURIComponent(f)}?width=${w}`;
 const commonsPage=r=>`https://${HOST(r)}/wiki/File:${r.fileUsed||r.files[0]}`;
 
 (function build(){
-  /* fuente JetBrains Mono (auto, solo si la página no la carga ya) */
-  if(!document.querySelector('link[href*="JetBrains+Mono"]')){
-    const fontLink=document.createElement("link");
-    fontLink.rel="stylesheet";
-    fontLink.href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&display=swap";
-    document.head.appendChild(fontLink);
-  }
+  const grid=document.getElementById("ref-grid");
+  if(!grid) return;
 
-  /* estilos */
-  const st=document.createElement("style");
-  st.textContent=REF_CSS;
-  document.head.appendChild(st);
-
-  /* raíz (creada por el .md; si no existe, se crea aquí) */
-  let root=document.getElementById("ref-root");
-  if(!root){
-    root=document.createElement("div");
-    root.id="ref-root";
-    (document.querySelector("article")||document.querySelector("main")||document.body).appendChild(root);
-  }
-
-  root.innerHTML=`
-  <div class="ref-system">
-    <header class="ref-header">
-      <h2>Intellectual Lineage</h2>
-      <h1><span class="ref-welcome">On the shoulders of giants</span><span class="ref-main-title">Intellectual Foundations</span></h1>
-      <p>Forty-eight minds in philosophy, law, accounting, economics, and political leadership —
-      the scholars and statesmen whose ideas inform the research, teaching, and writing
-      collected on this site.</p>
-      <div class="ref-actions-top">
-        <span class="ref-depth">48 Plates · 384 BC — 1970</span>
-      </div>
-    </header>
-
-    <section class="ref-grid" id="refGrid" aria-label="Portrait plates"></section>
-
-    <footer class="ref-footer">
-      <div class="ref-status"><span class="ref-dot"></span><span>Archive Operational</span></div>
-      <div>Portraits via Wikimedia Commons &amp; Wikipedia</div>
-      <div>For Reference &amp; Study</div>
-    </footer>
-  </div>`;
-
-  const grid=root.querySelector("#refGrid");
   grid.innerHTML=PLATES.map((r,i)=>`
   <article class="ref-card" id="plate-${i}">
     <div class="ref-plate">
@@ -530,22 +377,24 @@ const commonsPage=r=>`https://${HOST(r)}/wiki/File:${r.fileUsed||r.files[0]}`;
   function loadWithFallbacks(card,r){
     const img=card.querySelector(".ref-photo img");
     const link=card.querySelector(".btn-src");
+    /* ★ NUEVO: ahora sí se aplica el encuadre pos:[x,y] de cada placa */
+    img.style.objectPosition=(r.pos?r.pos[0]+"% "+r.pos[1]+"%":"50% 50%");
     let k=0;
     img.onload=()=>{ r.fileUsed=r.files[k]; link.href=commonsPage(r); };
     img.onerror=()=>{
       k++;
       if(k<r.files.length) img.src=special(r,r.files[k],900);
-      else{img.onerror=null;card.querySelector(".ref-photo").classList.add("noimg")}
+      else{ img.onerror=null; card.querySelector(".ref-photo").classList.add("noimg"); }
     };
     img.src=special(r,r.files[0],900);
   }
 
   const cards=grid.querySelectorAll(".ref-card");
   const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if(reduced){cards.forEach(c=>c.classList.add("on"))}
+  if(reduced){ cards.forEach(c=>c.classList.add("on")); }
   else{
     const io=new IntersectionObserver(es=>es.forEach((e,i)=>{
-      if(e.isIntersecting){setTimeout(()=>e.target.classList.add("on"),(i%3)*90);io.unobserve(e.target)}
+      if(e.isIntersecting){ setTimeout(()=>e.target.classList.add("on"),(i%3)*90); io.unobserve(e.target); }
     }),{threshold:.1});
     cards.forEach(c=>io.observe(c));
   }
