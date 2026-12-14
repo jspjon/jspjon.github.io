@@ -1,8 +1,10 @@
 /* =========================================================
    ASCENSOR SVG — Sistema Subterráneo (8 niveles) · Field Notes
-   [v6.1] Visible solo en la zona de niveles (fail-safe):
+   [v6.2] Visible solo en la zona de niveles (fail-safe):
    por defecto se ve; el JS le quita visibilidad fuera de zona.
-   Ruta de sonido absoluta + botón ♪ en tema oscuro.
+   Aparece cuando el marcador "00" del Main Entrance llega
+   a la altura de la cabina. Ruta de sonido absoluta +
+   botón ♪ en tema oscuro.
    ========================================================= */
 (function () {
   var initialized = false;
@@ -394,11 +396,13 @@
       levels.forEach(function (l, idx) { l.classList.toggle('floor-active', isDocked && idx === currentFloor); });
       cabin.classList.toggle('doors-open', isDocked);
 
-      /* [v6.1] Visible solo en la zona de niveles.
+      /* [v6.2] Aparece cuando el marcador "00" (Main Entrance)
+         llega a la altura de la cabina (centro de la pantalla).
          Fail-safe: si esto nunca corre, el ascensor queda visible.
-         Ajusta 0.55 / 0.30 para que aparezca antes o después. */
+         Ajusta 0.45 para que aparezca antes o después. */
       var sysRect = levels[0].parentElement.getBoundingClientRect();
-      var inZone = sysRect.top < window.innerHeight * 0.55 && sysRect.bottom > window.innerHeight * 0.30;
+      var m0Rect = levels[0].querySelector('.sys-depth-marker').getBoundingClientRect();
+      var inZone = m0Rect.top < window.innerHeight * 0.45 && sysRect.bottom > window.innerHeight * 0.30;
       if (container) container.classList.toggle('elevator-off', !inZone);
     }
 
