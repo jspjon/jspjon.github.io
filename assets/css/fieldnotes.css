@@ -302,3 +302,17 @@ footer{ border-top: 1px solid var(--line); padding: clamp(80px, 12vh, 130px) cla
 .connect-item strong{ display:block; font-family:var(--f-disp); font-weight:600; font-size:1rem; }
 .connect-item .ci-desc{ display:block; font-size:.62rem; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); margin-top:3px; }
 @media (max-width:640px){ .connect-grid{ grid-template-columns:1fr; } }
+
+/* ---------- FOOTER v2 (Fin. + social + ©) ---------- */
+.fin-head{ display:flex; align-items:flex-end; justify-content:space-between; gap:24px; flex-wrap:wrap; }
+.fin-social{ display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
+.fin-social a{
+  width:40px; height:40px; border-radius:50%;
+  border:1px solid var(--line);
+  display:grid; place-items:center;
+  color:var(--muted); transition:all .25s;
+}
+.fin-social a:hover{ color:var(--gold-2); border-color:var(--gold); transform:translateY(-2px); }
+.fin-social svg{ width:17px; height:17px; display:block; }
+.fin-social .ico-stroke{ fill:none; stroke:currentColor; stroke-width:1.7; }
+.fin-social .ico-fill{ fill:currentColor; }
