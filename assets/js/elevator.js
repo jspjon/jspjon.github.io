@@ -416,4 +416,9 @@
   init();
   document.addEventListener('DOMContentLoaded', init);
   window.addEventListener('load', init);
+
+         /* [NUEVO] el ascensor solo se ve en la zona de niveles */
+      var sysRect = levels[0].parentElement.getBoundingClientRect();
+      var inZone = sysRect.top < window.innerHeight * 0.55 && sysRect.bottom > window.innerHeight * 0.30;
+      if (container) container.classList.toggle('elevator-on', inZone);
 })();
