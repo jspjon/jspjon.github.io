@@ -181,6 +181,10 @@ footer-label: "Essays & Op-Eds"
   </div>
 </footer>
 
+{% include fieldnotes-footer.html %}
+
+<script defer src="/assets/js/fieldnotes.js"></script>
+
 <script defer src="/assets/js/fieldnotes.js"></script>
 </body>
 </html>
