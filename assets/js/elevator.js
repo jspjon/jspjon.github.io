@@ -396,13 +396,11 @@
       levels.forEach(function (l, idx) { l.classList.toggle('floor-active', isDocked && idx === currentFloor); });
       cabin.classList.toggle('doors-open', isDocked);
 
-      /* [v6.2] Aparece cuando el marcador "00" (Main Entrance)
-         llega a la altura de la cabina (centro de la pantalla).
-         Fail-safe: si esto nunca corre, el ascensor queda visible.
-         Ajusta 0.45 para que aparezca antes o después. */
+           /* [v6.3] Aparece cuando la zona de niveles llega al tope de la
+         pantalla: ya pasaste el hero y el marquee — piso 00.
+         Fail-safe: si esto nunca corre, el ascensor queda visible. */
       var sysRect = levels[0].parentElement.getBoundingClientRect();
-      var m0Rect = levels[0].querySelector('.sys-depth-marker').getBoundingClientRect();
-      var inZone = m0Rect.top < window.innerHeight * 0.45 && sysRect.bottom > window.innerHeight * 0.30;
+      var inZone = sysRect.top < 0 && sysRect.bottom > window.innerHeight * 0.30;
       if (container) container.classList.toggle('elevator-off', !inZone);
     }
 
