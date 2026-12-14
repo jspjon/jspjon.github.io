@@ -1,16 +1,14 @@
 /* =========================================================
-   ASCENSOR SVG — Sistema Subterráneo (8 niveles)
-   Cabina alta + 2 pantallas (pisos / metros).
-   Interior iluminado: barra de luz de techo, degradado
-   cálido, viñeta de paredes y reflejo en el piso.
-   Piezas identificadas por GEOMETRÍA.
+   ASCENSOR SVG — Sistema Subterráneo (8 niveles) · Field Notes
+   Cabina alta + 2 pantallas (pisos / metros). Interior iluminado.
+   [v6.0] Ruta de sonido absoluta + botón ♪ en tema oscuro.
    ========================================================= */
 (function () {
   var initialized = false;
 
   /* CONFIGURACIÓN DE SONIDO */
   var SOUND = {
-    doorsURL:    'assets/sounds/doors.mp3',
+    doorsURL:    '/assets/sounds/doors.mp3',   /* [CAMBIADO] ruta absoluta */
     doorsVolume: 0.20,
     doorsOffset: 0
   };
@@ -51,15 +49,15 @@
         '@keyframes stripPulse{0%,100%{opacity:.82}50%{opacity:1}}' +
         '.elevator-mute{position:absolute;top:calc(100% + 12px);left:50%;transform:translateX(-50%);' +
         'z-index:5;font-family:"JetBrains Mono",monospace;font-size:.5rem;letter-spacing:.12em;' +
-        'padding:3px 7px;border:1px solid #d9d3c6;background:#faf9f7;color:#817766;' +
-        'cursor:pointer;transition:all .25s ease;box-shadow:0 2px 8px rgba(0,0,0,.18);white-space:nowrap}' +
+        'padding:3px 7px;border:1px solid var(--line,#3b3529);background:var(--bg-2,#171410);color:var(--muted,#a89a80);' +
+        'cursor:pointer;transition:all .25s ease;box-shadow:0 2px 8px rgba(0,0,0,.35);white-space:nowrap}' +
         '.elevator-mute:hover{border-color:var(--led-on);color:var(--led-on)}' +
-        '.elevator-mute.off{color:#b9b09c}' +
+        '.elevator-mute.off{color:#5c5443}' +
         '.subterranean-system .sys-level .sys-content-card .sys-access{' +
         'right:26px;top:50%;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;' +
         'border:1px solid var(--sys-border);background:var(--sys-bg);color:var(--sys-accent);' +
         'font-size:1rem;transform:translateY(-50%) translateX(-10px);' +
-        'box-shadow:0 2px 10px -6px rgba(42,42,42,.25)}' +
+        'box-shadow:0 2px 10px -6px rgba(0,0,0,.4)}' +
         '.subterranean-system .sys-level .sys-content-card:hover .sys-access{' +
         'opacity:1;transform:translateY(-50%) translateX(0) scale(1.05);' +
         'background:var(--led-on);color:#191713;border-color:var(--led-on);' +
@@ -85,9 +83,7 @@
       svg.appendChild(down);
     })();
 
-    /* =====================================================
-       Recorte de cabina por GEOMETRÍA
-       ===================================================== */
+    /* Recorte de cabina por GEOMETRÍA */
     (function injectScreens() {
       var svg = cabin.querySelector('svg');
       if (!svg || svg.querySelector('#svgDepthDisplay')) return;
@@ -136,7 +132,7 @@
       var glow = svg.querySelector('.door-light');
       if (glow) { glow.setAttribute('cy', '127'); glow.setAttribute('ry', '66'); }
       var bulb = svg.querySelector('.cabin-light');
-      if (bulb) bulb.parentNode.removeChild(bulb); /* [CAMBIADO] la luz ahora es la barra de techo */
+      if (bulb) bulb.parentNode.removeChild(bulb);
 
       var metersScreen;
       if (screens[1]) {
@@ -162,12 +158,7 @@
       svg.appendChild(m);
     })();
 
-    /* =====================================================
-       [NUEVO] INTERIOR ILUMINADO — estilo cabina real:
-       degradado cálido, barra de luz de techo, viñeta
-       de paredes, líneas de panel y reflejo en el piso.
-       Todo se pinta DEBAJO de las puertas (tapado cerrado).
-       ===================================================== */
+    /* Interior iluminado */
     (function injectInterior() {
       var svg = cabin.querySelector('svg');
       if (!svg || svg.querySelector('#intBase')) return;
@@ -179,7 +170,6 @@
         svg.insertBefore(defs, svg.firstChild);
       }
 
-      /* Degradado vertical del interior: techo dorado → piso oscuro */
       var intGrad = document.createElementNS(NS, 'linearGradient');
       intGrad.setAttribute('id', 'intGrad');
       intGrad.setAttribute('x1', '0'); intGrad.setAttribute('y1', '0');
@@ -192,7 +182,6 @@
       });
       defs.appendChild(intGrad);
 
-      /* Viñeta horizontal: paredes que se oscurecen a los lados */
       var intShade = document.createElementNS(NS, 'linearGradient');
       intShade.setAttribute('id', 'intShade');
       intShade.setAttribute('x1', '0'); intShade.setAttribute('y1', '0');
@@ -213,7 +202,6 @@
         else svg.appendChild(el);
       }
 
-      /* Base del interior */
       var base = document.createElementNS(NS, 'rect');
       base.setAttribute('id', 'intBase');
       base.setAttribute('x', '16'); base.setAttribute('y', '68');
@@ -221,14 +209,12 @@
       base.setAttribute('fill', 'url(#intGrad)');
       add(base);
 
-      /* Resplandor bajo la barra de luz */
       var bloom1 = document.createElementNS(NS, 'ellipse');
       bloom1.setAttribute('cx', '60'); bloom1.setAttribute('cy', '79');
       bloom1.setAttribute('rx', '36'); bloom1.setAttribute('ry', '11');
       bloom1.setAttribute('fill', 'rgba(255,224,150,.32)');
       add(bloom1);
 
-      /* Barra de luz de techo */
       var strip = document.createElementNS(NS, 'rect');
       strip.setAttribute('class', 'light-strip');
       strip.setAttribute('x', '38'); strip.setAttribute('y', '73');
@@ -237,14 +223,12 @@
       strip.setAttribute('fill', '#ffedbe');
       add(strip);
 
-      /* Segundo halo (luz que baja por la cabina) */
       var bloom2 = document.createElementNS(NS, 'ellipse');
       bloom2.setAttribute('cx', '60'); bloom2.setAttribute('cy', '94');
       bloom2.setAttribute('rx', '30'); bloom2.setAttribute('ry', '14');
       bloom2.setAttribute('fill', 'rgba(255,214,130,.15)');
       add(bloom2);
 
-      /* Líneas de panel en las paredes */
       ['28', '36', '84', '92'].forEach(function (lx) {
         var l = document.createElementNS(NS, 'line');
         l.setAttribute('x1', lx); l.setAttribute('x2', lx);
@@ -254,7 +238,6 @@
         add(l);
       });
 
-      /* Reflejo de la luz en el piso */
       var refl1 = document.createElementNS(NS, 'ellipse');
       refl1.setAttribute('cx', '60'); refl1.setAttribute('cy', '181');
       refl1.setAttribute('rx', '32'); refl1.setAttribute('ry', '6');
@@ -267,7 +250,6 @@
       refl2.setAttribute('fill', 'rgba(255,214,130,.22)');
       add(refl2);
 
-      /* Viñeta de paredes (encima de todo el interior) */
       var shade = document.createElementNS(NS, 'rect');
       shade.setAttribute('x', '16'); shade.setAttribute('y', '68');
       shade.setAttribute('width', '88'); shade.setAttribute('height', '118');
@@ -277,11 +259,9 @@
 
     var depthDisplay = document.getElementById('svgDepthDisplay');
 
-    /* =====================================================
-       MOTOR DE AUDIO — doors.mp3
-       ===================================================== */
+    /* Motor de audio — doors.mp3 */
     var soundOn = true;
-    try { soundOn = localStorage.getItem('elevSnd') !== 'off'; } catch (e) { /* modo privado */ }
+    try { soundOn = localStorage.getItem('elevSnd') !== 'off'; } catch (e) {}
     var actx = null, master = null, doorsBuf = null;
 
     function ensureCtx() {
@@ -337,7 +317,7 @@
     muteBtn.setAttribute('aria-label', 'Sonido del ascensor');
     muteBtn.addEventListener('click', function () {
       soundOn = !soundOn;
-      try { localStorage.setItem('elevSnd', soundOn ? 'on' : 'off'); } catch (e) { /* noop */ }
+      try { localStorage.setItem('elevSnd', soundOn ? 'on' : 'off'); } catch (e) {}
       muteBtn.textContent = soundOn ? '♪ ON' : '♪ OFF';
       muteBtn.classList.toggle('off', !soundOn);
       if (soundOn) ensureCtx();
