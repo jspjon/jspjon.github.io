@@ -1,149 +1,201 @@
 ---
-layout: archive
-title: "Curriculum Vitae"
+layout: null
 permalink: /cv/
-author_profile: true
 redirect_from:
   - /resume
 ---
-
 {% include base_path %}
-
-<!-- JETBRAINS MONO FONT -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Curriculum Vitae — Jonathan Simon P. · Field Notes</title>
+<meta name="description" content="Comprehensive professional dossier documenting academic credentials, research experience, and achievements.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📝</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/system.css">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/fieldnotes.css">
+<script defer src="https://cdn.jsdelivr.net/npm/animejs@3.2.2/lib/anime.min.js"></script>
 
 <style>
-/* HEADER DEL SISTEMA — INTACTO */
-h1{display:none}
-.am-header h1{display:block!important}
-.am-header{text-align:center;margin:0 auto 6px;padding:0 20px 24px;border-bottom:1px solid #e5e1d9}
-.am-header h2{font-size:.7rem;letter-spacing:.3em;text-transform:uppercase;color:#9a8d78;font-weight:500;margin-bottom:18px}
-.am-header h1{font-size:clamp(1.8rem,4vw,2.4rem);font-weight:700;letter-spacing:-.02em;line-height:1.3;margin-bottom:14px;color:#2a2a2a}
-.am-welcome{display:block;font-size:.55em;font-weight:500;letter-spacing:.02em;color:#817766;margin-bottom:8px}
-.am-main-title{display:block;font-size:1em;font-weight:700;letter-spacing:-.02em}
-.am-header>p{font-size:.78rem;color:#817766;max-width:700px;margin:0 auto;line-height:1.75}
-.am-depth{display:inline-block;font-size:.58rem;letter-spacing:.28em;text-transform:uppercase;color:#9a8d78;padding:5px 12px;border:1px solid #e5e1d9;background:rgba(154,141,120,.05);margin-top:18px}
+/* ---- Estilos específicos del CV ---- */
+.cv-wrap{ max-width:1180px; margin:0 auto; padding: clamp(50px,8vh,90px) clamp(16px,5vw,56px) clamp(60px,9vh,100px); }
+.cv-section{ margin-top: clamp(44px, 7vh, 76px); scroll-margin-top: 96px; }
+.cv-section:first-of-type{ margin-top: 0; }
 
-/* CV — PALETA ÚNICA (opción B) */
-.cv-page{--line:#e5e1d9;--muted:#817766;--accent:#9a8d78;--text:#2a2a2a;color:var(--text);margin:0 0 36px;font-family:"JetBrains Mono",monospace;font-size:.75rem;line-height:1.9}
-html[data-theme="dark"] .cv-page,body[data-theme="dark"] .cv-page{--line:#3b3529;--muted:#a89d88;--accent:#c9b48c;--text:#ece5d6}
-.cv-section{margin-top:36px}
-.cv-heading{display:flex;align-items:baseline;gap:15px;margin:0 0 20px;padding-bottom:12px;border-bottom:1px solid var(--line);font-family:"JetBrains Mono",monospace;font-size:1.12rem;line-height:1.7;font-weight:600}
-.cv-number{color:var(--accent);font-size:.72rem;font-weight:400;letter-spacing:.08em}
-.cv-entry{display:flex;flex-direction:row;justify-content:space-between;align-items:center;gap:25px;padding:24px 22px 20px;border:1px solid var(--line);border-radius:4px;margin-bottom:14px;background-color:transparent;transition:border-color .25s ease,transform .25s ease,box-shadow .25s ease}
-.cv-entry:hover{border-color:var(--accent);transform:translateY(-2px);box-shadow:0 4px 12px rgba(154,141,120,.1)}
-.cv-entry:last-child{margin-bottom:0}
-.cv-entry .cv-info{flex:1;display:flex;flex-direction:column;gap:6px}
-.cv-entry .cv-date{color:var(--accent);font-size:.72rem;font-weight:700;letter-spacing:.08em;margin-bottom:2px}
-.cv-entry h3{margin:0 0 4px;font-family:"JetBrains Mono",monospace;font-size:1rem;line-height:1.7;font-weight:600}
-.cv-institution{margin:0;font-size:.78rem;line-height:1.7;font-weight:600;opacity:.8}
-.cv-abbr{margin-left:7px;padding:2px 7px;border:1px solid var(--line);border-radius:3px;color:var(--accent);font-size:.62rem;letter-spacing:.06em;white-space:nowrap}
-.cv-detail{margin:4px 0 0;font-size:.75rem;line-height:1.9;color:var(--muted)}
-.cv-logo-box{flex-shrink:0;width:110px;height:110px;display:flex;align-items:center;justify-content:center;padding:12px;border:1px solid var(--line);border-radius:4px;background:#fff;transition:border-color .25s ease}
-.cv-entry:hover .cv-logo-box{border-color:var(--accent)}
-.cv-university-logo{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;display:block}
-.cv-experience-list{display:grid;gap:14px}
-.cv-card{padding:24px 22px 20px;border:1px solid var(--line);border-radius:4px;transition:border-color .25s ease,transform .25s ease}
-.cv-card:hover{border-color:var(--accent);transform:translateY(-2px)}
-.cv-card-top{display:flex;justify-content:space-between;align-items:baseline;gap:15px}
-.cv-card h3,.cv-skill h3{margin:0 0 10px;font-family:"JetBrains Mono",monospace;font-size:1rem;line-height:1.7;font-weight:600}
-.cv-card-date{color:var(--muted);font-size:.62rem;letter-spacing:.06em;line-height:1.6;text-transform:uppercase;white-space:nowrap}
-.cv-org{margin:0 0 16px;color:var(--muted);font-size:.78rem;line-height:1.7;opacity:.8}
-.cv-label{display:block;margin:17px 0 8px;color:var(--muted);font-size:.62rem;letter-spacing:.06em;text-transform:uppercase}
-.cv-list{margin:0;padding-left:24px;font-size:.75rem;line-height:1.9;list-style:disc}
-.cv-list li::marker{color:var(--accent)}
-.cv-list li{margin-bottom:6px}
-.cv-supervisor{margin:17px 0 0;padding-top:13px;border-top:1px solid var(--line);color:var(--muted);font-size:.68rem;line-height:1.9}
-.cv-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.cv-skill{padding:24px 22px 20px;border:1px solid var(--line);border-radius:4px;transition:border-color .25s ease}
-.cv-skill:hover{border-color:var(--accent)}
-.cv-skill p{margin:0;font-size:.75rem;line-height:1.9;opacity:.8}
-.cv-language-list{display:flex;flex-wrap:wrap;gap:13px}
-.cv-language{flex:1 1 160px;display:flex;justify-content:space-between;align-items:center;padding:17px 18px;border:1px solid var(--line);border-radius:4px}
-.cv-language>div{display:flex;flex-direction:column;align-items:center}
-.cv-language strong{display:block;font-size:.85rem;margin-bottom:4px;text-align:center}
-.cv-language span{display:block;color:var(--muted);font-size:.68rem;text-align:center;margin:0}
-.cv-language-flag{width:48px;height:48px;border-radius:50%;object-fit:cover;flex-shrink:0}
-.cv-generated ul{margin:0;padding:0;list-style:none}
-.cv-generated li{padding:17px 0;border-bottom:1px solid var(--line);font-size:.75rem;line-height:1.9}
-.cv-generated li:last-child{border-bottom:0}
+/* 01 · Education */
+.cv-entry{
+  display:grid; grid-template-columns: 1fr auto; gap:22px; align-items:center;
+  padding:22px 20px; border:1px solid var(--line); border-radius:10px;
+  background:var(--bg-2); margin-bottom:14px;
+  transition:border-color .25s, transform .25s;
+}
+.cv-entry:hover{ border-color:var(--gold); transform:translateY(-2px); }
+.cv-entry .cv-info{ display:flex; flex-direction:column; gap:6px; }
+.cv-entry .cv-date{ color:var(--gold); font-size:.66rem; font-weight:700; letter-spacing:.14em; text-transform:uppercase; }
+.cv-entry h3{ margin:0; font-family:var(--f-disp); font-weight:600; font-size:1.05rem; line-height:1.4; }
+.cv-institution{ margin:0; font-size:.74rem; color:var(--ink); opacity:.85; }
+.cv-abbr{ margin-left:8px; padding:2px 8px; border:1px solid var(--line); border-radius:3px; color:var(--gold); font-size:.58rem; letter-spacing:.12em; white-space:nowrap; }
+.cv-detail{ margin:4px 0 0; font-size:.74rem; line-height:1.9; color:var(--muted); }
+/* Logos: fondo blanco SIEMPRE (son SVG/PNG para fondo claro) */
+.cv-logo-box{
+  width:110px; height:110px; display:flex; align-items:center; justify-content:center;
+  padding:12px; border:1px solid var(--line); border-radius:10px;
+  background:#f7f3ea; transition:border-color .25s;
+}
+.cv-entry:hover .cv-logo-box{ border-color:var(--gold); }
+.cv-university-logo{ max-width:100%; max-height:100%; width:auto; height:auto; object-fit:contain; display:block; }
 
-/* SECTION 07 — CERTIFICATION ARCHIVE (buscador + filtros) */
-.ca-chips{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 0}
-.ca-chips span{font-size:.58rem;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);padding:5px 12px;border:1px solid var(--line);background:rgba(154,141,120,.05)}
-.ca-controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:20px}
-.ca-search{flex:1 1 240px;font-family:inherit;font-size:.68rem;letter-spacing:.04em;color:var(--text);background:transparent;border:1px solid var(--line);padding:9px 12px;border-radius:3px}
-.ca-search:focus{outline:none;border-color:var(--accent)}
-.ca-chip{font-family:inherit;font-size:.55rem;letter-spacing:.14em;text-transform:uppercase;padding:7px 11px;background:transparent;color:var(--muted);border:1px solid var(--line);border-radius:3px;cursor:pointer;transition:all .2s}
-.ca-chip.active{color:var(--accent);border-color:var(--accent);background:rgba(154,141,120,.07)}
-.ca-count{font-size:.58rem;letter-spacing:.14em;color:var(--muted);margin-left:auto;font-variant-numeric:tabular-nums;white-space:nowrap}
-.ca-tbl-wrap{overflow-x:auto;margin-top:14px}
-.ca-tbl{width:100%;border-collapse:collapse}
-.ca-tbl thead th{font-size:.52rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);font-weight:500;text-align:left;padding:0 12px 9px;border-bottom:1px solid var(--text)}
-.ca-tbl td{padding:8px 12px;border-bottom:1px solid var(--line);font-size:.7rem}
-.ca-tbl tbody tr{transition:background .15s,box-shadow .15s}
-.ca-tbl tbody tr:hover{background:rgba(154,141,120,.05);box-shadow:inset 2px 0 0 var(--accent)}
-.ca-no{font-size:.62rem;font-weight:700;letter-spacing:.08em;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
-.ca-rg{font-size:.55rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
-.ca-ins{font-size:.66rem;color:var(--muted);white-space:nowrap}
+/* 02 · Experience + tarjetas */
+.cv-experience-list{ display:grid; gap:14px; }
+.cv-card{ padding:22px 20px; border:1px solid var(--line); border-radius:10px; background:var(--bg-2); transition:border-color .25s, transform .25s; }
+.cv-card:hover{ border-color:var(--gold); transform:translateY(-2px); }
+.cv-card-top{ display:flex; justify-content:space-between; align-items:baseline; gap:15px; }
+.cv-card h3{ margin:0 0 10px; font-family:var(--f-disp); font-weight:600; font-size:1.02rem; line-height:1.45; }
+.cv-card-date{ color:var(--muted); font-size:.58rem; letter-spacing:.16em; text-transform:uppercase; white-space:nowrap; }
+.cv-org{ margin:0 0 14px; color:var(--muted); font-size:.74rem; }
+.cv-label{ display:block; margin:15px 0 8px; color:var(--gold); font-size:.56rem; letter-spacing:.24em; text-transform:uppercase; }
+.cv-list{ margin:0; padding-left:20px; font-size:.76rem; line-height:1.9; list-style:disc; color:#cdc3ac; }
+.cv-list li::marker{ color:var(--gold); }
+.cv-list li{ margin-bottom:6px; }
+.cv-supervisor{ margin:15px 0 0; padding-top:12px; border-top:1px solid var(--line); color:var(--muted); font-size:.66rem; }
 
-/* BADGES — ESQUEMA 1 · TINTE DORADO (misma caja, baño sutil) */
-.ca-tp{display:inline-block;font-size:.52rem;letter-spacing:.16em;text-transform:uppercase;padding:3px 8px;white-space:nowrap;border-radius:2px;border:1px solid var(--line);color:var(--muted);background:transparent}
-.ca-tp-diploma{background:rgba(154,141,120,.10);color:var(--accent)}
-.ca-tp-simulation{background:rgba(154,141,120,.05);color:var(--accent)}
-.ca-tp-course{color:var(--muted)}
-.ca-pn{font-size:.72rem}
-.ca-ps{display:block;font-size:.56rem;letter-spacing:.06em;color:var(--muted);margin-top:2px}
-.ca-empty td{text-align:center;color:var(--muted);padding:22px;font-size:.68rem}
-@media (max-width:640px){.ca-ins{display:none}}
+/* 03/04 · Grids */
+.cv-grid{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
+.cv-skill{ padding:22px 20px; border:1px solid var(--line); border-radius:10px; background:var(--bg-2); transition:border-color .25s; }
+.cv-skill:hover{ border-color:var(--gold); }
+.cv-skill h3{ margin:0 0 8px; font-family:var(--f-disp); font-weight:600; font-size:1rem; }
+.cv-skill p{ margin:0; font-size:.75rem; line-height:1.9; color:var(--muted); }
 
-/* SECTION 10 — CV ON REQUEST */
-.cv-btn{display:inline-block;font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;padding:10px 14px;border:1px solid var(--line);color:var(--muted);text-decoration:none;transition:all .25s ease}
-.cv-btn:hover{border-color:var(--accent);color:var(--accent)}
-.cv-details{margin-top:14px}
-.cv-details summary{cursor:pointer;font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);padding:12px 16px;border:1px solid var(--line);transition:all .25s ease}
-.cv-details summary:hover{color:var(--accent);border-color:var(--accent)}
-.cv-details[open] summary{color:var(--accent);border-color:var(--accent)}
-.cv-footer{margin-top:30px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:.68rem;line-height:1.9}
-#cv-pdf iframe{min-height:800px}
+/* 05 · Languages */
+.cv-language-list{ display:flex; flex-wrap:wrap; gap:14px; }
+.cv-language{ flex:1 1 180px; display:flex; justify-content:space-between; align-items:center; gap:14px; padding:16px 18px; border:1px solid var(--line); border-radius:10px; background:var(--bg-2); transition:border-color .25s; }
+.cv-language:hover{ border-color:var(--gold); }
+.cv-language>div{ display:flex; flex-direction:column; }
+.cv-language strong{ font-family:var(--f-disp); font-size:.95rem; margin-bottom:2px; }
+.cv-language span{ color:var(--muted); font-size:.62rem; letter-spacing:.16em; text-transform:uppercase; }
+.cv-language-flag{ width:44px; height:44px; border-radius:50%; object-fit:cover; border:1px solid var(--line); }
 
-/* PALETA ÚNICA — aplicada a todo el CV (cabecera y logos intactos: fondo blanco SIEMPRE) */
-.cv-heading,.cv-entry h3,.cv-card h3,.cv-skill h3,.cv-institution{color:var(--text);opacity:1}
-.cv-detail,.cv-org,.cv-card-date,.cv-label,.cv-supervisor,.cv-language span,.cv-skill p,.cv-footer{color:var(--muted);opacity:1}
-.cv-number,.cv-entry .cv-date,.cv-abbr,.cv-list li::marker{color:var(--accent);opacity:1}
+/* 07 · Certification Archive */
+.ca-chips{ display:flex; flex-wrap:wrap; gap:10px; margin:0 0 6px; }
+.ca-chips span{ font-size:.56rem; letter-spacing:.22em; text-transform:uppercase; color:var(--gold); padding:5px 12px; border:1px solid rgba(223,181,106,.25); border-radius:999px; background:rgba(223,181,106,.06); }
+.ca-controls{ display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-top:18px; }
+.ca-search{ flex:1 1 240px; font-family:inherit; font-size:.68rem; color:var(--ink); background:transparent; border:1px solid var(--line); padding:10px 12px; border-radius:6px; }
+.ca-search::placeholder{ color:var(--muted); }
+.ca-search:focus{ outline:none; border-color:var(--gold); }
+.ca-chip{ font-family:inherit; font-size:.55rem; letter-spacing:.14em; text-transform:uppercase; padding:8px 13px; background:transparent; color:var(--muted); border:1px solid var(--line); border-radius:999px; cursor:pointer; transition:all .2s; }
+.ca-chip:hover{ color:var(--gold-2); border-color:var(--gold); }
+.ca-chip.active{ color:#12100c; background:var(--gold); border-color:var(--gold); }
+.ca-count{ font-size:.58rem; letter-spacing:.14em; color:var(--muted); margin-left:auto; font-variant-numeric:tabular-nums; white-space:nowrap; }
+.ca-tbl-wrap{ overflow-x:auto; margin-top:16px; border:1px solid var(--line); border-radius:10px; }
+.ca-tbl{ width:100%; border-collapse:collapse; min-width:640px; }
+.ca-tbl thead th{ font-size:.52rem; letter-spacing:.2em; text-transform:uppercase; color:var(--muted); font-weight:500; text-align:left; padding:12px 14px; border-bottom:1px solid rgba(233,223,199,.3); }
+.ca-tbl td{ padding:10px 14px; border-bottom:1px solid var(--line); font-size:.7rem; color:#cdc3ac; }
+.ca-tbl tbody tr:last-child td{ border-bottom:0; }
+.ca-tbl tbody tr{ transition:background .15s, box-shadow .15s; }
+.ca-tbl tbody tr:hover{ background:rgba(223,181,106,.06); box-shadow:inset 2px 0 0 var(--gold); }
+.ca-no{ font-size:.62rem; font-weight:700; letter-spacing:.08em; color:var(--gold); font-variant-numeric:tabular-nums; white-space:nowrap; }
+.ca-rg{ font-size:.55rem; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); white-space:nowrap; }
+.ca-ins{ font-size:.66rem; color:var(--muted); white-space:nowrap; }
+.ca-tp{ display:inline-block; font-size:.52rem; letter-spacing:.16em; text-transform:uppercase; padding:3px 9px; white-space:nowrap; border-radius:999px; border:1px solid var(--line); color:var(--muted); }
+.ca-tp-diploma{ background:rgba(223,181,106,.12); color:var(--gold-2); border-color:rgba(223,181,106,.4); }
+.ca-tp-simulation{ background:rgba(223,181,106,.07); color:var(--gold); border-color:rgba(223,181,106,.25); }
+.ca-tp-course{ color:var(--muted); }
+.ca-pn{ color:var(--ink); font-size:.72rem; }
+.ca-ps{ display:block; font-size:.56rem; letter-spacing:.06em; color:var(--muted); margin-top:2px; }
+.ca-empty td{ text-align:center; color:var(--muted); padding:22px; font-size:.68rem; }
+@media (max-width:640px){ .ca-ins{ display:none; } }
 
-@media (max-width:768px){.cv-heading{font-size:1rem}.cv-entry{flex-direction:column;align-items:flex-start;gap:15px;padding:20px}.cv-entry h3{font-size:.95rem}.cv-logo-box{width:80px;height:80px;align-self:flex-end}.cv-card{padding:21px 19px}.cv-card-top{flex-direction:column;gap:4px}.cv-grid{grid-template-columns:1fr}.cv-section{margin-top:30px}#cv-pdf iframe{min-height:550px}}
+/* 10 · PDF */
+.cv-btn{
+  display:inline-flex; align-items:center; gap:8px; font-size:.6rem; letter-spacing:.18em;
+  text-transform:uppercase; padding:11px 18px; border:1px solid var(--line); border-radius:999px;
+  color:var(--ink); transition:all .25s;
+}
+.cv-btn:hover{ border-color:var(--gold); color:var(--gold-2); }
+.cv-details{ margin-top:14px; }
+.cv-details summary{
+  cursor:pointer; display:inline-block; font-size:.6rem; letter-spacing:.18em;
+  text-transform:uppercase; color:var(--muted); padding:11px 16px;
+  border:1px solid var(--line); border-radius:999px; transition:all .25s;
+}
+.cv-details summary:hover{ color:var(--gold-2); border-color:var(--gold); }
+.cv-details[open] summary{ color:var(--gold-2); border-color:var(--gold); }
+.pdf-frame{ border:1px solid var(--line); border-radius:10px; overflow:hidden; margin-top:12px; background:#fff; }
+#cv-pdf iframe{ display:block; width:100%; min-height:800px; border:0; }
+.cv-footer{ margin-top:50px; padding-top:20px; border-top:1px solid var(--line); color:var(--muted); font-size:.64rem; letter-spacing:.14em; }
+
+@media (max-width:768px){
+  .cv-entry{ grid-template-columns:1fr; }
+  .cv-logo-box{ width:84px; height:84px; }
+  .cv-grid{ grid-template-columns:1fr; }
+  .cv-card-top{ flex-direction:column; gap:4px; }
+  #cv-pdf iframe{ min-height:550px; }
+}
 </style>
+</head>
+<body>
 
-<!-- CABECERA DEL SISTEMA -->
-<header class="am-header">
-  <h2>Primary Access</h2>
-  <h1><span class="am-welcome">Education · Experience · Research</span><span class="am-main-title">Curriculum Vitae</span></h1>
-  <p>Comprehensive professional dossier documenting academic credentials, research experience, and achievements.</p>
-  <span class="am-depth">10 Sections · Updated 2026</span>
+<a class="skip" href="#cv-edu">Skip to content</a>
+<div class="grain" aria-hidden="true"></div>
+
+{% include fieldnotes-nav.html %}
+
+<!-- ============ HERO ============ -->
+<header class="hero" id="top">
+  <p class="hero-eyebrow"><b>Field Notes</b> — Primary Access · Updated 2026</p>
+  <h1 class="hero-title" aria-label="Curriculum Vitae">
+    <span class="line line-1">Curriculum</span>
+    <span class="line line-2">Vitae.</span>
+  </h1>
+  <p class="hero-sub">
+    Comprehensive professional dossier documenting <b>academic credentials</b>,
+    <b>research experience</b>, and <b>achievements</b>.
+  </p>
+  <div class="hero-meta">
+    <span><b>10</b> Sections</span>
+    <span><b>04</b> Degrees</span>
+    <span><b>42</b> Certifications</span>
+    <span><b>2026</b> Updated</span>
+  </div>
+  <div class="fn-jump">
+    <a href="#cv-edu">Education ↓</a>
+    <a href="#cv-exp">Experience ↓</a>
+    <a href="#cv-ca">Archive ↓</a>
+    <a href="#cv-pdf">CV · PDF ↓</a>
+  </div>
+  <div class="scroll-cue">Scroll ↓</div>
 </header>
 
-<div class="cv-page">
+<!-- ============ MARQUEE ============ -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span class="m-seq">Law <i>✦</i> Economics <i>✦</i> Finance <i>✦</i> Accounting <i>✦</i> Public Policy <i>✦</i> Research <i>✦</i>&nbsp;</span>
+    <span class="m-seq">Law <i>✦</i> Economics <i>✦</i> Finance <i>✦</i> Accounting <i>✦</i> Public Policy <i>✦</i> Research <i>✦</i>&nbsp;</span>
+  </div>
+</div>
 
-  <section class="cv-section">
-    <h2 class="cv-heading"><span class="cv-number">01</span> Education</h2>
+<main class="cv-wrap">
 
-    <div class="cv-entry">
+  <!-- ============ 01 · EDUCATION ============ -->
+  <section class="cv-section" id="cv-edu" data-reveal>
+    <p class="sec-label" data-rv><b>01</b> — Education</p>
+
+    <div class="cv-entry" data-rv>
       <div class="cv-info">
         <div class="cv-date">2026</div>
         <h3>Bachelor of Laws (LL.B.)</h3>
         <p class="cv-institution">Autonomous University of Chihuahua <span class="cv-abbr">UACH</span></p>
-        <p class="cv-detail">Legal Specializations · Corporate, International & Tax Law</p>
+        <p class="cv-detail">Legal Specializations · Corporate, International &amp; Tax Law</p>
       </div>
       <div class="cv-logo-box">
-        <img src="{{ base_path }}/images/uach-logo.png" alt="UACH Logo" class="cv-university-logo">
+        <img src="{{ base_path }}/images/uach-logo.png" alt="UACH Logo" class="cv-university-logo" loading="lazy">
       </div>
     </div>
 
-    <div class="cv-entry">
+    <div class="cv-entry" data-rv>
       <div class="cv-info">
         <div class="cv-date">2022</div>
         <h3>Bachelor of Business Administration (BBA)</h3>
@@ -151,11 +203,11 @@ html[data-theme="dark"] .cv-page,body[data-theme="dark"] .cv-page{--line:#3b3529
         <p class="cv-detail">Major in Finance.</p>
       </div>
       <div class="cv-logo-box">
-        <img src="{{ base_path }}/images/tecmilenio-logo.png" alt="Tecmilenio Logo" class="cv-university-logo">
+        <img src="{{ base_path }}/images/tecmilenio-logo.png" alt="Tecmilenio Logo" class="cv-university-logo" loading="lazy">
       </div>
     </div>
 
-    <div class="cv-entry">
+    <div class="cv-entry" data-rv>
       <div class="cv-info">
         <div class="cv-date">2017</div>
         <h3>Bachelor of Accounting (BAcc)</h3>
@@ -163,11 +215,11 @@ html[data-theme="dark"] .cv-page,body[data-theme="dark"] .cv-page{--line:#3b3529
         <p class="cv-detail">Major in Taxation.</p>
       </div>
       <div class="cv-logo-box">
-        <img src="{{ base_path }}/images/ipn-logo.png" alt="IPN Logo" class="cv-university-logo">
+        <img src="{{ base_path }}/images/ipn-logo.png" alt="IPN Logo" class="cv-university-logo" loading="lazy">
       </div>
     </div>
 
-    <div class="cv-entry">
+    <div class="cv-entry" data-rv>
       <div class="cv-info">
         <div class="cv-date">Until 2014 · Incomplete</div>
         <h3>Bachelor of Science in Financial Economics Engineering</h3>
@@ -175,17 +227,17 @@ html[data-theme="dark"] .cv-page,body[data-theme="dark"] .cv-page{--line:#3b3529
         <p class="cv-detail">Completed 4 of 8 semesters, plus part of the fifth.</p>
       </div>
       <div class="cv-logo-box">
-        <img src="sin_letras.svg" alt="Universidad Logo" class="cv-university-logo">
+        <img src="sin_letras.svg" alt="Universidad Logo" class="cv-university-logo" loading="lazy">
       </div>
     </div>
   </section>
 
-  <section class="cv-section">
-    <h2 class="cv-heading"><span class="cv-number">02</span> Professional Experience</h2>
-
+  <!-- ============ 02 · EXPERIENCE ============ -->
+  <section class="cv-section" id="cv-exp" data-reveal>
+    <p class="sec-label" data-rv><b>02</b> — Professional Experience</p>
     <div class="cv-experience-list">
 
-      <article class="cv-card">
+      <article class="cv-card" data-rv>
         <div class="cv-card-top">
           <h3>Academic Pages Collaborator</h3>
           <span class="cv-card-date">Spring 2024</span>
@@ -200,7 +252,7 @@ html[data-theme="dark"] .cv-page,body[data-theme="dark"] .cv-page{--line:#3b3529
         <p class="cv-supervisor">Supervisor: The Users</p>
       </article>
 
-      <article class="cv-card">
+      <article class="cv-card" data-rv>
         <div class="cv-card-top">
           <h3>Research Assistant</h3>
           <span class="cv-card-date">Fall 2015</span>
@@ -215,7 +267,7 @@ html[data-theme="dark"] .cv-page,body[data-theme="dark"] .cv-page{--line:#3b3529
         <p class="cv-supervisor">Supervisor: Professor Hub</p>
       </article>
 
-      <article class="cv-card">
+      <article class="cv-card" data-rv>
         <div class="cv-card-top">
           <h3>Research Assistant</h3>
           <span class="cv-card-date">Summer 2015</span>
@@ -233,96 +285,53 @@ html[data-theme="dark"] .cv-page,body[data-theme="dark"] .cv-page{--line:#3b3529
     </div>
   </section>
 
-  <section class="cv-section">
-    <h2 class="cv-heading"><span class="cv-number">03</span> Research Interests</h2>
-
+  <!-- ============ 03 · RESEARCH INTERESTS ============ -->
+  <section class="cv-section" id="cv-int" data-reveal>
+    <p class="sec-label" data-rv><b>03</b> — Research Interests</p>
     <div class="cv-grid">
-      <article class="cv-skill">
-        <h3>Political Economy & Institutions</h3>
-        <p>Economic theory, public choice, institutional economics, classical liberalism, and economic freedom.</p>
-      </article>
-      <article class="cv-skill">
-        <h3>Macroeconomics & Monetary Policy</h3>
-        <p>Inflation, monetary stabilization, fiscal-monetary interactions, and macroeconomic performance.</p>
-      </article>
-      <article class="cv-skill">
-        <h3>Public Finance & Taxation</h3>
-        <p>Tax policy, fiscal sustainability, public expenditure, and international taxation.</p>
-      </article>
-      <article class="cv-skill">
-        <h3>Law & Institutions</h3>
-        <p>Property rights, corporate law, constitutional frameworks, and regulatory institutions.</p>
-      </article>
-      <article class="cv-skill">
-        <h3>Finance & Accounting</h3>
-        <p>Financial analysis, corporate finance, accounting standards, and financial reporting.</p>
-      </article>
-      <article class="cv-skill">
-        <h3>Economic History & Development</h3>
-        <p>Adam Smith, the Enlightenment, comparative institutions, and long-term prosperity.</p>
-      </article>
+      <article class="cv-skill" data-rv><h3>Political Economy &amp; Institutions</h3><p>Economic theory, public choice, institutional economics, classical liberalism, and economic freedom.</p></article>
+      <article class="cv-skill" data-rv><h3>Macroeconomics &amp; Monetary Policy</h3><p>Inflation, monetary stabilization, fiscal-monetary interactions, and macroeconomic performance.</p></article>
+      <article class="cv-skill" data-rv><h3>Public Finance &amp; Taxation</h3><p>Tax policy, fiscal sustainability, public expenditure, and international taxation.</p></article>
+      <article class="cv-skill" data-rv><h3>Law &amp; Institutions</h3><p>Property rights, corporate law, constitutional frameworks, and regulatory institutions.</p></article>
+      <article class="cv-skill" data-rv><h3>Finance &amp; Accounting</h3><p>Financial analysis, corporate finance, accounting standards, and financial reporting.</p></article>
+      <article class="cv-skill" data-rv><h3>Economic History &amp; Development</h3><p>Adam Smith, the Enlightenment, comparative institutions, and long-term prosperity.</p></article>
     </div>
   </section>
 
-  <section class="cv-section">
-    <h2 class="cv-heading"><span class="cv-number">04</span> Skills & Competencies</h2>
-
+  <!-- ============ 04 · SKILLS ============ -->
+  <section class="cv-section" id="cv-skills" data-reveal>
+    <p class="sec-label" data-rv><b>04</b> — Skills &amp; Competencies</p>
     <div class="cv-grid">
-      <article class="cv-skill">
-        <h3>Legal Research</h3>
-        <p>Legal research, statutory interpretation, regulatory analysis, and corporate law.</p>
-      </article>
-      <article class="cv-skill">
-        <h3>Economic Analysis</h3>
-        <p>Macroeconomic indicators, fiscal policy assessment, and comparative analysis.</p>
-      </article>
-      <article class="cv-skill">
-        <h3>Finance & Accounting</h3>
-        <p>Financial statement analysis, taxation, accounting principles, and reporting.</p>
-      </article>
-      <article class="cv-skill">
-        <h3>Research & Communication</h3>
-        <p>Literature reviews, academic writing, critical analysis, and research synthesis.</p>
-      </article>
+      <article class="cv-skill" data-rv><h3>Legal Research</h3><p>Legal research, statutory interpretation, regulatory analysis, and corporate law.</p></article>
+      <article class="cv-skill" data-rv><h3>Economic Analysis</h3><p>Macroeconomic indicators, fiscal policy assessment, and comparative analysis.</p></article>
+      <article class="cv-skill" data-rv><h3>Finance &amp; Accounting</h3><p>Financial statement analysis, taxation, accounting principles, and reporting.</p></article>
+      <article class="cv-skill" data-rv><h3>Research &amp; Communication</h3><p>Literature reviews, academic writing, critical analysis, and research synthesis.</p></article>
     </div>
   </section>
 
-  <section class="cv-section">
-    <h2 class="cv-heading"><span class="cv-number">05</span> Languages</h2>
-
+  <!-- ============ 05 · LANGUAGES ============ -->
+  <section class="cv-section" id="cv-lang" data-reveal>
+    <p class="sec-label" data-rv><b>05</b> — Languages</p>
     <div class="cv-language-list">
-
-      <div class="cv-language">
-        <div>
-          <strong>Spanish</strong>
-          <span>Fluent</span>
-        </div>
-        <img src="{{ base_path }}/images/flag-spain.svg" alt="Spanish flag" class="cv-language-flag">
+      <div class="cv-language" data-rv>
+        <div><strong>Spanish</strong><span>Fluent</span></div>
+        <img src="{{ base_path }}/images/flag-spain.svg" alt="Spanish flag" class="cv-language-flag" loading="lazy">
       </div>
-
-      <div class="cv-language">
-        <div>
-          <strong>Italian</strong>
-          <span>Fluent</span>
-        </div>
-        <img src="{{ base_path }}/images/flag-italy.svg" alt="Italian flag" class="cv-language-flag">
+      <div class="cv-language" data-rv>
+        <div><strong>Italian</strong><span>Fluent</span></div>
+        <img src="{{ base_path }}/images/flag-italy.svg" alt="Italian flag" class="cv-language-flag" loading="lazy">
       </div>
-
-      <div class="cv-language">
-        <div>
-          <strong>English</strong>
-          <span>Fluent</span>
-        </div>
-        <img src="{{ base_path }}/images/flag-uk.svg" alt="English flag" class="cv-language-flag">
+      <div class="cv-language" data-rv>
+        <div><strong>English</strong><span>Fluent</span></div>
+        <img src="{{ base_path }}/images/flag-uk.svg" alt="English flag" class="cv-language-flag" loading="lazy">
       </div>
-
     </div>
   </section>
 
-  <section class="cv-section">
-    <h2 class="cv-heading"><span class="cv-number">06</span> Publications</h2>
-
-    <article class="cv-card">
+  <!-- ============ 06 · PUBLICATIONS ============ -->
+  <section class="cv-section" id="cv-pub" data-reveal>
+    <p class="sec-label" data-rv><b>06</b> — Publications</p>
+    <article class="cv-card" data-rv>
       <div class="cv-card-top">
         <h3>Macroeconomic Effects of Fiscal Consolidation and Monetary Stabilization: Evidence from Argentina, 2023–2026</h3>
         <span class="cv-card-date">2023–2026</span>
@@ -344,10 +353,14 @@ html[data-theme="dark"] .cv-page,body[data-theme="dark"] .cv-page{--line:#3b3529
     </article>
   </section>
 
-  <section class="cv-section">
-    <h2 class="cv-heading"><span class="cv-number">07</span> Diplomas, Courses &amp; Certifications</h2>
+  <!-- ============ 07 · CERTIFICATION ARCHIVE ============ -->
+  <section class="cv-section" id="cv-ca" data-reveal>
+    <p class="sec-label" data-rv><b>07</b> — Diplomas, Courses &amp; Certifications</p>
+    <h2 class="sec-title fn-type" aria-label="Certification Archive">
+      <span class="fn-type-text" data-type="Certification Archive"></span><span class="fn-cursor" aria-hidden="true">_</span>
+    </h2>
 
-    <div class="ca-chips">
+    <div class="ca-chips" data-rv>
       <span>42 Programs</span>
       <span>4 Diplomas</span>
       <span>32 Courses</span>
@@ -357,7 +370,7 @@ html[data-theme="dark"] .cv-page,body[data-theme="dark"] .cv-page{--line:#3b3529
       <span>Archive Operational</span>
     </div>
 
-    <div class="ca-controls">
+    <div class="ca-controls" data-rv>
       <input class="ca-search" id="ca-q" type="text" placeholder="Buscar programa, institución, país…">
       <button class="ca-chip active" data-f="All">All</button>
       <button class="ca-chip" data-f="Diploma">Diploma</button>
@@ -448,44 +461,39 @@ html[data-theme="dark"] .cv-page,body[data-theme="dark"] .cv-page{--line:#3b3529
     </script>
   </section>
 
-  <section class="cv-section">
-    <h2 class="cv-heading"><span class="cv-number">08</span> Awards & Academic Distinctions</h2>
-
-    <article class="cv-card">
+  <!-- ============ 08 · AWARDS ============ -->
+  <section class="cv-section" id="cv-awards" data-reveal>
+    <p class="sec-label" data-rv><b>08</b> — Awards &amp; Academic Distinctions</p>
+    <article class="cv-card" data-rv>
       <h3>Example Academic Distinction</h3>
       <p class="cv-org">Example University · 20XX</p>
       <p class="cv-detail">Recognition for academic achievement and outstanding performance.</p>
     </article>
-
-    <article class="cv-card" style="margin-top: 14px;">
+    <article class="cv-card" data-rv style="margin-top:14px;">
       <h3>Example Research Recognition</h3>
       <p class="cv-org">Example Academic Institution · 20XX</p>
       <p class="cv-detail">Recognition for research contributions in economics, finance, law, or public policy.</p>
     </article>
   </section>
 
-  <section class="cv-section">
-    <h2 class="cv-heading"><span class="cv-number">09</span> Academic Service & Leadership</h2>
-
-    <article class="cv-card">
+  <!-- ============ 09 · SERVICE ============ -->
+  <section class="cv-section" id="cv-service" data-reveal>
+    <p class="sec-label" data-rv><b>09</b> — Academic Service &amp; Leadership</p>
+    <article class="cv-card" data-rv>
       <h3>Academic Mentorship</h3>
       <p class="cv-detail">Supported students across disciplines through academic guidance, intellectual development, and assistance with educational goals.</p>
     </article>
-
-    <article class="cv-card" style="margin-top: 14px;">
+    <article class="cv-card" data-rv style="margin-top:14px;">
       <h3>Example Academic Committee Member</h3>
       <p class="cv-org">Example Academic Organization · 20XX–20XX</p>
       <p class="cv-detail">Example responsibilities: academic coordination, event planning, peer support, and research-related activities.</p>
     </article>
   </section>
 
-  <section class="cv-section" id="cv-pdf">
-    <h2 class="cv-heading">
-      <span class="cv-number">10</span>
-      Curriculum Vitae
-    </h2>
-
-    <article class="cv-card">
+  <!-- ============ 10 · CV PDF ============ -->
+  <section class="cv-section" id="cv-pdf" data-reveal>
+    <p class="sec-label" data-rv><b>10</b> — Curriculum Vitae</p>
+    <article class="cv-card" data-rv>
       <h3>Available upon request</h3>
       <p class="cv-detail">
         The complete professional dossier — education, experience, research, and certifications —
@@ -499,15 +507,31 @@ html[data-theme="dark"] .cv-page,body[data-theme="dark"] .cv-page{--line:#3b3529
 
     <details class="cv-details">
       <summary>Preview document</summary>
-      <div style="border:1px solid var(--line); border-radius:4px; overflow:hidden; margin-top:12px;">
-        <iframe src="{{ base_path }}/files/Jonathan_CV.pdf" title="Academic Curriculum Vitae" width="100%" height="800" style="display:block; border:0; background:#fff;" loading="lazy">
-        </iframe>
+      <div class="pdf-frame">
+        <iframe src="{{ base_path }}/files/Jonathan_CV.pdf" title="Academic Curriculum Vitae" width="100%" height="800" loading="lazy"></iframe>
       </div>
     </details>
   </section>
 
-  <p class="cv-footer">
-    Curriculum Vitae · Academic Profile · Last updated: 2026
-  </p>
+  <p class="cv-footer" data-rv>Curriculum Vitae · Academic Profile · Last updated: 2026</p>
 
-</div>
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer id="fin">
+  <div data-reveal>
+    <p class="fin-title" data-split>Fin.</p>
+    <div class="fin-row">
+      <span>Jonathan Simon P. — Curriculum Vitae · 2026</span>
+      <div class="fin-chips">
+        <span class="chip">Law</span><span class="chip">Economics</span><span class="chip">Finance</span>
+      </div>
+      <a href="/">← Back to Home</a>
+      <a href="#top">Back to top ↑</a>
+    </div>
+  </div>
+</footer>
+
+<script defer src="/assets/js/fieldnotes.js"></script>
+</body>
+</html>
