@@ -1,6 +1,7 @@
 ---
 layout: null
 permalink: /essays-op-eds/
+footer-label: "Essays & Op-Eds"
 ---
 <!doctype html>
 <html lang="en">
