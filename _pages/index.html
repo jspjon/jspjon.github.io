@@ -36,22 +36,10 @@ redirect_from:
 
 /* =========================================
    ASCENSOR — widget fijo lateral
-   [FIX 1] solo visible en la zona de niveles
-   [FIX 2] más a la derecha, sin tocar cuadros
+   [v6.1] Fail-safe: por defecto VISIBLE.
+   .elevator-off (lo agrega el JS) lo oculta
+   solo fuera de la zona de niveles.
    ========================================= */
-.elevator-container{
-  position: fixed;
-  right: clamp(14px, 2vw, 44px);
-  top: 50%;
-  transform: translateY(-50%);
-  z-index: 9999;
-  display: flex; flex-direction: row-reverse;
-  align-items: center; gap: 24px;
-  font-family: var(--f-mono);
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity .45s ease;
-}
 .elevator-container{
   position: fixed;
   right: clamp(14px, 2vw, 44px);
@@ -135,8 +123,6 @@ redirect_from:
 
 /* =========================================
    SUBTERRANEAN SYSTEM — niveles en dark
-   [FIX 2] zona de contenido a 1120px
-   [FIX 3] niveles más compactos + letra grande
    ========================================= */
 .lv-wrap{ max-width:1120px; margin:0 auto; padding: 0 clamp(16px,5vw,56px) clamp(60px,9vh,100px); }
 .subterranean-system{ position:relative; }
@@ -179,9 +165,6 @@ redirect_from:
 .sys-level.ground-zero .sys-content-card{ border-left:3px solid var(--gold); background:linear-gradient(to right, rgba(223,181,106,.05), transparent); }
 .sys-level.ground-zero .depth-number{ color:var(--gold); }
 
-/* Niveles alargados — el viaje de ascensor
-   [FIX 3] 50vh por nivel: cabina compacta y puertas
-   siguen abriéndose en el piso exacto (50vh > 2×13vh) */
 @media (min-width:769px){
   .sys-level{ min-height:50vh; align-items:center; }
   .sys-level.ground-zero{ align-items:start; padding-top:44px; }
