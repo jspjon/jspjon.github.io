@@ -1,0 +1,180 @@
+---
+layout: null
+permalink: /research-papers/
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Research Papers — Jonathan Simon P. · Field Notes</title>
+<meta name="description" content="Working papers and research in progress on fiscal policy, monetary stabilization, and the political economy of legal privilege.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📝</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/fieldnotes.css">
+<script defer src="https://cdn.jsdelivr.net/npm/animejs@3.2.2/lib/anime.min.js"></script>
+
+<style>
+/* ---- Estilos específicos de Research Papers ---- */
+.rp-wrap{ max-width:1000px; margin:0 auto; padding: 0 clamp(16px,5vw,56px) clamp(60px,9vh,100px); }
+.rp-section{ margin-top: clamp(44px,7vh,76px); scroll-margin-top:96px; }
+.rp-section:first-of-type{ margin-top:0; }
+
+/* Working Papers */
+.paper{
+  padding:28px 30px; border:1px solid var(--line); border-radius:10px;
+  background:var(--bg-2); margin-bottom:18px;
+  transition:border-color .25s, transform .25s;
+}
+.paper:hover{ border-color:var(--gold); transform:translateY(-2px); }
+.paper:last-child{ margin-bottom:0; }
+.paper-no{ margin:0 0 12px; font-size:.6rem; font-weight:700; letter-spacing:.16em; color:var(--gold); }
+.paper-top{ display:flex; justify-content:space-between; align-items:flex-start; gap:15px; }
+.paper-title{
+  margin:0 0 12px; font-family:var(--f-disp); font-weight:600;
+  font-size:clamp(1.1rem,2.2vw,1.4rem); line-height:1.35; letter-spacing:-.01em;
+}
+.paper-status{
+  font-size:.54rem; letter-spacing:.16em; text-transform:uppercase;
+  color:var(--gold); border:1px solid rgba(223,181,106,.35);
+  background:rgba(223,181,106,.08); padding:4px 11px; border-radius:999px;
+  white-space:nowrap; flex-shrink:0;
+}
+.paper-meta{ margin:0 0 16px; font-size:.6rem; letter-spacing:.18em; text-transform:uppercase; color:var(--muted); }
+.paper-abs{ margin:0; font-size:.78rem; line-height:1.95; color:#cdc3ac; }
+@media (max-width:640px){ .paper-top{ flex-direction:column-reverse; gap:10px; } }
+</style>
+</head>
+<body>
+
+<a class="skip" href="#rp-wp">Skip to content</a>
+<div class="grain" aria-hidden="true"></div>
+
+{% include fieldnotes-nav.html %}
+
+<!-- ============ HERO ============ -->
+<header class="hero" id="top">
+  <p class="hero-eyebrow"><b>Field Notes</b> — Project Hall · Working Papers</p>
+  <h1 class="hero-title" aria-label="Research Papers">
+    <span class="line line-1">Research</span>
+    <span class="line line-2">Papers.</span>
+  </h1>
+  <p class="hero-sub">
+    Working papers and research in progress on <b>fiscal consolidation</b>,
+    <b>monetary stabilization</b>, and the <b>political economy of legal privilege</b> —
+    from Bastiat's seen and unseen to the tariff.
+  </p>
+  <div class="hero-meta">
+    <span><b>04</b> Papers</span>
+    <span><b>02</b> Working Papers</span>
+    <span><b>02</b> In Progress</span>
+    <span><b>MMXXV</b> Edition</span>
+  </div>
+  <div class="fn-jump">
+    <a href="#rp-wp">Working Papers ↓</a>
+    <a href="#rp-progress">In Progress ↓</a>
+  </div>
+  <div class="scroll-cue">Scroll ↓</div>
+</header>
+
+<!-- ============ MARQUEE ============ -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span class="m-seq">Fiscal Policy <i>✦</i> Monetary Stabilization <i>✦</i> Political Economy <i>✦</i> Frédéric Bastiat <i>✦</i> Adam Smith <i>✦</i> Economic Freedom <i>✦</i>&nbsp;</span>
+    <span class="m-seq">Fiscal Policy <i>✦</i> Monetary Stabilization <i>✦</i> Political Economy <i>✦</i> Frédéric Bastiat <i>✦</i> Adam Smith <i>✦</i> Economic Freedom <i>✦</i>&nbsp;</span>
+  </div>
+</div>
+
+<!-- ============ 01 · WORKING PAPERS ============ -->
+<section class="rp-section" id="rp-wp" data-reveal>
+  <p class="sec-label" data-rv><b>01</b> — Working Papers</p>
+  <h2 class="sec-title fn-type" aria-label="Working Papers">
+    <span class="fn-type-text" data-type="Working Papers"></span><span class="fn-cursor" aria-hidden="true">_</span>
+  </h2>
+
+  <article class="paper" data-rv>
+    <p class="paper-no">WP.01</p>
+    <div class="paper-top">
+      <h3 class="paper-title">Macroeconomic Effects of Fiscal Consolidation and Monetary Stabilization: Evidence from Argentina, 2023–2026</h3>
+      <span class="paper-status">Ongoing Research</span>
+    </div>
+    <p class="paper-meta">Jonathan Simon P. · Working Paper · 2023–2026</p>
+    <p class="paper-abs">
+      This paper examines Argentina's fiscal and monetary adjustment during 2023–2025, evaluating
+      whether fiscal consolidation, elimination of deficit monetization, and regulatory reform reversed
+      a decades-long pattern of chronic inflation, recurrent deficits, and elevated poverty. Using official
+      data, before-and-after comparisons, growth accounting, and sectoral decomposition, the analysis
+      documents annual inflation falling from 211% in December 2023 to 31.8% by September 2025, alongside
+      Argentina's first primary fiscal surplus in fourteen years (1.8% of GDP, 2024) and 4.4% GDP growth
+      in 2025. Poverty, which rose to 52.9% during the initial contraction, fell to 28.2% by late 2025 —
+      its lowest level since 2018 — equivalent to roughly 11.4 million people crossing the poverty line
+      in eighteen months. Because this design does not support strict causal identification, the findings
+      are interpreted through the lens of fiscal dominance in economies marked by chronic debt intolerance,
+      where credible consolidation may restore price stability more durably than sustained monetization.
+    </p>
+  </article>
+
+  <article class="paper" data-rv>
+    <p class="paper-no">WP.02</p>
+    <div class="paper-top">
+      <h3 class="paper-title">Reciprocity and Plunder: Frédéric Bastiat's Political Economy of Legal Privilege, from the Seen and the Unseen to the Tariff</h3>
+      <span class="paper-status">Ongoing Research</span>
+    </div>
+    <p class="paper-meta">Jonathan Simon P. · Working Paper · 2009–2026</p>
+    <p class="paper-abs">
+      This paper reconstructs Frédéric Bastiat's political economy as a unified theoretical framework
+      grounded in the principle of reciprocal evaluation of services. It argues that Bastiat's theory of
+      value, conception of economic harmonies, and critique of legal plunder are interconnected through a
+      common analytical principle: voluntary exchange reflects reciprocal evaluations of services, whereas
+      legal plunder occurs when state-backed appropriation replaces reciprocity with unilateral transfers.
+      The paper develops a substantive criterion for identifying legal plunder, distinguishing it from
+      procedural theories of consent and belief-based explanations of government intervention. It further
+      examines opportunity cost as a framework for understanding displaced exchanges and develops an
+      economic anatomy of tariffs, distinguishing transferred rents from government revenue. The theoretical
+      reconstruction is situated within the literature on Menger, Hayek, and rent-seeking, and applied to
+      five contemporary cases spanning 2009–2026, including Chinese tire tariffs, U.S. tariffs imposed in
+      2018–2019 and 2025, the CHIPS Act, and government intervention in Intel. The paper argues that
+      Bastiat's account of legal plunder rests fundamentally on the identification of unilateral transfers
+      rather than exclusively on the measurement of aggregate welfare losses.
+    </p>
+  </article>
+</section>
+
+<!-- ============ 02 · RESEARCH IN PROGRESS ============ -->
+<section class="rp-section" id="rp-progress" data-reveal>
+  <p class="sec-label" data-rv><b>02</b> — Research in Progress</p>
+  <h2 class="sec-title fn-type" aria-label="In Progress">
+    <span class="fn-type-text" data-type="In Progress"></span><span class="fn-cursor" aria-hidden="true">_</span>
+  </h2>
+  <article class="proj" data-rv>
+    <span class="proj-rom">I</span>
+    <p class="proj-quote">"The Invisible Hand, 250 Years Later: The Visible Hand of Freedom — Adam Smith, the Enlightenment, and the Prosperity of Nations in the 21st Century."</p>
+    <span class="proj-tag">Smith · 250 Years</span>
+  </article>
+  <article class="proj" data-rv>
+    <span class="proj-rom">II</span>
+    <p class="proj-quote">"Economic Freedom and Its Relationship with the Welfare, Prosperity, and Wealth of Nations in the 21st Century: A Global Analysis."</p>
+    <span class="proj-tag">Global Analysis</span>
+  </article>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer id="fin">
+  <div data-reveal>
+    <p class="fin-title" data-split>Fin.</p>
+    <div class="fin-row">
+      <span>Jonathan Simon P. — Research Papers · MMXXV</span>
+      <div class="fin-chips">
+        <span class="chip">Working Papers</span><span class="chip">Ongoing Research</span>
+      </div>
+      <a href="/">← Back to Home</a>
+      <a href="#top">Back to top ↑</a>
+    </div>
+  </div>
+</footer>
+
+<script defer src="/assets/js/fieldnotes.js"></script>
+</body>
+</html>
