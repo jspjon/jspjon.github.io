@@ -1,14 +1,14 @@
 /* =========================================================
    ASCENSOR SVG — Sistema Subterráneo (8 niveles) · Field Notes
-   Cabina alta + 2 pantallas (pisos / metros). Interior iluminado.
-   [v6.0] Ruta de sonido absoluta + botón ♪ en tema oscuro.
+   [v6.1] Visible solo en la zona de niveles (fail-safe):
+   por defecto se ve; el JS le quita visibilidad fuera de zona.
    ========================================================= */
 (function () {
   var initialized = false;
 
   /* CONFIGURACIÓN DE SONIDO */
   var SOUND = {
-    doorsURL:    '/assets/sounds/doors.mp3',   /* [CAMBIADO] ruta absoluta */
+    doorsURL:    '/assets/sounds/doors.mp3',
     doorsVolume: 0.20,
     doorsOffset: 0
   };
@@ -264,161 +264,4 @@
     try { soundOn = localStorage.getItem('elevSnd') !== 'off'; } catch (e) {}
     var actx = null, master = null, doorsBuf = null;
 
-    function ensureCtx() {
-      if (!soundOn) return null;
-      if (!actx) {
-        var AC = window.AudioContext || window.webkitAudioContext;
-        if (!AC) return null;
-        actx = new AC();
-        master = actx.createGain();
-        master.gain.value = 1;
-        master.connect(actx.destination);
-      }
-      if (actx.state === 'suspended') actx.resume();
-      return actx;
-    }
-    ['pointerdown', 'keydown', 'touchstart'].forEach(function (ev) {
-      window.addEventListener(ev, function () { if (soundOn) ensureCtx(); }, { passive: true });
-    });
-
-    (function preload() {
-      var AC = window.AudioContext || window.webkitAudioContext;
-      if (!AC || !SOUND.doorsURL) return;
-      if (!actx) {
-        actx = new AC();
-        master = actx.createGain();
-        master.gain.value = 1;
-        master.connect(actx.destination);
-      }
-      fetch(SOUND.doorsURL)
-        .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.arrayBuffer(); })
-        .then(function (ab) { return actx.decodeAudioData(ab); })
-        .then(function (buf) { doorsBuf = buf; console.log('[Ascensor] Sonido de puertas cargado'); })
-        .catch(function (err) {
-          console.warn('[Ascensor] No se pudo cargar doors.mp3:', err && err.message);
-        });
-    })();
-
-    function doorsSound() {
-      if (!ensureCtx() || !doorsBuf) return;
-      var src = actx.createBufferSource();
-      src.buffer = doorsBuf;
-      var g = actx.createGain();
-      g.gain.value = SOUND.doorsVolume;
-      src.connect(g); g.connect(master);
-      src.start(actx.currentTime, SOUND.doorsOffset);
-    }
-
-    /* Botón ♪ ON/OFF (persistente) */
-    var muteBtn = document.createElement('button');
-    muteBtn.type = 'button';
-    muteBtn.className = 'elevator-mute' + (soundOn ? '' : ' off');
-    muteBtn.textContent = soundOn ? '♪ ON' : '♪ OFF';
-    muteBtn.setAttribute('aria-label', 'Sonido del ascensor');
-    muteBtn.addEventListener('click', function () {
-      soundOn = !soundOn;
-      try { localStorage.setItem('elevSnd', soundOn ? 'on' : 'off'); } catch (e) {}
-      muteBtn.textContent = soundOn ? '♪ ON' : '♪ OFF';
-      muteBtn.classList.toggle('off', !soundOn);
-      if (soundOn) ensureCtx();
-    });
-    var container = document.getElementById('elevatorContainer');
-    if (container) container.appendChild(muteBtn);
-
-    var total = levels.length;
-    var last = total - 1;
-    var ticking = false;
-
-    var lastProgress = 0;
-    var moveTimer = null;
-    var lastDockedFloor = -1;
-    var lastMoveDir = 'down';
-
-    function update() {
-      var viewCenter = window.scrollY + window.innerHeight / 2;
-
-      var centers = levels.map(function (l) {
-        return l.getBoundingClientRect().top + window.scrollY + l.offsetHeight / 2;
-      });
-
-      var progress;
-      if (Math.sign(centers[0] - viewCenter) !== -1) {
-        progress = 0;
-      } else if (Math.sign(centers[last] - viewCenter) !== 1) {
-        progress = last;
-      } else {
-        var i = 0;
-        while (Math.sign(centers[i + 1] - viewCenter) === -1) i += 1;
-        var span = Math.max(centers[i + 1] - centers[i], 0.0001);
-        var t = Math.min(Math.max((viewCenter - centers[i]) / span, 0), 1);
-        progress = i + t;
-      }
-
-      var maxTranslate = Math.max(0, shaft.offsetHeight - cabin.offsetHeight);
-      cabin.style.transform = 'translate(-50%, ' + ((progress / last) * maxTranslate) + 'px)';
-
-      var currentFloor = Math.min(Math.max(Math.round(progress), 0), last);
-      display.textContent = currentFloor === 0 ? '00' : '-0' + currentFloor;
-
-      var depthM = (progress / last) * 100;
-      depthDisplay.textContent = progress === 0 ? '±0.0m' : '−' + depthM.toFixed(1) + 'm';
-
-      var delta = progress - lastProgress;
-      if (Math.abs(delta) > 0.004) {
-        lastMoveDir = delta > 0 ? 'down' : 'up';
-        cabin.classList.add(lastMoveDir === 'down' ? 'traveling-down' : 'traveling-up');
-        cabin.classList.remove(lastMoveDir === 'down' ? 'traveling-up' : 'traveling-down');
-        clearTimeout(moveTimer);
-        moveTimer = setTimeout(function () {
-          cabin.classList.remove('traveling-up', 'traveling-down');
-        }, 300);
-      }
-      lastProgress = progress;
-
-      var cardEl = levels[currentFloor].querySelector('.sys-content-card');
-      var isDocked = false;
-      if (cardEl) {
-        var cr = cardEl.getBoundingClientRect();
-        var dist = Math.abs((cr.top + cr.height / 2) - window.innerHeight / 2);
-        isDocked = Math.sign(dist - window.innerHeight * 0.13) === -1;
-      }
-      if (viewCenter <= centers[0]) isDocked = true;
-
-      if (isDocked && lastDockedFloor !== -1 && currentFloor !== lastDockedFloor) {
-        doorsSound();
-      }
-      if (isDocked) lastDockedFloor = currentFloor;
-
-      markers.forEach(function (m, idx) { m.classList.toggle('active', idx === currentFloor); });
-      levels.forEach(function (l, idx) { l.classList.toggle('floor-active', isDocked && idx === currentFloor); });
-      cabin.classList.toggle('doors-open', isDocked);
-    }
-
-    function onScroll() {
-      if (!ticking) {
-        window.requestAnimationFrame(function () { update(); ticking = false; });
-        ticking = true;
-      }
-    }
-
-    markers.forEach(function (marker, i) {
-      marker.addEventListener('click', function () {
-        levels[i].scrollIntoView({ behavior: 'smooth', block: 'center' });
-      });
-    });
-
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', function () { window.requestAnimationFrame(update); }, { passive: true });
-    window.addEventListener('load', update);
-    update();
-  }
-
-  init();
-  document.addEventListener('DOMContentLoaded', init);
-  window.addEventListener('load', init);
-
-         /* [NUEVO] el ascensor solo se ve en la zona de niveles */
-      var sysRect = levels[0].parentElement.getBoundingClientRect();
-      var inZone = sysRect.top < window.innerHeight * 0.55 && sysRect.bottom > window.innerHeight * 0.30;
-      if (container) container.classList.toggle('elevator-on', inZone);
-})();
+    function ensu
