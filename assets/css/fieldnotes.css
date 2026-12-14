@@ -271,3 +271,34 @@ footer{ border-top: 1px solid var(--line); padding: clamp(80px, 12vh, 130px) cla
 .paper-meta{ margin:0 0 16px; font-size:.6rem; letter-spacing:.18em; text-transform:uppercase; color:var(--muted); }
 .paper-abs{ margin:0; font-size:.78rem; line-height:1.95; color:#cdc3ac; }
 @media (max-width:640px){ .paper-top{ flex-direction:column-reverse; gap:10px; } }
+
+/* ---------- NAV SOCIAL (email · ORCID · LinkedIn · Linktree) ---------- */
+.nav-social{ display:flex; align-items:center; gap:9px; }
+.nav-social a{
+  width:34px; height:34px; border-radius:50%;
+  border:1px solid var(--line);
+  display:grid; place-items:center;
+  color:var(--muted); transition:color .2s, border-color .2s, transform .2s;
+}
+.nav-social a:hover{ color:var(--gold-2); border-color:var(--gold); transform:translateY(-1px); }
+.nav-social svg{ width:15px; height:15px; display:block; }
+.nav-social .ico-stroke{ fill:none; stroke:currentColor; stroke-width:1.7; }
+.nav-social .ico-fill{ fill:currentColor; }
+@media (max-width: 640px){ .nav-social a{ width:30px; height:30px; gap:6px; } }
+
+/* ---------- CONNECT (About) ---------- */
+.connect-grid{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
+.connect-item{
+  display:flex; align-items:center; gap:16px;
+  padding:22px 24px; border:1px solid var(--line); border-radius:10px;
+  background:var(--bg-2); text-decoration:none;
+  transition:border-color .25s, transform .25s;
+}
+.connect-item:hover{ border-color:var(--gold); transform:translateY(-2px); }
+.connect-item svg{ width:22px; height:22px; flex-shrink:0; color:var(--gold); }
+.connect-item .ico-stroke{ fill:none; stroke:currentColor; stroke-width:1.6; }
+.connect-item .ico-fill{ fill:currentColor; }
+.connect-item .ci-txt{ flex:1; }
+.connect-item strong{ display:block; font-family:var(--f-disp); font-weight:600; font-size:1rem; }
+.connect-item .ci-desc{ display:block; font-size:.62rem; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); margin-top:3px; }
+@media (max-width:640px){ .connect-grid{ grid-template-columns:1fr; } }
