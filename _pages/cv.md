@@ -192,7 +192,7 @@ redirect_from:
         <div class="cv-date">2026</div>
         <h3>Bachelor of Laws (LL.B.)</h3>
         <p class="cv-institution">Autonomous University of Chihuahua <span class="cv-abbr">UACH</span></p>
-        <p class="cv-detail">Legal Specializations · Corporate, International &amp; Tax Law</p>
+        <p class="cv-detail"> Concentration in Corporate, Labor, International & Tax Law.</p>
       </div>
       <div class="cv-logo-box">
         <img src="{{ base_path }}/images/uach-logo.png" alt="UACH Logo" class="cv-university-logo" loading="lazy">
