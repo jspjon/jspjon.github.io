@@ -165,25 +165,7 @@ footer-label: "Essays & Op-Eds"
 
 </section>
 
-<!-- ============ FOOTER ============ -->
-<footer id="fin">
-  <div data-reveal>
-    <p class="fin-title" data-split>Fin.</p>
-    <p class="fin-note" data-rv>Selected writing beyond formal academic publications.</p>
-    <div class="fin-row" data-rv>
-      <span>Jonathan Simon P. — Essays &amp; Op-Eds · MMXXV</span>
-      <div class="fin-chips">
-        <span class="chip">EN</span><span class="chip">ES</span>
-      </div>
-      <a href="/">← Back to Home</a>
-      <a href="#top">Back to top ↑</a>
-    </div>
-  </div>
-</footer>
-
 {% include fieldnotes-footer.html %}
-
-<script defer src="/assets/js/fieldnotes.js"></script>
 
 <script defer src="/assets/js/fieldnotes.js"></script>
 </body>
