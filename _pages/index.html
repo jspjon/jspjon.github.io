@@ -22,7 +22,6 @@ redirect_from:
 <style>
 /* =========================================
    VARIABLES DEL SISTEMA SUBTERRÁNEO (dark)
-   Mismos nombres que usa elevator.js
    ========================================= */
 :root{
   --sys-bg:      #171410;
@@ -36,17 +35,26 @@ redirect_from:
 }
 
 /* =========================================
-   ASCENSOR — widget fijo lateral (conservado)
+   ASCENSOR — widget fijo lateral
+   [FIX 1] solo visible en la zona de niveles
+   [FIX 2] más a la derecha, sin tocar cuadros
    ========================================= */
 .elevator-container{
   position: fixed;
-  right: clamp(60px, 9vw, 120px);
+  right: clamp(14px, 2vw, 44px);
   top: 50%;
   transform: translateY(-50%);
   z-index: 9999;
   display: flex; flex-direction: row-reverse;
   align-items: center; gap: 24px;
   font-family: var(--f-mono);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .45s ease;
+}
+.elevator-container.elevator-on{
+  opacity: 1;
+  pointer-events: auto;
 }
 .elevator-shaft{
   position: relative; width: 2px; height: 65vh; min-height: 450px;
@@ -62,12 +70,13 @@ redirect_from:
   transition: all .3s cubic-bezier(.23,1,.32,1);
 }
 .floor-marker::before{
-  content: attr(data-label); position: absolute; top: 50%;
+  content: attr(data-label); position: absolute;
+  right: calc(var(--cabin-width) / 2 + 28px); top: 50%;
   transform: translateY(-50%);
-  right: calc(var(--cabin-width) / 2 + 28px);
-  font-size: .65rem; font-weight: 700;
-  color: var(--muted); letter-spacing: .1em; opacity: 0;
-  transition: all .3s ease; white-space: nowrap;
+  font-size: .6rem; font-weight: 700; color: var(--gold-2);
+  letter-spacing: .1em; opacity: 0; transition: all .3s ease; white-space: nowrap;
+  background: var(--bg-2); border: 1px solid var(--line);
+  padding: 3px 9px; border-radius: 999px;
 }
 .floor-marker::after{
   content: ''; position: absolute;
@@ -81,10 +90,7 @@ redirect_from:
   background: var(--gold); border-color: var(--gold);
   box-shadow: 0 0 0 5px rgba(223,181,106,.15);
 }
-.floor-marker:hover::before, .floor-marker.active::before{
-  opacity: 1; color: var(--gold-2);
-  right: calc(var(--cabin-width) / 2 + 32px);
-}
+.floor-marker:hover::before, .floor-marker.active::before{ opacity: 1; }
 .floor-marker:hover::after, .floor-marker.active::after{ width: 14px; }
 .elevator-cabin{
   position: absolute; left: 50%; top: 0;
@@ -118,8 +124,10 @@ redirect_from:
 
 /* =========================================
    SUBTERRANEAN SYSTEM — niveles en dark
+   [FIX 2] zona de contenido a 1120px
+   [FIX 3] niveles más compactos + letra grande
    ========================================= */
-.lv-wrap{ max-width:1180px; margin:0 auto; padding: 0 clamp(16px,5vw,56px) clamp(60px,9vh,100px); }
+.lv-wrap{ max-width:1120px; margin:0 auto; padding: 0 clamp(16px,5vw,56px) clamp(60px,9vh,100px); }
 .subterranean-system{ position:relative; }
 .sys-shaft{ display:flex; flex-direction:column; position:relative; padding-left:20px; }
 .sys-shaft::before{
@@ -134,7 +142,7 @@ redirect_from:
 .depth-elevation{ font-size:.6rem; color:var(--muted); letter-spacing:.1em; margin-top:8px; font-variant-numeric:tabular-nums; }
 .sys-content-card{
   display:block; text-decoration:none !important; color:inherit !important;
-  padding:28px 32px; border:1px solid var(--line); background:var(--bg-2);
+  padding:30px 36px; border:1px solid var(--line); background:var(--bg-2);
   transition:all .4s cubic-bezier(.23,1,.32,1); position:relative; overflow:hidden;
 }
 .sys-content-card:hover{
@@ -143,14 +151,14 @@ redirect_from:
 }
 .sys-level:has(.sys-content-card:hover) .depth-number{ color:var(--gold); transform:scale(1.1); }
 .sys-tag{
-  display:inline-block; font-size:.6rem; letter-spacing:.2em; text-transform:uppercase;
+  display:inline-block; font-size:.62rem; letter-spacing:.2em; text-transform:uppercase;
   color:var(--gold); margin-bottom:12px; padding:4px 10px;
   border:1px solid rgba(223,181,106,.25); background:rgba(223,181,106,.05); transition:all .3s ease;
 }
 .sys-content-card:hover .sys-tag{ border-color:var(--gold); background:rgba(223,181,106,.12); }
-.sys-title{ font-family:var(--f-disp); font-size:1.15rem; font-weight:600; color:var(--ink); margin:0 0 10px; letter-spacing:-.01em; transition:transform .3s ease; }
+.sys-title{ font-family:var(--f-disp); font-size:1.35rem; font-weight:600; color:var(--ink); margin:0 0 10px; letter-spacing:-.01em; transition:transform .3s ease; }
 .sys-content-card:hover .sys-title{ transform:translateX(4px); }
-.sys-desc{ font-size:.75rem; color:var(--muted); line-height:1.7; margin:0; max-width:550px; }
+.sys-desc{ font-size:.82rem; color:var(--muted); line-height:1.7; margin:0; max-width:600px; }
 .sys-access{
   position:absolute; right:24px; top:50%; transform:translateY(-50%) translateX(-10px);
   font-size:1.2rem; color:var(--line); opacity:0;
@@ -160,10 +168,12 @@ redirect_from:
 .sys-level.ground-zero .sys-content-card{ border-left:3px solid var(--gold); background:linear-gradient(to right, rgba(223,181,106,.05), transparent); }
 .sys-level.ground-zero .depth-number{ color:var(--gold); }
 
-/* Niveles alargados — el viaje de ascensor */
+/* Niveles alargados — el viaje de ascensor
+   [FIX 3] 50vh por nivel: cabina compacta y puertas
+   siguen abriéndose en el piso exacto (50vh > 2×13vh) */
 @media (min-width:769px){
-  .sys-level{ min-height:62vh; align-items:center; }
-  .sys-level.ground-zero{ align-items:start; padding-top:48px; }
+  .sys-level{ min-height:50vh; align-items:center; }
+  .sys-level.ground-zero{ align-items:start; padding-top:44px; }
   .sys-depth-marker{ padding-top:0; padding-left:10px; }
   .sys-depth-marker::after{ top:50%; }
 }
