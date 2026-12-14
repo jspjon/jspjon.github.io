@@ -1,0 +1,133 @@
+---
+layout: null
+permalink: /intellectual-foundations/
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Intellectual Foundations — Jonathan Simon P. · Field Notes</title>
+<meta name="description" content="Forty-eight minds in philosophy, law, accounting, economics, and political leadership — the scholars and statesmen whose ideas inform the research, teaching, and writing collected on this site.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📝</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/fieldnotes.css">
+<script defer src="https://cdn.jsdelivr.net/npm/animejs@3.2.2/lib/anime.min.js"></script>
+
+<style>
+/* ---- Estilos específicos de Intellectual Foundations ---- */
+.ref-wrap{ max-width:1280px; margin:0 auto; padding: clamp(50px,8vh,90px) clamp(16px,4vw,40px) clamp(60px,9vh,100px); }
+.ref-grid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:16px; margin-top:34px; }
+
+.ref-card{
+  position:relative; overflow:hidden; display:flex; flex-direction:column;
+  background:var(--bg-2); border:1px solid var(--line);
+  opacity:0; transform:translateY(22px);
+  transition:opacity .7s ease, transform .7s cubic-bezier(.23,1,.32,1), border-color .35s ease, box-shadow .4s ease;
+}
+.ref-card.on{ opacity:1; transform:none; }
+.ref-card:hover{ border-color:var(--gold); transform:translateY(-5px); box-shadow:0 16px 34px -14px rgba(223,181,106,.22); }
+
+.ref-plate{ padding:16px 16px 12px; border-bottom:1px solid var(--line); background:linear-gradient(180deg, rgba(223,181,106,.05), rgba(223,181,106,.015)); }
+.ref-photo{ position:relative; aspect-ratio:4/5; border:1px solid var(--line); overflow:hidden; background:#26221c; }
+.ref-photo img{ width:100%; height:100%; object-fit:cover; display:block; filter:grayscale(1) contrast(1.07) brightness(1.01); transition:filter .5s ease, transform .8s cubic-bezier(.23,1,.32,1); }
+.ref-card:hover .ref-photo img{ filter:grayscale(1) contrast(1.14); transform:scale(1.03); }
+.ref-photo::after{ content:""; position:absolute; inset:7px; border:1px solid rgba(239,232,216,.16); pointer-events:none; z-index:2; }
+.ref-photo.noimg img{ display:none; }
+.ref-photo.noimg::before{ content:attr(data-mono); position:absolute; inset:0; display:grid; place-items:center; font-size:2.6rem; font-weight:800; letter-spacing:.06em; color:var(--gold); z-index:1; }
+.ref-photo.noimg{ background:linear-gradient(160deg, #2a261f, #1c1915); }
+
+.ref-body{ padding:18px 18px 16px; flex:1; }
+.ref-row{ display:flex; justify-content:space-between; align-items:baseline; margin-bottom:10px; gap:8px; }
+.ref-no{ font-size:.62rem; letter-spacing:.22em; color:var(--gold); font-weight:700; }
+.ref-dates{ font-size:.6rem; letter-spacing:.1em; color:var(--muted); text-align:right; }
+.ref-name{ font-family:var(--f-disp); font-size:1.05rem; font-weight:600; letter-spacing:-.01em; margin-bottom:10px; }
+.ref-tag{ display:inline-block; font-size:.56rem; letter-spacing:.2em; text-transform:uppercase; color:var(--gold); padding:4px 10px; border:1px solid var(--line); border-radius:999px; background:rgba(223,181,106,.05); margin-bottom:12px; }
+.ref-desc{ font-size:.66rem; line-height:1.7; color:#cdc3ac; }
+.ref-quote{ margin-top:14px; padding-left:12px; border-left:2px solid var(--gold); font-style:italic; font-size:.64rem; line-height:1.8; color:var(--ink); opacity:.92; }
+.ref-work{ margin-top:13px; font-size:.56rem; letter-spacing:.16em; text-transform:uppercase; color:var(--gold); }
+.ref-actions{ display:flex; justify-content:center; padding:13px 18px; border-top:1px solid var(--line); }
+.btn-src{
+  font-family:inherit; font-size:.56rem; letter-spacing:.16em; text-transform:uppercase;
+  padding:9px 16px; border:1px solid var(--line); border-radius:999px; background:transparent;
+  color:var(--muted); cursor:pointer; text-decoration:none; display:inline-block; transition:all .25s;
+}
+.btn-src:hover{ border-color:var(--gold); color:var(--gold-2); }
+@media (prefers-reduced-motion: reduce){
+  .ref-card{ opacity:1; transform:none; transition:none; }
+}
+</style>
+</head>
+<body>
+
+<a class="skip" href="#fn-gallery">Skip to content</a>
+<div class="grain" aria-hidden="true"></div>
+
+{% include fieldnotes-nav.html %}
+
+<!-- ============ HERO ============ -->
+<header class="hero" id="top">
+  <p class="hero-eyebrow"><b>Field Notes</b> — Intellectual Lineage · Est. MMXXV</p>
+  <h1 class="hero-title" aria-label="Intellectual Foundations">
+    <span class="line line-1">Intellectual</span>
+    <span class="line line-2">Foundations.</span>
+  </h1>
+  <p class="hero-sub">
+    Forty-eight minds in <b>philosophy</b>, <b>law</b>, <b>accounting</b>, <b>economics</b>, and
+    <b>political leadership</b> — the scholars and statesmen whose ideas inform the research,
+    teaching, and writing collected on this site.
+  </p>
+  <div class="hero-meta">
+    <span><b>48</b> Plates</span>
+    <span><b>384 BC — 1970</b> Births</span>
+    <span><b>10</b>+ Disciplines</span>
+    <span><b>MMXXV</b> Edition</span>
+  </div>
+  <div class="fn-jump">
+    <a href="#fn-gallery">Enter the gallery ↓</a>
+    <a href="#fin">Colophon ↓</a>
+  </div>
+  <div class="scroll-cue">Scroll ↓</div>
+</header>
+
+<!-- ============ MARQUEE ============ -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span class="m-seq">Philosophy <i>✦</i> Natural Law <i>✦</i> Austrian Economics <i>✦</i> Chicago School <i>✦</i> Constitutional Law <i>✦</i> Political Leadership <i>✦</i>&nbsp;</span>
+    <span class="m-seq">Philosophy <i>✦</i> Natural Law <i>✦</i> Austrian Economics <i>✦</i> Chicago School <i>✦</i> Constitutional Law <i>✦</i> Political Leadership <i>✦</i>&nbsp;</span>
+  </div>
+</div>
+
+<!-- ============ 01 · THE GALLERY ============ -->
+<main class="ref-wrap" id="fn-gallery">
+  <div data-reveal>
+    <p class="sec-label" data-rv><b>01</b> — The Lineage</p>
+    <h2 class="sec-title fn-type" aria-label="The Gallery">
+      <span class="fn-type-text" data-type="The Gallery"></span><span class="fn-cursor" aria-hidden="true">_</span>
+    </h2>
+  </div>
+  <section class="ref-grid" id="ref-grid" aria-label="Portrait plates"></section>
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer id="fin">
+  <div data-reveal>
+    <p class="fin-title" data-split>Fin.</p>
+    <p class="fin-note" data-rv style="margin:22px 0 0; font-size:.6rem; letter-spacing:.22em; text-transform:uppercase; color:var(--muted);">Portraits via Wikimedia Commons &amp; Wikipedia — for reference &amp; study.</p>
+    <div class="fin-row" data-rv>
+      <span>Jonathan Simon P. — Intellectual Foundations · MMXXV</span>
+      <div class="fin-chips">
+        <span class="chip">48 Plates</span><span class="chip">384 BC — 1970</span>
+      </div>
+      <a href="/">← Back to Home</a>
+      <a href="#top">Back to top ↑</a>
+    </div>
+  </div>
+</footer>
+
+<script defer src="/assets/js/intellectual-foundations.js"></script>
+<script defer src="/assets/js/fieldnotes.js"></script>
+</body>
+</html>
