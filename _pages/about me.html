@@ -1,325 +1,224 @@
 ---
 layout: null
 permalink: /about-me/
-redirect_from:
-  - /about/
-  - /about.html
 ---
 <!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Jonathan Simon P. — Field Notes</title>
-<meta name="description" content="Underground Exploration System — eight subterranean levels of academic architecture: research, teaching, and professional practice.">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛗</text></svg>">
+<title>About Me — Jonathan Simon P. · Field Notes</title>
+<meta name="description" content="Field notes of Jonathan Simon P. — interdisciplinary scholar in law, economics, finance, accounting, and public policy.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📝</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/css/fieldnotes.css">
 <script defer src="https://cdn.jsdelivr.net/npm/animejs@3.2.2/lib/anime.min.js"></script>
-
-<style>
-/* =========================================
-   VARIABLES DEL SISTEMA SUBTERRÁNEO (dark)
-   ========================================= */
-:root{
-  --sys-bg:      #171410;
-  --sys-border:  rgba(233,223,199,.14);
-  --sys-accent:  #dfb56a;
-  --sys-muted:   #a89a80;
-  --sys-text:    #efe8d8;
-  --sys-hover:   rgba(223,181,106,.06);
-  --led-on:      #ffb347;
-  --cabin-width: 84px;
-}
-
-/* =========================================
-   ASCENSOR — widget fijo lateral
-   [v6.2] Fail-safe: por defecto VISIBLE.
-   .elevator-off (lo agrega el JS) lo oculta
-   solo fuera de la zona de niveles.
-   ========================================= */
-.elevator-container{
-  position: fixed;
-  right: clamp(56px, 5vw, 110px);
-  top: 50%;
-  transform: translateY(-50%);
-  z-index: 9999;
-  display: flex; flex-direction: row-reverse;
-  align-items: center; gap: 24px;
-  font-family: var(--f-mono);
-  transition: opacity .45s ease;
-}
-.elevator-container.elevator-off{
-  opacity: 0;
-  pointer-events: none;
-}
-.elevator-shaft{
-  position: relative; width: 2px; height: 65vh; min-height: 450px;
-  background: linear-gradient(to bottom,
-    transparent 0%, var(--line) 8%,
-    var(--line) 92%, transparent 100%);
-}
-.floor-marker{
-  position: absolute; left: 50%; transform: translate(-50%, -50%);
-  width: 14px; height: 14px; border-radius: 50%;
-  background: var(--bg-2); border: 2px solid var(--line);
-  cursor: pointer; z-index: 2;
-  transition: all .3s cubic-bezier(.23,1,.32,1);
-}
-.floor-marker::before{
-  content: attr(data-label); position: absolute;
-  right: calc(var(--cabin-width) / 2 + 28px); top: 50%;
-  transform: translateY(-50%);
-  font-size: .6rem; font-weight: 700; color: var(--gold-2);
-  letter-spacing: .1em; opacity: 0; transition: all .3s ease; white-space: nowrap;
-  background: var(--bg-2); border: 1px solid var(--line);
-  padding: 3px 9px; border-radius: 999px;
-}
-.floor-marker::after{
-  content: ''; position: absolute;
-  right: calc(var(--cabin-width) / 2 + 2px);
-  top: 50%; transform: translateY(-50%);
-  width: 0; height: 1px;
-  background: var(--gold);
-  transition: width .3s ease;
-}
-.floor-marker:hover, .floor-marker.active{
-  background: var(--gold); border-color: var(--gold);
-  box-shadow: 0 0 0 5px rgba(223,181,106,.15);
-}
-.floor-marker:hover::before, .floor-marker.active::before{ opacity: 1; }
-.floor-marker:hover::after, .floor-marker.active::after{ width: 14px; }
-.elevator-cabin{
-  position: absolute; left: 50%; top: 0;
-  transform: translate(-50%, 0);
-  width: var(--cabin-width);
-  z-index: 3; will-change: transform;
-}
-.elevator-cabin::before{
-  content: ''; position: absolute; top: -100vh; left: 50%;
-  transform: translateX(-50%); width: 2px; height: 100vh;
-  background: var(--muted); opacity: .25; z-index: -1;
-}
-.elevator-cabin svg{ width: 100%; height: auto; display: block; overflow: visible; transition: filter .4s ease; }
-.elevator-cabin.doors-open svg{ filter: drop-shadow(0 0 16px rgba(255,179,71,.45)); }
-.svg-door-left, .svg-door-right{ transition: transform .7s cubic-bezier(.23,1,.32,1); }
-.elevator-cabin.doors-open .svg-door-left{ transform: translateX(-44px); }
-.elevator-cabin.doors-open .svg-door-right{ transform: translateX(44px); }
-.door-light{ opacity: 0; transition: opacity .5s ease; mix-blend-mode: screen; }
-.elevator-cabin.doors-open .door-light{ opacity: 1; }
-#svgFloorDisplay{
-  fill: var(--led-on);
-  font-family: var(--f-mono);
-  font-weight: 800; font-size: 16px; letter-spacing: 2px;
-  transition: fill .4s ease, filter .4s ease, opacity .3s ease;
-}
-.elevator-cabin:not(.doors-open) #svgFloorDisplay{ opacity: .75; }
-.elevator-cabin.doors-open #svgFloorDisplay{ fill: #ffd700; filter: drop-shadow(0 0 5px rgba(255,215,0,.9)); }
-.cabin-light{ transform-box: fill-box; transform-origin: center; animation: cabinPulse 2.5s ease-in-out infinite; }
-@keyframes cabinPulse{ 0%,100%{ opacity:.3; transform:scale(.8);} 50%{ opacity:.85; transform:scale(1.15);} }
-@media (max-width: 1150px){ .elevator-container{ display: none; } }
-
-/* =========================================
-   SUBTERRANEAN SYSTEM — niveles en dark
-   ========================================= */
-.lv-wrap{ max-width:1000px; margin:0 auto; padding: 0 clamp(16px,5vw,56px) clamp(60px,9vh,100px); }
-.subterranean-system{ position:relative; }
-.sys-shaft{ display:flex; flex-direction:column; position:relative; padding-left:20px; }
-.sys-shaft::before{
-  content:''; position:absolute; left:16px; top:0; bottom:0; width:1px; z-index:0;
-  background: repeating-linear-gradient(to bottom, var(--line) 0px, var(--line) 6px, transparent 6px, transparent 12px);
-}
-.sys-level{ display:grid; grid-template-columns:80px 1fr; gap:30px; margin-bottom:12px; position:relative; z-index:1; scroll-margin-top:96px; }
-.sys-depth-marker{ display:flex; flex-direction:column; align-items:center; padding-top:24px; position:relative; }
-.sys-depth-marker::after{ content:''; position:absolute; top:32px; right:-30px; width:30px; height:1px; background:var(--line); transition:background .3s ease; }
-.sys-level:hover .sys-depth-marker::after{ background:var(--gold); }
-.depth-number{ font-size:2.2rem; font-weight:800; color:rgba(239,232,216,.14); line-height:1; letter-spacing:-.03em; transition:all .4s cubic-bezier(.23,1,.32,1); }
-.depth-elevation{ font-size:.6rem; color:var(--muted); letter-spacing:.1em; margin-top:8px; font-variant-numeric:tabular-nums; }
-.sys-content-card{
-  display:block; text-decoration:none !important; color:inherit !important;
-  padding:30px 36px; border:1px solid var(--line); background:var(--bg-2);
-  transition:all .4s cubic-bezier(.23,1,.32,1); position:relative; overflow:hidden;
-}
-.sys-content-card:hover{
-  background:var(--sys-hover); border-color:var(--gold); transform:translateX(8px);
-  box-shadow:0 12px 30px -10px rgba(223,181,106,.15);
-}
-.sys-level:has(.sys-content-card:hover) .depth-number{ color:var(--gold); transform:scale(1.1); }
-.sys-tag{
-  display:inline-block; font-size:.62rem; letter-spacing:.2em; text-transform:uppercase;
-  color:var(--gold); margin-bottom:12px; padding:4px 10px;
-  border:1px solid rgba(223,181,106,.25); background:rgba(223,181,106,.05); transition:all .3s ease;
-}
-.sys-content-card:hover .sys-tag{ border-color:var(--gold); background:rgba(223,181,106,.12); }
-.sys-title{ font-family:var(--f-disp); font-size:1.35rem; font-weight:600; color:var(--ink); margin:0 0 10px; letter-spacing:-.01em; transition:transform .3s ease; }
-.sys-content-card:hover .sys-title{ transform:translateX(4px); }
-.sys-desc{ font-size:.82rem; color:var(--muted); line-height:1.7; margin:0; max-width:600px; }
-.sys-access{
-  position:absolute; right:24px; top:50%; transform:translateY(-50%) translateX(-10px);
-  font-size:1.2rem; color:var(--line); opacity:0;
-  transition:all .4s cubic-bezier(.23,1,.32,1);
-}
-.sys-content-card:hover .sys-access{ opacity:1; transform:translateY(-50%) translateX(0); color:var(--gold); }
-.sys-level.ground-zero .sys-content-card{ border-left:3px solid var(--gold); background:linear-gradient(to right, rgba(223,181,106,.05), transparent); }
-.sys-level.ground-zero .depth-number{ color:var(--gold); }
-
-/* Niveles alargados — el viaje de ascensor
-   50vh por nivel: compacto y las puertas siguen
-   abriéndose en el piso exacto (50vh > 2×13vh) */
-@media (min-width:769px){
-  .sys-level{ min-height:50vh; align-items:center; }
-  .sys-level.ground-zero{ align-items:start; padding-top:44px; }
-  .sys-depth-marker{ padding-top:0; padding-left:10px; }
-  .sys-depth-marker::after{ top:50%; }
-}
-.sys-level.floor-active .depth-number{ color:var(--gold); transform:scale(1.08); }
-.sys-level.floor-active .sys-depth-marker::after{ background:var(--gold); }
-
-@media (max-width:768px){
-  .sys-shaft{ padding-left:0; } .sys-shaft::before{ display:none; }
-  .sys-level{ grid-template-columns:1fr; gap:16px; }
-  .sys-depth-marker{ flex-direction:row; align-items:baseline; gap:12px; padding-top:0; justify-content:flex-start; }
-  .sys-depth-marker::after{ display:none; }
-  .depth-number{ font-size:1.5rem; } .depth-elevation{ margin-top:0; }
-  .sys-content-card{ padding:24px; } .sys-access{ display:none; }
-}
-</style>
 </head>
 <body>
 
-<a class="skip" href="#levels">Skip to content</a>
+<a class="skip" href="#fn-about">Skip to content</a>
 <div class="grain" aria-hidden="true"></div>
 
 {% include fieldnotes-nav.html %}
 
 <!-- ============ HERO ============ -->
 <header class="hero" id="top">
-  <p class="hero-eyebrow"><b>Field Notes</b> — Subterranean Profile · Welcome</p>
-  <h1 class="hero-title" aria-label="Underground Exploration">
-    <span class="line line-1">Underground</span>
-    <span class="line line-2">Exploration.</span>
+  <p class="hero-eyebrow"><b>Field Notes</b> — Academic Profile · Est. MMXXV</p>
+  <h1 class="hero-title" aria-label="About Me">
+    <span class="line line-1">About</span>
+    <span class="line line-2">Me.</span>
   </h1>
   <p class="hero-sub">
-    Welcome — navigate through <b>eight subterranean levels</b> of academic architecture.
-    Each level represents a distinct domain of research, teaching, and professional practice.
-    <b>Take the elevator ↓</b>
+    Interdisciplinary scholar in <b>law</b>, <b>economics</b>, <b>finance</b>, <b>accounting</b>,
+    and <b>public policy</b>. These are my field notes — ten research domains, three projects,
+    and the intellectual traditions I keep coming back to.
   </p>
   <div class="hero-meta">
-    <span><b>08</b> Levels</span>
-    <span><b>100</b> m Depth</span>
-    <span><b>07</b> Destinations</span>
-    <span><b>v6.0</b> Architecture</span>
+    <span><b>10</b> Research Domains</span>
+    <span><b>03</b> Projects</span>
+    <span><b>03</b> Languages</span>
+    <span><b>MMXXV</b> Edition</span>
   </div>
   <div class="fn-jump">
-    <a href="#levels">Descend ↓</a>
-    <a href="#fin">System ↓</a>
+    <a href="#fn-about">Profile ↓</a>
+    <a href="#fn-notes">Field Notes ↓</a>
+    <a href="#fn-research">Research ↓</a>
   </div>
-  <div class="scroll-cue">Scroll to descend ↓</div>
+  <div class="scroll-cue">Scroll ↓</div>
 </header>
 
-<!-- ============ MARQUEE (mapa del sitio) ============ -->
+<!-- ============ MARQUEE ============ -->
 <div class="marquee" aria-hidden="true">
   <div class="marquee-track">
-    <span class="m-seq">About Me <i>✦</i> Essays &amp; Op-Eds <i>✦</i> Mentorship <i>✦</i> Portfolio <i>✦</i> Books <i>✦</i> Curriculum Vitae <i>✦</i> Intellectual Foundations <i>✦</i>&nbsp;</span>
-    <span class="m-seq">About Me <i>✦</i> Essays &amp; Op-Eds <i>✦</i> Mentorship <i>✦</i> Portfolio <i>✦</i> Books <i>✦</i> Curriculum Vitae <i>✦</i> Intellectual Foundations <i>✦</i>&nbsp;</span>
+    <span class="m-seq">Law <i>✦</i> Economics <i>✦</i> Finance <i>✦</i> Accounting <i>✦</i> Public Policy <i>✦</i> International Taxation <i>✦</i>&nbsp;</span>
+    <span class="m-seq">Law <i>✦</i> Economics <i>✦</i> Finance <i>✦</i> Accounting <i>✦</i> Public Policy <i>✦</i> International Taxation <i>✦</i>&nbsp;</span>
   </div>
 </div>
 
-<!-- ============ ASCENSOR (widget fijo) ============ -->
-<div class="elevator-container" id="elevatorContainer">
-  <div class="elevator-shaft" id="elevatorShaft">
-    <div class="floor-marker" data-floor="0" data-label="GROUND" style="top: 0%"></div>
-    <div class="floor-marker" data-floor="1" data-label="LEVEL -01" style="top: 14.29%"></div>
-    <div class="floor-marker" data-floor="2" data-label="LEVEL -02" style="top: 28.57%"></div>
-    <div class="floor-marker" data-floor="3" data-label="LEVEL -03" style="top: 42.86%"></div>
-    <div class="floor-marker" data-floor="4" data-label="LEVEL -04" style="top: 57.14%"></div>
-    <div class="floor-marker" data-floor="5" data-label="LEVEL -05" style="top: 71.43%"></div>
-    <div class="floor-marker" data-floor="6" data-label="LEVEL -06" style="top: 85.71%"></div>
-    <div class="floor-marker" data-floor="7" data-label="LEVEL -07" style="top: 100%"></div>
-
-    <div class="elevator-cabin" id="elevatorCabin">
-      <svg viewBox="0 0 120 160" xmlns="http://www.w3.org/2000/svg" aria-label="Elevator">
-        <defs>
-          <linearGradient id="frameGrad" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stop-color="#e9e4da"/><stop offset="1" stop-color="#b9ae9a"/>
-          </linearGradient>
-          <linearGradient id="doorGrad" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0" stop-color="#f4f2ef"/><stop offset="1" stop-color="#ddd6cb"/>
-          </linearGradient>
-          <radialGradient id="lightSpill">
-            <stop offset="0" stop-color="#ffd98a" stop-opacity="0.9"/>
-            <stop offset="1" stop-color="#ffd98a" stop-opacity="0"/>
-          </radialGradient>
-        </defs>
-        <rect x="4" y="4" width="112" height="152" rx="10" fill="url(#frameGrad)" stroke="#8f8471"/>
-        <rect x="16" y="48" width="88" height="98" rx="3" fill="#191919"/>
-        <circle class="cabin-light" cx="60" cy="136" r="6" fill="#9a8d78"/>
-        <ellipse class="door-light" cx="60" cy="97" rx="48" ry="54" fill="url(#lightSpill)"/>
-        <rect class="svg-door-left"  x="16" y="48" width="44" height="98" fill="url(#doorGrad)" stroke="rgba(154,141,120,0.5)"/>
-        <rect class="svg-door-right" x="60" y="48" width="44" height="98" fill="url(#doorGrad)" stroke="rgba(154,141,120,0.5)"/>
-        <rect x="24" y="12" width="72" height="26" rx="4" fill="#161616" stroke="#3a3a3a"/>
-        <text id="svgFloorDisplay" x="60" y="31" text-anchor="middle">00</text>
-      </svg>
+<!-- ============ 01 · ABOUT ============ -->
+<section class="section" id="fn-about" data-reveal>
+  <p class="sec-label" data-rv><b>01</b> — Profile</p>
+  <h2 class="sec-title fn-type" aria-label="Hi, I'm Jonathan Simon">
+    <span class="fn-type-text" data-type="Hi, I'm Jonathan Simon P."></span><span class="fn-cursor" aria-hidden="true">_</span>
+  </h2>
+  <div class="about-grid">
+    <div class="about-copy">
+      <p data-rv>I am an interdisciplinary professional whose academic background spans <b>law, economics, finance, accounting, and public policy</b>.</p>
+      <p data-rv>I hold a degree in <b>Law</b>, earned with academic distinction, a bachelor's degree in <b>Business Administration</b> with a concentration in Finance, and a bachelor's degree in <b>Accounting</b> with a concentration in Taxation. My academic training also encompasses public policy, international taxation, cross-border fiscal matters, behavioral economics, macroeconomics, and international law.</p>
+      <p data-rv>Drawn since an early age to free-market economics and the intellectual traditions of <b>classical liberalism and libertarian thought</b>, I am interested in the role of market institutions, economic freedom, and institutional quality in shaping national prosperity and human welfare.</p>
+      <p data-rv>Beyond my academic pursuits, I have supported students across disciplines through mentorship and academic guidance, contributing to their intellectual growth and professional development.</p>
+      <div class="chips" data-rv>
+        <span class="chip">Spanish</span><span class="chip">Italian</span><span class="chip">English</span>
+        <span class="chip">Mentorship</span><span class="chip">Academic Guidance</span>
+      </div>
     </div>
+    <aside class="facts" data-rv>
+      <h3>Quick Facts</h3>
+      <dl>
+        <div class="fact"><dt>Degrees</dt><dd>Law (with distinction) · B.B.A. in Finance · B.Acc. in Taxation</dd></div>
+        <div class="fact"><dt>Traditions</dt><dd>Austrian &amp; Chicago schools · Classical liberalism · Public choice</dd></div>
+        <div class="fact"><dt>Languages</dt><dd>Spanish · Italian · English</dd></div>
+        <div class="fact"><dt>Currently</dt><dd>Research on fiscal consolidation, monetary stabilization &amp; economic freedom</dd></div>
+      </dl>
+    </aside>
   </div>
-</div>
+</section>
 
-<!-- ============ NIVELES ============ -->
-<main class="lv-wrap subterranean-system" id="levels">
+<!-- ============ 02 · FIELD NOTES ============ -->
+<section class="section" id="fn-notes" data-reveal>
+  <p class="sec-label" data-rv><b>02</b> — Field Notes</p>
+  <h2 class="sec-title" data-split>Research Interests</h2>
+  <ol class="notes-list">
+    <li class="note-row open" data-rv>
+      <button class="note-head" aria-expanded="true">
+        <span class="note-num">01</span>
+        <span class="note-title">Economic Theory, Political Economy &amp; Institutional Analysis</span>
+        <span class="note-tag">ECON</span>
+        <span class="note-arrow"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>
+      </button>
+      <div class="note-body"><div><p>Economic theory, political economy, Austrian and Chicago schools of economics, classical liberalism, public choice, institutional economics, constitutional political economy, economic development, market processes, and the institutional foundations of economic freedom, national prosperity, and human welfare.</p></div></div>
+    </li>
+    <li class="note-row" data-rv>
+      <button class="note-head" aria-expanded="false">
+        <span class="note-num">02</span>
+        <span class="note-title">Macroeconomics, Monetary Theory &amp; Policy</span>
+        <span class="note-tag">MACRO</span>
+        <span class="note-arrow"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>
+      </button>
+      <div class="note-body"><div><p>Macroeconomic theory, inflation and price dynamics, monetary economics, central banking, fiscal policy, business cycles, financial stability, money and banking, international monetary systems and institutions, exchange rate regimes, sovereign debt, and monetary-fiscal interactions.</p></div></div>
+    </li>
+    <li class="note-row" data-rv>
+      <button class="note-head" aria-expanded="false">
+        <span class="note-num">03</span>
+        <span class="note-title">Public Finance &amp; Taxation</span>
+        <span class="note-tag">TAX</span>
+        <span class="note-arrow"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>
+      </button>
+      <div class="note-body"><div><p>Tax policy, public expenditure, fiscal sustainability, fiscal federalism, international taxation, cross-border taxation, and tax institutions.</p></div></div>
+    </li>
+    <li class="note-row" data-rv>
+      <button class="note-head" aria-expanded="false">
+        <span class="note-num">04</span>
+        <span class="note-title">Law, Legal Institutions &amp; Dispute Resolution</span>
+        <span class="note-tag">LAW</span>
+        <span class="note-arrow"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>
+      </button>
+      <div class="note-body"><div><p>Constitutional law, public and private international law, transnational legal frameworks, international commercial arbitration, mediation and alternative dispute resolution (ADR), international litigation, jurisdictional conflicts, international treaties, investment protection, enforcement of foreign judgments and arbitral awards, property rights, regulatory frameworks, and institutional quality.</p></div></div>
+    </li>
+    <li class="note-row" data-rv>
+      <button class="note-head" aria-expanded="false">
+        <span class="note-num">05</span>
+        <span class="note-title">Corporate, Commercial &amp; Financial Law</span>
+        <span class="note-tag">CORP</span>
+        <span class="note-arrow"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>
+      </button>
+      <div class="note-body"><div><p>Corporate law, corporate governance, mergers and acquisitions (M&amp;A), business and commercial law, international business transactions, domestic and international taxation, financial and economic regulation, banking and securities law, notarial law, corporate transactions, legal technology, and artificial intelligence in law (AI &amp; Law).</p></div></div>
+    </li>
+    <li class="note-row" data-rv>
+      <button class="note-head" aria-expanded="false">
+        <span class="note-num">06</span>
+        <span class="note-title">Finance &amp; Accounting</span>
+        <span class="note-tag">FIN</span>
+        <span class="note-arrow"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>
+      </button>
+      <div class="note-body"><div><p>Financial systems, corporate finance, financial reporting, accounting standards, financial analysis, and the relationship between financial institutions and economic activity.</p></div></div>
+    </li>
+    <li class="note-row" data-rv>
+      <button class="note-head" aria-expanded="false">
+        <span class="note-num">07</span>
+        <span class="note-title">Public Policy, Political Philosophy &amp; Behavioral Economics</span>
+        <span class="note-tag">POL</span>
+        <span class="note-arrow"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>
+      </button>
+      <div class="note-body"><div><p>Public policy evaluation, behavioral economics, individual choice, incentives, bounded rationality, political philosophy, individual liberty, government intervention, and the relationship between institutions and human welfare.</p></div></div>
+    </li>
+    <li class="note-row" data-rv>
+      <button class="note-head" aria-expanded="false">
+        <span class="note-num">08</span>
+        <span class="note-title">International Economics, Development &amp; Comparative Institutions</span>
+        <span class="note-tag">INTL</span>
+        <span class="note-arrow"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>
+      </button>
+      <div class="note-body"><div><p>Global economic integration, international trade, comparative economic systems, international political economy, comparative institutional systems, governance, institutional development, and cross-country analysis of political structures and economic outcomes.</p></div></div>
+    </li>
+    <li class="note-row" data-rv>
+      <button class="note-head" aria-expanded="false">
+        <span class="note-num">09</span>
+        <span class="note-title">Economic History &amp; History of Economic Thought</span>
+        <span class="note-tag">HIST</span>
+        <span class="note-arrow"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>
+      </button>
+      <div class="note-body"><div><p>The Enlightenment, Adam Smith, classical political economy, the evolution of economic ideas, the development of market institutions, and the intellectual foundations of economic freedom.</p></div></div>
+    </li>
+    <li class="note-row" data-rv>
+      <button class="note-head" aria-expanded="false">
+        <span class="note-num">10</span>
+        <span class="note-title">Research Methods &amp; Applied Economic Analysis</span>
+        <span class="note-tag">METH</span>
+        <span class="note-arrow"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>
+      </button>
+      <div class="note-body"><div><p>Empirical economic research, comparative analysis, macroeconomic indicators, policy assessment, quantitative interpretation, and evidence-based evaluation of economic outcomes.</p></div></div>
+    </li>
+  </ol>
+</section>
 
-  <div class="sys-level ground-zero" id="level-00" data-reveal>
-    <div class="sys-depth-marker" data-rv><span class="depth-number">00</span><span class="depth-elevation">DEPTH ±0.0m</span></div>
-    <a href="/" class="sys-content-card" data-rv><span class="sys-tag">Main Entrance</span><h3 class="sys-title">Jonathan Simon P.</h3><p class="sys-desc">Interdisciplinary scholar specializing in law, economics, finance, accounting, and public policy. The foundation of the structure.</p><span class="sys-access">→</span></a>
-  </div>
-  <div class="sys-level" id="level-01" data-reveal>
-    <div class="sys-depth-marker" data-rv><span class="depth-number">01</span><span class="depth-elevation">DEPTH -14.3m</span></div>
-    <a href="/about-me/" class="sys-content-card" data-rv><span class="sys-tag">Academic Profile</span><h3 class="sys-title">About Me</h3><p class="sys-desc">Academic background, professional experience, research interests, and intellectual pursuits.</p><span class="sys-access">→</span></a>
-  </div>
-  <div class="sys-level" id="level-02" data-reveal>
-    <div class="sys-depth-marker" data-rv><span class="depth-number">02</span><span class="depth-elevation">DEPTH -28.6m</span></div>
-    <a href="/essays-op-eds/" class="sys-content-card" data-rv><span class="sys-tag">Signal Transmission</span><h3 class="sys-title">Essays &amp; Op-Eds</h3><p class="sys-desc">Analytical essays and opinion pieces addressing contemporary economic policy and institutional reform.</p><span class="sys-access">→</span></a>
-  </div>
-  <div class="sys-level" id="level-03" data-reveal>
-    <div class="sys-depth-marker" data-rv><span class="depth-number">03</span><span class="depth-elevation">DEPTH -42.9m</span></div>
-    <a href="/mentorship/" class="sys-content-card" data-rv><span class="sys-tag">Guidance Center</span><h3 class="sys-title">Mentorship</h3><p class="sys-desc">Academic guidance and professional mentorship programs supporting students across disciplines.</p><span class="sys-access">→</span></a>
-  </div>
-  <div class="sys-level" id="level-04" data-reveal>
-    <div class="sys-depth-marker" data-rv><span class="depth-number">04</span><span class="depth-elevation">DEPTH -57.1m</span></div>
-    <a href="/portfolio/" class="sys-content-card" data-rv><span class="sys-tag">Project Hall</span><h3 class="sys-title">Portfolio</h3><p class="sys-desc">Selected research projects, case studies, and applied economic analyses demonstrating methodological rigor.</p><span class="sys-access">→</span></a>
-  </div>
-  <div class="sys-level" id="level-05" data-reveal>
-    <div class="sys-depth-marker" data-rv><span class="depth-number">05</span><span class="depth-elevation">DEPTH -71.4m</span></div>
-    <a href="/books/" class="sys-content-card" data-rv><span class="sys-tag">Works Archive</span><h3 class="sys-title">Books</h3><p class="sys-desc">Scholarly books, monographs, and edited volumes exploring economic theory and institutional analysis.</p><span class="sys-access">→</span></a>
-  </div>
-  <div class="sys-level" id="level-06" data-reveal>
-    <div class="sys-depth-marker" data-rv><span class="depth-number">06</span><span class="depth-elevation">DEPTH -85.7m</span></div>
-    <a href="/cv/" class="sys-content-card" data-rv><span class="sys-tag">Primary Access</span><h3 class="sys-title">Curriculum Vitae</h3><p class="sys-desc">Comprehensive professional dossier documenting academic credentials, research experience, and achievements.</p><span class="sys-access">→</span></a>
-  </div>
-  <div class="sys-level" id="level-07" data-reveal>
-    <div class="sys-depth-marker" data-rv><span class="depth-number">07</span><span class="depth-elevation">DEPTH -100.0m</span></div>
-    <a href="/intellectual-foundations/" class="sys-content-card" data-rv><span class="sys-tag">Bedrock</span><h3 class="sys-title">Intellectual Foundations</h3><p class="sys-desc">The core ideas, thinkers, and intellectual traditions underpinning the entire structure: classical liberalism, the Austrian and Chicago schools, and the foundations of economic freedom.</p><span class="sys-access">→</span></a>
-  </div>
-
-</main>
+<!-- ============ 03 · RESEARCH ============ -->
+<section class="section" id="fn-research" data-reveal>
+  <p class="sec-label" data-rv><b>03</b> — Research</p>
+  <h2 class="sec-title" data-split>Selected Work</h2>
+  <article class="proj" data-rv>
+    <span class="proj-rom">I</span>
+    <p class="proj-quote">"Macroeconomic Effects of Fiscal Consolidation and Monetary Stabilization: Evidence from Argentina, 2023–2025."</p>
+    <span class="proj-tag">Argentina · 2023–25</span>
+  </article>
+  <article class="proj" data-rv>
+    <span class="proj-rom">II</span>
+    <p class="proj-quote">"The Invisible Hand, 250 Years Later: The Visible Hand of Freedom — Adam Smith, the Enlightenment, and the Prosperity of Nations in the 21st Century."</p>
+    <span class="proj-tag">Smith · 250 Years</span>
+  </article>
+  <article class="proj" data-rv>
+    <span class="proj-rom">III</span>
+    <p class="proj-quote">"Economic Freedom and Its Relationship with the Welfare, Prosperity, and Wealth of Nations in the 21st Century: A Global Analysis."</p>
+    <span class="proj-tag">Global Analysis</span>
+  </article>
+</section>
 
 <!-- ============ FOOTER ============ -->
 <footer id="fin">
   <div data-reveal>
     <p class="fin-title" data-split>Fin.</p>
     <div class="fin-row">
-      <span class="status"><i class="dot"></i> System Operational</span>
+      <span>Jonathan Simon P. — Field Notes · MMXXV</span>
       <div class="fin-chips">
-        <span class="chip">8 Levels</span><span class="chip">100 m Depth</span><span class="chip">v6.0</span>
+        <span class="chip">Spanish</span><span class="chip">Italian</span><span class="chip">English</span>
       </div>
       <a href="#top">Back to top ↑</a>
     </div>
   </div>
 </footer>
 
-<!-- El ascensor vive en assets/js/elevator.js -->
-<script defer src="/assets/js/elevator.js"></script>
 <script defer src="/assets/js/fieldnotes.js"></script>
 </body>
 </html>
