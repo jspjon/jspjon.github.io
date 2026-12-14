@@ -4,6 +4,7 @@ permalink: /
 redirect_from:
   - /about/
   - /about.html
+footer-label: "Field Notes"
 ---
 <!doctype html>
 <html lang="en">
@@ -32,14 +33,24 @@ redirect_from:
   --sys-hover:   rgba(223,181,106,.06);
   --led-on:      #ffb347;
   --cabin-width: 84px;
+  --shade:       0;
 }
 
 /* =========================================
-   ASCENSOR — widget fijo lateral
+   CAPA DE PROFUNDIDAD (el descenso oscurece)
+   ========================================= */
+.depth-shade{
+  position: fixed; inset: 0; pointer-events: none; z-index: -1;
+  background: radial-gradient(120% 90% at 50% 115%, rgba(0,0,0,.85) 0%, rgba(0,0,0,.35) 45%, transparent 75%);
+  opacity: var(--shade);
+}
+
+/* =========================================
+   ASCENSOR v3 — inercia + riel dorado
    ========================================= */
 .elevator-container{
   position: fixed;
-  right: calc(25vw - 305px);
+  right: calc(25vw - 245px);
   top: 50%;
   transform: translateY(-50%);
   z-index: 9999;
@@ -48,15 +59,18 @@ redirect_from:
   font-family: var(--f-mono);
   transition: opacity .45s ease;
 }
-.elevator-container.elevator-off{
-  opacity: 0;
-  pointer-events: none;
-}
+.elevator-container.elevator-off{ opacity: 0; pointer-events: none; }
 .elevator-shaft{
   position: relative; width: 2px; height: 65vh; min-height: 450px;
   background: linear-gradient(to bottom,
     transparent 0%, var(--line) 8%,
     var(--line) 92%, transparent 100%);
+}
+.shaft-fill{
+  position: absolute; top: 0; left: -1px; width: 4px; height: 0%;
+  background: linear-gradient(to bottom, var(--gold), rgba(223,181,106,.12));
+  box-shadow: 0 0 10px rgba(223,181,106,.35);
+  border-radius: 2px;
 }
 .floor-marker{
   position: absolute; left: 50%; transform: translate(-50%, -50%);
@@ -84,8 +98,10 @@ redirect_from:
 }
 .floor-marker:hover, .floor-marker.active{
   background: var(--gold); border-color: var(--gold);
-  box-shadow: 0 0 0 5px rgba(223,181,106,.15);
+  box-shadow: 0 0 0 5px rgba(223,181,106,.18);
 }
+.floor-marker.active{ animation: markerPulse 2s ease-in-out infinite; }
+@keyframes markerPulse{ 0%,100%{ box-shadow:0 0 0 5px rgba(223,181,106,.18);} 50%{ box-shadow:0 0 0 9px rgba(223,181,106,.05);} }
 .floor-marker:hover::before, .floor-marker.active::before{ opacity: 1; }
 .floor-marker:hover::after, .floor-marker.active::after{ width: 14px; }
 .elevator-cabin{
@@ -100,7 +116,7 @@ redirect_from:
   background: var(--muted); opacity: .25; z-index: -1;
 }
 .elevator-cabin svg{ width: 100%; height: auto; display: block; overflow: visible; transition: filter .4s ease; }
-.elevator-cabin.doors-open svg{ filter: drop-shadow(0 0 16px rgba(255,179,71,.45)); }
+.elevator-cabin.doors-open svg{ filter: drop-shadow(0 0 18px rgba(255,179,71,.5)); }
 .svg-door-left, .svg-door-right{ transition: transform .7s cubic-bezier(.23,1,.32,1); }
 .elevator-cabin.doors-open .svg-door-left{ transform: translateX(-44px); }
 .elevator-cabin.doors-open .svg-door-right{ transform: translateX(44px); }
@@ -113,13 +129,13 @@ redirect_from:
   transition: fill .4s ease, filter .4s ease, opacity .3s ease;
 }
 .elevator-cabin:not(.doors-open) #svgFloorDisplay{ opacity: .75; }
-.elevator-cabin.doors-open #svgFloorDisplay{ fill: #ffd700; filter: drop-shadow(0 0 5px rgba(255,215,0,.9)); }
+.elevator-cabin.doors-open #svgFloorDisplay{ fill: #ffd700; filter: drop-shadow(0 0 6px rgba(255,215,0,.9)); }
 .cabin-light{ transform-box: fill-box; transform-origin: center; animation: cabinPulse 2.5s ease-in-out infinite; }
 @keyframes cabinPulse{ 0%,100%{ opacity:.3; transform:scale(.8);} 50%{ opacity:.85; transform:scale(1.15);} }
-@media (max-width: 1150px){ .elevator-container{ display: none; } }
+@media (max-width: 1300px){ .elevator-container{ display: none; } }
 
 /* =========================================
-   SUBTERRANEAN SYSTEM — niveles en dark
+   SUBTERRANEAN SYSTEM — niveles compactos
    ========================================= */
 .lv-wrap{ max-width:900px; margin:0 auto; padding: 0 clamp(16px,5vw,56px) clamp(60px,9vh,100px); }
 .subterranean-system{ position:relative; }
@@ -143,6 +159,14 @@ redirect_from:
   background:var(--sys-hover); border-color:var(--gold); transform:translateX(8px);
   box-shadow:0 12px 30px -10px rgba(223,181,106,.15);
 }
+/* Esquinas de plano (blueprint) al hover */
+.sys-content-card::before, .sys-content-card::after{
+  content:''; position:absolute; width:16px; height:16px;
+  border:1px solid var(--gold); opacity:0; transition:opacity .35s;
+}
+.sys-content-card::before{ top:10px; left:10px; border-right:0; border-bottom:0; }
+.sys-content-card::after{ bottom:10px; right:10px; border-left:0; border-top:0; }
+.sys-content-card:hover::before, .sys-content-card:hover::after{ opacity:.85; }
 .sys-level:has(.sys-content-card:hover) .depth-number{ color:var(--gold); transform:scale(1.1); }
 .sys-tag{
   display:inline-block; font-size:.62rem; letter-spacing:.2em; text-transform:uppercase;
@@ -162,14 +186,16 @@ redirect_from:
 .sys-level.ground-zero .sys-content-card{ border-left:3px solid var(--gold); background:linear-gradient(to right, rgba(223,181,106,.05), transparent); }
 .sys-level.ground-zero .depth-number{ color:var(--gold); }
 
+/* Niveles compactos — 42vh por piso */
 @media (min-width:769px){
-  .sys-level{ min-height:50vh; align-items:center; }
+  .sys-level{ min-height:42vh; align-items:center; }
   .sys-level.ground-zero{ align-items:start; padding-top:44px; }
   .sys-depth-marker{ padding-top:0; padding-left:10px; }
   .sys-depth-marker::after{ top:50%; }
 }
 .sys-level.floor-active .depth-number{ color:var(--gold); transform:scale(1.08); }
 .sys-level.floor-active .sys-depth-marker::after{ background:var(--gold); }
+.sys-level.floor-active .sys-content-card{ border-left:3px solid var(--gold); background:linear-gradient(to right, rgba(223,181,106,.06), transparent); }
 
 @media (max-width:768px){
   .sys-shaft{ padding-left:0; } .sys-shaft::before{ display:none; }
@@ -185,6 +211,7 @@ redirect_from:
 
 <a class="skip" href="#levels">Skip to content</a>
 <div class="grain" aria-hidden="true"></div>
+<div class="depth-shade" aria-hidden="true"></div>
 
 {% include fieldnotes-nav.html %}
 
@@ -224,6 +251,7 @@ redirect_from:
 <!-- ============ ASCENSOR (widget fijo) ============ -->
 <div class="elevator-container" id="elevatorContainer">
   <div class="elevator-shaft" id="elevatorShaft">
+    <div class="shaft-fill" aria-hidden="true"></div>
     <div class="floor-marker" data-floor="0" data-label="GROUND" style="top: 0%"></div>
     <div class="floor-marker" data-floor="1" data-label="LEVEL -01" style="top: 14.29%"></div>
     <div class="floor-marker" data-floor="2" data-label="LEVEL -02" style="top: 28.57%"></div>
@@ -301,8 +329,315 @@ redirect_from:
 <!-- ============ FOOTER ============ -->
 {% include fieldnotes-footer.html %}
 
-<!-- El ascensor vive en assets/js/elevator.js -->
-<script defer src="/assets/js/elevator.js"></script>
+<!-- Ascensor v3 — lógica autocontenida (inercia + riel + sombra + zona) -->
+<script>
+(function(){
+  "use strict";
+  var cabin = document.getElementById('elevatorCabin');
+  var shaft = document.getElementById('elevatorShaft');
+  var fill = document.getElementById('shaftFill');
+  var display = document.getElementById('svgFloorDisplay');
+  var shade = document.querySelector('.depth-shade');
+  var container = document.getElementById('elevatorContainer');
+  var main = document.getElementById('levels');
+  var markers = Array.prototype.slice.call(document.querySelectorAll('.elevator-container .floor-marker'));
+  var levels = Array.prototype.slice.call(document.querySelectorAll('.subterranean-system .sys-level'));
+  if (!cabin || !shaft || !display || !levels.length) return;
+
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var ease = reduce ? 1 : 0.14;
+  document.documentElement.style.setProperty('--cabin-width','84px');
+
+  /* inyectar estilos (botón ♪ dark + flecha de acceso) */
+  (function injectStyles(){
+    if (document.getElementById('elevator-fx-styles')) return;
+    var s = document.createElement('style');
+    s.id = 'elevator-fx-styles';
+    s.textContent =
+      '.svg-arrow{opacity:0;transition:opacity .25s ease;fill:var(--led-on)}' +
+      '.elevator-cabin.traveling-up .svg-arrow-up,' +
+      '.elevator-cabin.traveling-down .svg-arrow-down{opacity:1;animation:arrowBlink .6s steps(1,end) infinite}' +
+      '.elevator-cabin.doors-open .svg-arrow{opacity:0!important}' +
+      '@keyframes arrowBlink{0%,100%{opacity:1}50%{opacity:.15}}' +
+      '#svgDepthDisplay{fill:rgba(255,179,71,.65);font-family:"JetBrains Mono",monospace;' +
+      'font-weight:600;font-size:12px;letter-spacing:1px}' +
+      '.light-strip{animation:stripPulse 3.2s ease-in-out infinite}' +
+      '@keyframes stripPulse{0%,100%{opacity:.82}50%{opacity:1}}' +
+      '.elevator-mute{position:absolute;top:calc(100% + 12px);left:50%;transform:translateX(-50%);' +
+      'z-index:5;font-family:"JetBrains Mono",monospace;font-size:.5rem;letter-spacing:.12em;' +
+      'padding:3px 7px;border:1px solid var(--line,#3b3529);background:var(--bg-2,#171410);color:var(--muted,#a89a80);' +
+      'cursor:pointer;transition:all .25s ease;box-shadow:0 2px 8px rgba(0,0,0,.35);white-space:nowrap}' +
+      '.elevator-mute:hover{border-color:var(--led-on);color:var(--led-on)}' +
+      '.elevator-mute.off{color:#5c5443}' +
+      '.subterranean-system .sys-level .sys-content-card .sys-access{' +
+      'right:26px;top:50%;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;' +
+      'border:1px solid var(--sys-border);background:var(--sys-bg);color:var(--sys-accent);' +
+      'font-size:1rem;transform:translateY(-50%) translateX(-10px);' +
+      'box-shadow:0 2px 10px -6px rgba(0,0,0,.4)}' +
+      '.subterranean-system .sys-level .sys-content-card:hover .sys-access{' +
+      'opacity:1;transform:translateY(-50%) translateX(0) scale(1.05);' +
+      'background:var(--led-on);color:#191713;border-color:var(--led-on);' +
+      'box-shadow:0 0 20px rgba(255,179,71,.4)}' +
+      '.subterranean-system .sys-level.floor-active .sys-content-card .sys-access{' +
+      'opacity:1;transform:translateY(-50%)}' +
+      '@media (max-width:768px){.subterranean-system .sys-level .sys-content-card .sys-access{display:none}}';
+    document.head.appendChild(s);
+  })();
+
+  /* flechas ▲▼ */
+  (function injectArrows(){
+    var svg = cabin.querySelector('svg');
+    if (!svg || svg.querySelector('.svg-arrow')) return;
+    var NS = 'http://www.w3.org/2000/svg';
+    var up = document.createElementNS(NS, 'path');
+    up.setAttribute('class', 'svg-arrow svg-arrow-up');
+    up.setAttribute('d', 'M27 25 L32 18 L37 25 Z');
+    var down = document.createElementNS(NS, 'path');
+    down.setAttribute('class', 'svg-arrow svg-arrow-down');
+    down.setAttribute('d', 'M83 18 L93 18 L88 25 Z');
+    svg.appendChild(up);
+    svg.appendChild(down);
+  })();
+
+  /* pantallas por geometría */
+  var depthDisplay = null;
+  (function injectScreens(){
+    var svg = cabin.querySelector('svg');
+    if (!svg || svg.querySelector('#svgDepthDisplay')) return;
+    var rects = svg.querySelectorAll('rect');
+    var frame = null, backdrop = null, doorL = null, doorR = null, screens = [];
+    for (var i = 0; i < rects.length; i++){
+      var r = rects[i];
+      var x = r.getAttribute('x'), w = r.getAttribute('width');
+      if (x === '4' && w === '112'){ frame = r; continue; }
+      if (x === '24' && w === '72'){ screens.push(r); continue; }
+      if (x === '16' && w === '88'){ backdrop = r; continue; }
+      if (w === '44'){ if (x === '16') doorL = r; else if (x === '60') doorR = r; continue; }
+    }
+    svg.setAttribute('viewBox', '0 0 120 200');
+    if (frame) frame.setAttribute('height', '192');
+    if (screens[0]){ screens[0].setAttribute('y','8'); screens[0].setAttribute('height','28'); }
+    display.setAttribute('y','29'); display.style.fontSize = '20px'; display.style.letterSpacing = '1px';
+    if (doorL){ doorL.setAttribute('y','68'); doorL.setAttribute('height','118'); }
+    if (doorR){ doorR.setAttribute('y','68'); doorR.setAttribute('height','118'); }
+    var NS = 'http://www.w3.org/2000/svg';
+    if (!backdrop){
+      backdrop = document.createElementNS(NS, 'rect');
+      backdrop.setAttribute('x','16'); backdrop.setAttribute('width','88');
+      backdrop.setAttribute('rx','3'); backdrop.setAttribute('fill','#191919');
+      if (doorL) svg.insertBefore(backdrop, doorL); else svg.appendChild(backdrop);
+    }
+    backdrop.setAttribute('y','68'); backdrop.setAttribute('height','118');
+    var glow = svg.querySelector('.door-light');
+    if (glow){ glow.setAttribute('cy','127'); glow.setAttribute('ry','66'); }
+    var bulb = svg.querySelector('.cabin-light');
+    if (bulb) bulb.parentNode.removeChild(bulb);
+    var metersScreen = screens[1];
+    if (!metersScreen){
+      metersScreen = document.createElementNS(NS, 'rect');
+      metersScreen.setAttribute('x','24'); metersScreen.setAttribute('width','72');
+      metersScreen.setAttribute('rx','4'); metersScreen.setAttribute('fill','#161616');
+      metersScreen.setAttribute('stroke','#3a3a3a');
+      svg.appendChild(metersScreen);
+    }
+    metersScreen.setAttribute('y','40'); metersScreen.setAttribute('height','16');
+    var m = document.createElementNS(NS, 'text');
+    m.setAttribute('id','svgDepthDisplay'); m.setAttribute('x','60'); m.setAttribute('y','52');
+    m.setAttribute('text-anchor','middle'); m.textContent = '±0.0m';
+    svg.appendChild(m);
+    depthDisplay = m;
+  })();
+
+  /* interior iluminado */
+  (function injectInterior(){
+    var svg = cabin.querySelector('svg');
+    if (!svg || svg.querySelector('#intBase')) return;
+    var NS = 'http://www.w3.org/2000/svg';
+    var defs = svg.querySelector('defs');
+    if (!defs){ defs = document.createElementNS(NS, 'defs'); svg.insertBefore(defs, svg.firstChild); }
+    var intGrad = document.createElementNS(NS, 'linearGradient');
+    intGrad.setAttribute('id','intGrad');
+    intGrad.setAttribute('x1','0'); intGrad.setAttribute('y1','0');
+    intGrad.setAttribute('x2','0'); intGrad.setAttribute('y2','1');
+    [[0,'#d9a95e'],[0.18,'#8a6538'],[0.55,'#453117'],[1,'#1c1309']].forEach(function(st){
+      var stop = document.createElementNS(NS, 'stop');
+      stop.setAttribute('offset', st[0]); stop.setAttribute('stop-color', st[1]);
+      intGrad.appendChild(stop);
+    });
+    defs.appendChild(intGrad);
+    var intShade = document.createElementNS(NS, 'linearGradient');
+    intShade.setAttribute('id','intShade');
+    intShade.setAttribute('x1','0'); intShade.setAttribute('y1','0');
+    intShade.setAttribute('x2','1'); intShade.setAttribute('y2','0');
+    [['0','rgba(0,0,0,.55)'],['0.16','rgba(0,0,0,0)'],['0.84','rgba(0,0,0,0)'],['1','rgba(0,0,0,.55)']].forEach(function(st){
+      var stop = document.createElementNS(NS, 'stop');
+      stop.setAttribute('offset', st[0]); stop.setAttribute('stop-color', st[1]);
+      intShade.appendChild(stop);
+    });
+    defs.appendChild(intShade);
+    var doorL = svg.querySelector('.svg-door-left');
+    var anchor = doorL || null;
+    function add(el){ if (anchor) svg.insertBefore(el, anchor); else svg.appendChild(el); }
+    var base = document.createElementNS(NS, 'rect');
+    base.setAttribute('id','intBase');
+    base.setAttribute('x','16'); base.setAttribute('y','68');
+    base.setAttribute('width','88'); base.setAttribute('height','118');
+    base.setAttribute('fill','url(#intGrad)'); add(base);
+    var bloom1 = document.createElementNS(NS, 'ellipse');
+    bloom1.setAttribute('cx','60'); bloom1.setAttribute('cy','79');
+    bloom1.setAttribute('rx','36'); bloom1.setAttribute('ry','11');
+    bloom1.setAttribute('fill','rgba(255,224,150,.32)'); add(bloom1);
+    var strip = document.createElementNS(NS, 'rect');
+    strip.setAttribute('class','light-strip');
+    strip.setAttribute('x','38'); strip.setAttribute('y','73');
+    strip.setAttribute('width','44'); strip.setAttribute('height','5');
+    strip.setAttribute('rx','2.5'); strip.setAttribute('fill','#ffedbe'); add(strip);
+    var bloom2 = document.createElementNS(NS, 'ellipse');
+    bloom2.setAttribute('cx','60'); bloom2.setAttribute('cy','94');
+    bloom2.setAttribute('rx','30'); bloom2.setAttribute('ry','14');
+    bloom2.setAttribute('fill','rgba(255,214,130,.15)'); add(bloom2);
+    ['28','36','84','92'].forEach(function(lx){
+      var l = document.createElementNS(NS, 'line');
+      l.setAttribute('x1', lx); l.setAttribute('x2', lx);
+      l.setAttribute('y1','82'); l.setAttribute('y2','166');
+      l.setAttribute('stroke','rgba(255,220,160,.09)');
+      l.setAttribute('stroke-width','1'); add(l);
+    });
+    var refl1 = document.createElementNS(NS, 'ellipse');
+    refl1.setAttribute('cx','60'); refl1.setAttribute('cy','181');
+    refl1.setAttribute('rx','32'); refl1.setAttribute('ry','6');
+    refl1.setAttribute('fill','rgba(255,214,130,.15)'); add(refl1);
+    var refl2 = document.createElementNS(NS, 'ellipse');
+    refl2.setAttribute('cx','60'); refl2.setAttribute('cy','180');
+    refl2.setAttribute('rx','19'); refl2.setAttribute('ry','3.5');
+    refl2.setAttribute('fill','rgba(255,214,130,.22)'); add(refl2);
+    var shadeEl = document.createElementNS(NS, 'rect');
+    shadeEl.setAttribute('x','16'); shadeEl.setAttribute('y','68');
+    shadeEl.setAttribute('width','88'); shadeEl.setAttribute('height','118');
+    shadeEl.setAttribute('fill','url(#intShade)'); add(shadeEl);
+  })();
+
+  /* audio — doors.mp3 */
+  var soundOn = true;
+  try { soundOn = localStorage.getItem('elevSnd') !== 'off'; } catch (e) {}
+  var actx = null, master = null, doorsBuf = null;
+  function ensureCtx(){
+    if (!soundOn) return null;
+    if (!actx){
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return null;
+      actx = new AC();
+      master = actx.createGain(); master.gain.value = 1; master.connect(actx.destination);
+    }
+    if (actx.state === 'suspended') actx.resume();
+    return actx;
+  }
+  ['pointerdown','keydown','touchstart'].forEach(function(ev){
+    window.addEventListener(ev, function(){ if (soundOn) ensureCtx(); }, { passive: true });
+  });
+  (function preload(){
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    if (!actx){
+      actx = new AC();
+      master = actx.createGain(); master.gain.value = 1; master.connect(actx.destination);
+    }
+    fetch('/assets/sounds/doors.mp3').then(function(r){ if (!r.ok) throw new Error('HTTP ' + r.status); return r.arrayBuffer(); })
+      .then(function(ab){ return actx.decodeAudioData(ab); })
+      .then(function(buf){ doorsBuf = buf; })
+      .catch(function(){});
+  })();
+  function doorsSound(){
+    if (!ensureCtx() || !doorsBuf) return;
+    var src = actx.createBufferSource();
+    src.buffer = doorsBuf;
+    var g = actx.createGain(); g.gain.value = 0.20;
+    src.connect(g); g.connect(master);
+    src.start(actx.currentTime);
+  }
+  var muteBtn = document.createElement('button');
+  muteBtn.type = 'button';
+  muteBtn.className = 'elevator-mute' + (soundOn ? '' : ' off');
+  muteBtn.textContent = soundOn ? '♪ ON' : '♪ OFF';
+  muteBtn.setAttribute('aria-label', 'Sonido del ascensor');
+  muteBtn.addEventListener('click', function(){
+    soundOn = !soundOn;
+    try { localStorage.setItem('elevSnd', soundOn ? 'on' : 'off'); } catch (e) {}
+    muteBtn.textContent = soundOn ? '♪ ON' : '♪ OFF';
+    muteBtn.classList.toggle('off', !soundOn);
+    if (soundOn) ensureCtx();
+  });
+  if (container) container.appendChild(muteBtn);
+
+  /* ------- bucle: inercia + riel + sombra + pisos ------- */
+  var last = levels.length - 1;
+  var lerp = 0;
+  var lastDocked = -1;
+
+  function frame(){
+    var vh = window.innerHeight;
+    var sysRect = main.getBoundingClientRect();
+
+    /* zona: visible solo dentro de los niveles (piso 00 en adelante) */
+    var off = !(sysRect.top < 0 && sysRect.bottom > vh * 0.30);
+    if (container) container.classList.toggle('elevator-off', off);
+
+    if (!off){
+      var centers = levels.map(function(l){
+        return l.getBoundingClientRect().top + window.scrollY + l.offsetHeight / 2;
+      });
+      var viewCenter = window.scrollY + vh / 2;
+      var progress;
+      if (viewCenter <= centers[0]) progress = 0;
+      else if (viewCenter >= centers[last]) progress = last;
+      else {
+        var i = 0;
+        while (i < last - 1 && centers[i+1] < viewCenter) i += 1;
+        var span = Math.max(centers[i+1] - centers[i], 0.0001);
+        progress = i + Math.min(Math.max((viewCenter - centers[i]) / span, 0), 1);
+      }
+
+      /* inercia — la cabina flota hacia su objetivo */
+      lerp += (progress - lerp) * ease;
+      if (lerp < 0) lerp = 0; if (lerp > last) lerp = last;
+
+      var maxT = Math.max(0, shaft.offsetHeight - cabin.offsetHeight);
+      cabin.style.transform = 'translate(-50%,' + (lerp / last * maxT) + 'px)';
+
+      var fl = Math.round(lerp);
+      display.textContent = fl === 0 ? '00' : '-0' + fl;
+      var m = (lerp / last) * 100;
+      if (depthDisplay) depthDisplay.textContent = lerp < 0.005 ? '±0.0m' : '−' + m.toFixed(1) + 'm';
+
+      /* riel dorado que se llena con la profundidad */
+      if (fill) fill.style.height = (lerp / last * 100) + '%';
+
+      /* capa de profundidad — el descenso oscurece */
+      if (shade) shade.style.opacity = (lerp / last * 1.1).toFixed(3);
+
+      /* piso atracado */
+      var docked = Math.min(last, Math.max(0, Math.round(lerp)));
+      var near = Math.abs(lerp - docked) < 0.13;
+      if (near && docked !== lastDocked && lastDocked !== -1) doorsSound();
+      if (near) lastDocked = docked;
+
+      markers.forEach(function(mk, idx){ mk.classList.toggle('active', idx === docked && near); });
+      levels.forEach(function(l, idx){ l.classList.toggle('floor-active', near && idx === docked); });
+      cabin.classList.toggle('doors-open', near);
+    }
+
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+
+  markers.forEach(function(marker, i){
+    marker.addEventListener('click', function(){
+      levels[i].scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+  });
+})();
+</script>
+
 <script defer src="/assets/js/fieldnotes.js"></script>
 </body>
 </html>
