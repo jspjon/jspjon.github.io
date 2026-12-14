@@ -1,6 +1,7 @@
 ---
 layout: null
 permalink: /cv/
+footer-label: "Curriculum Vitae"
 redirect_from:
   - /resume
 ---
