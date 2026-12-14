@@ -545,20 +545,7 @@ redirect_from:
 
 </main>
 
-<!-- ============ FOOTER ============ -->
-<footer id="fin">
-  <div data-reveal>
-    <p class="fin-title" data-split>Fin.</p>
-    <div class="fin-row">
-      <span>Jonathan Simon P. — Curriculum Vitae · 2026</span>
-      <div class="fin-chips">
-        <span class="chip">Law</span><span class="chip">Economics</span><span class="chip">Finance</span>
-      </div>
-      <a href="/">← Back to Home</a>
-      <a href="#top">Back to top ↑</a>
-    </div>
-  </div>
-</footer>
+{% include fieldnotes-footer.html %}
 
 <script defer src="/assets/js/fieldnotes.js"></script>
 </body>
