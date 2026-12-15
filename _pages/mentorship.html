@@ -19,10 +19,12 @@ footer-label: "Mentorship"
 
 <style>
 /* ---- Estilos específicos de Mentorship ---- */
-.mt-wrap{ max-width:1000px; margin:0 auto; padding: 0 clamp(16px,5vw,56px) clamp(60px,9vh,100px); }
-/* El espaciado vertical lo maneja .section (igual que en las demás pages).
-   mt-section solo conserva el offset para los saltos de ancla. */
 .mt-section{ scroll-margin-top:96px; }
+
+/* FIX aire entre 01 y 02: anula el espacio vertical que .section pone
+   entre ambas secciones y fija uno normal (mismo ritmo que el sitio) */
+#mt-program{ margin-bottom:0 !important; padding-bottom:0 !important; }
+#mt-areas{ margin-top:clamp(44px,7vh,76px) !important; padding-top:0 !important; }
 
 /* 01 · The Program */
 .mentor-card{ padding:30px 32px; border:1px solid var(--line); border-radius:10px; background:var(--bg-2); }
