@@ -23,6 +23,17 @@ footer-label: "Mentorship"
 .mt-section{ margin-top: clamp(44px,7vh,76px); scroll-margin-top:96px; }
 .mt-section:first-of-type{ margin-top:0; }
 
+/* FIX: normaliza el aire vertical que hereda de .section.
+   Deja entre secciones exactamente el mismo espacio que en las demás pages. */
+section.mt-section{
+  margin-top: clamp(44px,7vh,76px) !important;
+  margin-bottom: 0 !important;
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+  min-height: 0;
+}
+section.mt-section:first-of-type{ margin-top: 0 !important; }
+
 /* 01 · The Program */
 .mentor-card{ padding:30px 32px; border:1px solid var(--line); border-radius:10px; background:var(--bg-2); }
 .mentor-inst{ margin:0 0 18px; font-size:.68rem; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); line-height:1.8; }
@@ -81,10 +92,8 @@ footer-label: "Mentorship"
   </div>
 </div>
 
-  <main class="mt-wrap">
-
 <!-- ============ 01 · THE PROGRAM ============ -->
-<section class="mt-section" id="mt-program">
+<section class="section mt-section" id="mt-program">
   <p class="sec-label" data-rv><b>01</b> — The Program</p>
   <h2 class="sec-title fn-type" aria-label="Academic Mentor">
     <span class="fn-type-text" data-type="Academic Mentor"></span><span class="fn-cursor" aria-hidden="true">_</span>
@@ -101,7 +110,7 @@ footer-label: "Mentorship"
 </section>
 
 <!-- ============ 02 · AREAS OF DEVELOPMENT ============ -->
-<section class="mt-section" id="mt-areas">
+<section class="section mt-section" id="mt-areas">
   <p class="sec-label" data-rv><b>02</b> — Areas of Development</p>
   <h2 class="sec-title fn-type" aria-label="Four Pillars">
     <span class="fn-type-text" data-type="Four Pillars"></span><span class="fn-cursor" aria-hidden="true">_</span>
@@ -129,8 +138,6 @@ footer-label: "Mentorship"
     </div>
   </div>
 </section>
-
-</main>
 
 {% include fieldnotes-footer.html %}
 
