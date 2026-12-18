@@ -213,7 +213,7 @@ redirect_from:
 
     <div class="cv-entry" data-rv>
       <div class="cv-info">
-        <div class="cv-date">2017</div>
+        <div class="cv-date">2019</div>
         <h3>Bachelor of Accounting (BAcc)</h3>
         <p class="cv-institution">National Polytechnic Institute <span class="cv-abbr">IPN</span></p>
         <p class="cv-detail">Major in Taxation.</p>
