@@ -1,208 +1,340 @@
----
-layout: null
-permalink: /
-redirect_from:
-  - /about/
-  - /about.html
-footer-label: "Field Notes"
----
 <!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Jonathan Simon P. — Field Notes</title>
-<meta name="description" content="Underground Exploration System — eight subterranean levels of academic architecture: research, teaching, and professional practice.">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100"><text y='.9em' font-size='90'>🛗</text></svg>">
+<title>Jonathan Simon P. — Field Notes · CABLE PREVIEW v2</title>
+<meta name="description" content="Underground Exploration System — eight subterranean levels of academic architecture.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛗</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/fieldnotes.css">
-<script defer src="https://cdn.jsdelivr.net/npm/animejs@3.2.2/lib/anime.min.js"></script>
 
 <style>
 /* =========================================
-   VARIABLES DEL SISTEMA SUBTERRÁNEO (dark)
+   THEME (aproximación de tu fieldnotes.css)
    ========================================= */
 :root{
+  --bg:      #171410;
+  --bg-2:    #1c1814;
+  --line:    #2d2822;
+  --ink:     #e9e4da;
+  --text:    #efe8d8;
+  --muted:   #a89a80;
+  --gold:    #d0a24a;
+  --gold-2:  #dfb56a;
+  --f-disp:  'Space Grotesk',sans-serif;
+  --f-mono:  'JetBrains Mono',monospace;
   --sys-bg:      #171410;
   --sys-border:  rgba(233,223,199,.14);
   --sys-accent:  #dfb56a;
-  --sys-muted:   #a89a80;
-  --sys-text:    #efe8d8;
   --sys-hover:   rgba(223,181,106,.06);
   --led-on:      #ffb347;
-  --cabin-width: 84px;
-  --shade:       0;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);color:var(--text);
+  font-family:var(--f-mono);font-size:16px;line-height:1.6;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+::selection{background:var(--gold);color:var(--bg)}
+b,strong{font-weight:700}
+a{color:inherit}
+.skip{
+  position:absolute;left:-999px;top:0;z-index:200;
+  background:var(--gold);color:var(--bg);padding:10px 16px;border-radius:8px;
+  font-size:.8rem;text-decoration:none;
+}
+.skip:focus{left:16px;top:16px}
+
+/* grain */
+.grain{
+  position:fixed;inset:0;z-index:999;pointer-events:none;opacity:.05;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/></filter><rect width='100%25' height='100%25' filter='url(%23n)' opacity='0.4'/></svg>");
 }
 
+/* nav demo */
+.demo-nav{
+  position:fixed;top:0;left:0;right:0;z-index:50;
+  display:flex;align-items:center;gap:10px;padding:14px 6vw;
+  background:rgba(23,20,16,.85);
+  background:color-mix(in srgb,var(--bg) 85%,transparent);
+  backdrop-filter:blur(8px);border-bottom:1px solid var(--line);
+  font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;
+}
+.tn-name{font-weight:700;color:var(--text)}
+.tn-dot{color:var(--gold)}
+.tn-sub{color:var(--muted)}
+
 /* =========================================
-   CAPA DE PROFUNDIDAD (el descenso oscurece)
+   HERO
+   ========================================= */
+.hero{
+  min-height:92vh;display:flex;flex-direction:column;justify-content:center;
+  padding:120px 6vw 90px;position:relative;
+}
+.hero-eyebrow{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);opacity:0;animation:fade .8s ease .05s forwards}
+.hero-eyebrow b{color:var(--gold)}
+.hero-handshake{
+  font-family:var(--f-mono);font-size:.85rem;letter-spacing:.04em;
+  color:var(--muted);min-height:1.7em;margin:16px 0 6px;
+  opacity:0;animation:fade .6s ease .25s forwards;
+}
+.hero-handshake .hs-cursor{color:var(--gold);font-weight:700;animation:hsBlink 1.1s steps(1,end) infinite}
+@keyframes hsBlink{0%,54%{opacity:1}55%,100%{opacity:0}}
+.hero-title{
+  font-family:var(--f-disp);font-weight:700;line-height:1.02;
+  font-size:clamp(2.6rem,8vw,5.6rem);margin:10px 0 22px;
+}
+.hero-title .line{display:block;opacity:0;transform:translateY(26px);animation:rise .9s cubic-bezier(.22,.9,.26,1) forwards}
+.hero-title .line-1{animation-delay:.55s}
+.hero-title .line-2{animation-delay:.7s}
+.hero-sub{font-size:.9rem;line-height:1.9;color:var(--muted);max-width:56ch;opacity:0;animation:fade .8s ease .85s forwards}
+.hero-sub b{color:var(--text);font-weight:500}
+.hero-meta{
+  display:flex;flex-wrap:wrap;gap:26px;margin-top:34px;
+  font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);
+  opacity:0;animation:fade .8s ease 1s forwards;
+}
+.hero-meta b{color:var(--gold);margin-right:6px}
+.fn-jump{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px;opacity:0;animation:fade .8s ease 1.15s forwards}
+.fn-jump a{
+  display:inline-block;padding:10px 16px;border:1px solid var(--line);border-radius:8px;
+  font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);
+  text-decoration:none;transition:border-color .25s,color .25s;
+}
+.fn-jump a:hover{border-color:var(--gold);color:var(--gold)}
+.scroll-cue{
+  position:absolute;bottom:26px;left:6vw;font-size:.68rem;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--muted);animation:cue 2.4s ease-in-out infinite;
+}
+@keyframes rise{to{opacity:1;transform:none}}
+@keyframes fade{to{opacity:1}}
+@keyframes cue{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
+
+/* =========================================
+   MARQUEE
+   ========================================= */
+.marquee{overflow:hidden;border-block:1px solid var(--line);padding:14px 0}
+.marquee-track{display:flex;width:max-content;animation:marquee 30s linear infinite}
+.m-seq{white-space:nowrap;font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.m-seq i{color:var(--gold);font-style:normal;margin:0 12px}
+@keyframes marquee{to{transform:translateX(-50%)}}
+
+/* =========================================
+   CAPA DE PROFUNDIDAD
    ========================================= */
 .depth-shade{
-  position: fixed; inset: 0; pointer-events: none; z-index: -1;
-  background: radial-gradient(120% 90% at 50% 115%, rgba(0,0,0,.85) 0%, rgba(0,0,0,.35) 45%, transparent 75%);
-  opacity: var(--shade);
+  position:fixed;inset:0;pointer-events:none;z-index:-1;
+  background:radial-gradient(120% 90% at 50% 115%, rgba(0,0,0,.85) 0%, rgba(0,0,0,.35) 45%, transparent 75%);
+  opacity:0;
 }
 
 /* =========================================
-   ASCENSOR v4 — cable confinado + tope en piso 07
+   EL CABLE
    ========================================= */
-.elevator-container{
-  position: fixed;
-  right: calc(25vw - 245px);
-  top: 50%;
-  transform: translateY(-50%);
-  z-index: 9999;
-  display: flex; flex-direction: row-reverse;
-  align-items: center; gap: 24px;
-  font-family: var(--f-mono);
-  transition: opacity .45s ease;
+.cable-rail{
+  position:absolute;left:16px;top:0;bottom:0;
+  width:2px;z-index:2;pointer-events:none;
 }
-.elevator-container.elevator-off{ opacity: 0; pointer-events: none; }
-.elevator-shaft{
-  position: relative; width: 2px; height: 65vh; min-height: 450px;
-  background: linear-gradient(to bottom,
-    transparent 0%, var(--line) 8%,
-    var(--line) 92%, transparent 100%);
+#cableDraw{
+  position:absolute;inset:0;
+  background:linear-gradient(to bottom,
+    var(--gold) 0%, rgba(223,181,106,.6) 65%, rgba(223,181,106,.3) 100%);
+  clip-path:inset(0 0 100% 0);
+  border-radius:2px;
 }
-.shaft-fill{
-  position: absolute; top: 0; left: -1px; width: 4px; height: 0%;
-  background: linear-gradient(to bottom, var(--gold), rgba(223,181,106,.12));
-  box-shadow: 0 0 10px rgba(223,181,106,.35);
-  border-radius: 2px;
+#cableHead{
+  position:absolute;left:50%;top:0;
+  width:8px;height:8px;border-radius:50%;
+  transform:translate(-50%,-50%);
+  background:var(--led-on);
+  box-shadow:0 0 14px 4px rgba(255,179,71,.5);
+  opacity:0;transition:opacity .4s ease;
 }
-.floor-marker{
-  position: absolute; left: 50%; transform: translate(-50%, -50%);
-  width: 14px; height: 14px; border-radius: 50%;
-  background: var(--bg-2); border: 2px solid var(--line);
-  cursor: pointer; z-index: 2;
-  transition: all .3s cubic-bezier(.23,1,.32,1);
+/* nodos — etiquetas SIEMPRE visibles en desktop, a la IZQUIERDA del cable */
+.cable-node{
+  position:absolute;left:50%;top:0;
+  width:13px;height:13px;border-radius:50%;
+  transform:translate(-50%,-50%);
+  background:var(--bg-2);border:2px solid var(--line);
+  padding:0;cursor:pointer;pointer-events:auto;z-index:3;
+  transition:all .3s cubic-bezier(.23,1,.32,1);
 }
-.floor-marker::before{
-  content: attr(data-label); position: absolute;
-  right: calc(var(--cabin-width) / 2 + 28px); top: 50%;
-  transform: translateY(-50%);
-  font-size: .6rem; font-weight: 700; color: var(--gold-2);
-  letter-spacing: .1em; opacity: 0; transition: all .3s ease; white-space: nowrap;
-  background: var(--bg-2); border: 1px solid var(--line);
-  padding: 3px 9px; border-radius: 999px;
+.cable-node::before{
+  content:attr(data-label);
+  position:absolute;right:calc(100% + 16px);top:50%;
+  transform:translateY(-50%);
+  font-family:var(--f-mono);font-size:.6rem;font-weight:700;
+  letter-spacing:.14em;white-space:nowrap;
+  color:var(--muted);
+  transition:color .3s ease;pointer-events:none;
 }
-.floor-marker::after{
-  content: ''; position: absolute;
-  right: calc(var(--cabin-width) / 2 + 2px);
-  top: 50%; transform: translateY(-50%);
-  width: 0; height: 1px;
-  background: var(--gold);
-  transition: width .3s ease;
+.cable-node:hover,.cable-node.active{
+  background:var(--gold);border-color:var(--gold);
+  box-shadow:0 0 0 5px rgba(223,181,106,.18);
 }
-.floor-marker:hover, .floor-marker.active{
-  background: var(--gold); border-color: var(--gold);
-  box-shadow: 0 0 0 5px rgba(223,181,106,.18);
+.cable-node:hover::before,.cable-node.active::before{color:var(--gold)}
+.cable-node:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.cable-car{
+  position:absolute;left:50%;top:0;
+  transform:translate(-50%,-50%);
+  width:54px;padding:7px 0 8px;text-align:center;
+  background:linear-gradient(#1d1915,#12100c);
+  border:1px solid rgba(223,181,106,.5);border-radius:8px;
+  box-shadow:0 0 18px rgba(223,181,106,.15), 0 6px 18px -8px rgba(0,0,0,.9);
+  pointer-events:none;z-index:4;
+  transition:border-color .3s ease,box-shadow .3s ease;
 }
-.floor-marker.active{ animation: markerPulse 2s ease-in-out infinite; }
-@keyframes markerPulse{ 0%,100%{ box-shadow:0 0 0 5px rgba(223,181,106,.18);} 50%{ box-shadow:0 0 0 9px rgba(223,181,106,.05);} }
-.floor-marker:hover::before, .floor-marker.active::before{ opacity: 1; }
-.floor-marker:hover::after, .floor-marker.active::after{ width: 14px; }
-.elevator-cabin{
-  position: absolute; left: 50%; top: 0;
-  transform: translate(-50%, 0);
-  width: var(--cabin-width);
-  z-index: 3; will-change: transform;
+.cable-car.docked{
+  border-color:var(--led-on);
+  box-shadow:0 0 26px rgba(255,179,71,.3), 0 6px 18px -8px rgba(0,0,0,.9);
 }
-/* [v4] El "cable" vive DENTRO del contenedor — aparece/desaparece con él */
-.elevator-cable{
-  position: absolute; top: -6vh; bottom: -6vh; left: 50%;
-  width: 2px; margin-left: -1px;
-  background: var(--muted); opacity: .25; z-index: -1;
+.cable-car .car-floor{
+  display:block;font-family:var(--f-mono);
+  font-weight:800;font-size:1.02rem;line-height:1.1;
+  color:var(--led-on);letter-spacing:1px;
+  text-shadow:0 0 8px rgba(255,179,71,.5);
+  font-variant-numeric:tabular-nums;
 }
-.elevator-cabin svg{ width: 100%; height: auto; display: block; overflow: visible; transition: filter .4s ease; }
-.elevator-cabin.doors-open svg{ filter: drop-shadow(0 0 18px rgba(255,179,71,.5)); }
-.svg-door-left, .svg-door-right{ transition: transform .7s cubic-bezier(.23,1,.32,1); }
-.elevator-cabin.doors-open .svg-door-left{ transform: translateX(-44px); }
-.elevator-cabin.doors-open .svg-door-right{ transform: translateX(44px); }
-.door-light{ opacity: 0; transition: opacity .5s ease; mix-blend-mode: screen; }
-.elevator-cabin.doors-open .door-light{ opacity: 1; }
-#svgFloorDisplay{
-  fill: var(--led-on);
-  font-family: var(--f-mono);
-  font-weight: 800; font-size: 16px; letter-spacing: 2px;
-  transition: fill .4s ease, filter .4s ease, opacity .3s ease;
+.cable-car .car-depth{
+  display:block;font-size:.52rem;letter-spacing:.08em;
+  color:var(--muted);margin-top:3px;
+  font-variant-numeric:tabular-nums;
 }
-.elevator-cabin:not(.doors-open) #svgFloorDisplay{ opacity: .75; }
-.elevator-cabin.doors-open #svgFloorDisplay{ fill: #ffd700; filter: drop-shadow(0 0 6px rgba(255,215,0,.9)); }
-.cabin-light{ transform-box: fill-box; transform-origin: center; animation: cabinPulse 2.5s ease-in-out infinite; }
-@keyframes cabinPulse{ 0%,100%{ opacity:.3; transform:scale(.8);} 50%{ opacity:.85; transform:scale(1.15);} }
-@media (max-width: 1300px){ .elevator-container{ display: none; } }
 
 /* =========================================
-   SUBTERRANEAN SYSTEM — niveles compactos
+   NIVELES
    ========================================= */
-.lv-wrap{ max-width:900px; margin:0 auto; padding: 0 clamp(16px,5vw,56px) clamp(60px,9vh,100px); }
-.subterranean-system{ position:relative; }
-.sys-shaft{ display:flex; flex-direction:column; position:relative; padding-left:20px; }
+.lv-wrap{max-width:900px;margin:0 auto;padding:0 clamp(16px,5vw,56px) clamp(60px,9vh,100px)}
+.subterranean-system{position:relative}
+.sys-shaft{display:flex;flex-direction:column;position:relative;padding-left:20px}
 .sys-shaft::before{
-  content:''; position:absolute; left:16px; top:0; bottom:0; width:1px; z-index:0;
-  background: repeating-linear-gradient(to bottom, var(--line) 0px, var(--line) 6px, transparent 6px, transparent 12px);
+  content:'';position:absolute;left:16px;top:0;bottom:0;width:1px;z-index:0;
+  background:repeating-linear-gradient(to bottom, var(--line) 0px, var(--line) 6px, transparent 6px, transparent 12px);
 }
-.sys-level{ display:grid; grid-template-columns:80px 1fr; gap:30px; margin-bottom:12px; position:relative; z-index:1; scroll-margin-top:96px; }
-.sys-depth-marker{ display:flex; flex-direction:column; align-items:center; padding-top:24px; position:relative; }
-.sys-depth-marker::after{ content:''; position:absolute; top:32px; right:-30px; width:30px; height:1px; background:var(--line); transition:background .3s ease; }
-.sys-level:hover .sys-depth-marker::after{ background:var(--gold); }
-.depth-number{ font-size:2.2rem; font-weight:800; color:rgba(239,232,216,.14); line-height:1; letter-spacing:-.03em; transition:all .4s cubic-bezier(.23,1,.32,1); }
-.depth-elevation{ font-size:.6rem; color:var(--muted); letter-spacing:.1em; margin-top:8px; font-variant-numeric:tabular-nums; }
+.sys-level{display:grid;grid-template-columns:80px 1fr;gap:30px;margin-bottom:12px;position:relative;z-index:1;scroll-margin-top:96px}
+.sys-depth-marker{display:flex;flex-direction:column;align-items:center;padding-top:24px;position:relative}
+.sys-depth-marker::after{content:'';position:absolute;top:32px;right:-30px;width:30px;height:1px;background:var(--line);transition:background .3s ease}
+.sys-level:hover .sys-depth-marker::after{background:var(--gold)}
+.depth-number{font-size:2.2rem;font-weight:800;color:rgba(239,232,216,.14);line-height:1;letter-spacing:-.03em;transition:all .4s cubic-bezier(.23,1,.32,1)}
+.depth-elevation{font-size:.6rem;color:var(--muted);letter-spacing:.1em;margin-top:8px;font-variant-numeric:tabular-nums}
 .sys-content-card{
-  display:block; text-decoration:none !important; color:inherit !important;
-  padding:30px 36px; border:1px solid var(--line); background:var(--bg-2);
-  transition:all .4s cubic-bezier(.23,1,.32,1); position:relative; overflow:hidden;
+  display:block;text-decoration:none;color:inherit;
+  padding:30px 36px;border:1px solid var(--line);background:var(--bg-2);
+  transition:all .4s cubic-bezier(.23,1,.32,1);position:relative;overflow:hidden;
 }
 .sys-content-card:hover{
-  background:var(--sys-hover); border-color:var(--gold); transform:translateX(8px);
+  background:var(--sys-hover);border-color:var(--gold);transform:translateX(8px);
   box-shadow:0 12px 30px -10px rgba(223,181,106,.15);
 }
-.sys-content-card::before, .sys-content-card::after{
-  content:''; position:absolute; width:16px; height:16px;
-  border:1px solid var(--gold); opacity:0; transition:opacity .35s;
+.sys-content-card::before,.sys-content-card::after{
+  content:'';position:absolute;width:16px;height:16px;
+  border:1px solid var(--gold);opacity:0;transition:opacity .35s;
 }
-.sys-content-card::before{ top:10px; left:10px; border-right:0; border-bottom:0; }
-.sys-content-card::after{ bottom:10px; right:10px; border-left:0; border-top:0; }
-.sys-content-card:hover::before, .sys-content-card:hover::after{ opacity:.85; }
-.sys-level:has(.sys-content-card:hover) .depth-number{ color:var(--gold); transform:scale(1.1); }
+.sys-content-card::before{top:10px;left:10px;border-right:0;border-bottom:0}
+.sys-content-card::after{bottom:10px;right:10px;border-left:0;border-top:0}
+.sys-content-card:hover::before,.sys-content-card:hover::after{opacity:.85}
+.sys-level:has(.sys-content-card:hover) .depth-number{color:var(--gold);transform:scale(1.1)}
 .sys-tag{
-  display:inline-block; font-size:.62rem; letter-spacing:.2em; text-transform:uppercase;
-  color:var(--gold); margin-bottom:12px; padding:4px 10px;
-  border:1px solid rgba(223,181,106,.25); background:rgba(223,181,106,.05); transition:all .3s ease;
+  display:inline-block;font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:12px;padding:4px 10px;
+  border:1px solid rgba(223,181,106,.25);background:rgba(223,181,106,.05);transition:all .3s ease;
 }
-.sys-content-card:hover .sys-tag{ border-color:var(--gold); background:rgba(223,181,106,.12); }
-.sys-title{ font-family:var(--f-disp); font-size:1.35rem; font-weight:600; color:var(--ink); margin:0 0 10px; letter-spacing:-.01em; transition:transform .3s ease; }
-.sys-content-card:hover .sys-title{ transform:translateX(4px); }
-.sys-desc{ font-size:.82rem; color:var(--muted); line-height:1.7; margin:0; max-width:600px; }
+.sys-content-card:hover .sys-tag{border-color:var(--gold);background:rgba(223,181,106,.12)}
+.sys-title{font-family:var(--f-disp);font-size:1.35rem;font-weight:600;color:var(--ink);margin:0 0 10px;letter-spacing:-.01em;transition:transform .3s ease}
+.sys-content-card:hover .sys-title{transform:translateX(4px)}
+.sys-desc{font-size:.82rem;color:var(--muted);line-height:1.7;margin:0;max-width:600px}
 .sys-access{
-  position:absolute; right:24px; top:50%; transform:translateY(-50%) translateX(-10px);
-  font-size:1.2rem; color:var(--line); opacity:0;
+  position:absolute;right:24px;top:50%;transform:translateY(-50%) translateX(-10px);
+  width:46px;height:46px;border-radius:50%;display:grid;place-items:center;
+  border:1px solid var(--sys-border);background:var(--sys-bg);color:var(--sys-accent);
+  font-size:1rem;opacity:0;
   transition:all .4s cubic-bezier(.23,1,.32,1);
+  box-shadow:0 2px 10px -6px rgba(0,0,0,.4);
 }
-.sys-content-card:hover .sys-access{ opacity:1; transform:translateY(-50%) translateX(0); color:var(--gold); }
-.sys-level.ground-zero .sys-content-card{ border-left:3px solid var(--gold); background:linear-gradient(to right, rgba(223,181,106,.05), transparent); }
-.sys-level.ground-zero .depth-number{ color:var(--gold); }
-
+.sys-content-card:hover .sys-access{
+  opacity:1;transform:translateY(-50%) translateX(0) scale(1.05);
+  background:var(--led-on);color:#191713;border-color:var(--led-on);
+  box-shadow:0 0 20px rgba(255,179,71,.4);
+}
+.sys-level.ground-zero .sys-content-card{border-left:3px solid var(--gold);background:linear-gradient(to right, rgba(223,181,106,.05), transparent)}
+.sys-level.ground-zero .depth-number{color:var(--gold)}
 @media (min-width:769px){
-  .sys-level{ min-height:42vh; align-items:center; }
-  .sys-level.ground-zero{ align-items:start; padding-top:44px; }
-  .sys-depth-marker{ padding-top:0; padding-left:10px; }
-  .sys-depth-marker::after{ top:50%; }
+  /* espacio para el panel de etiquetas a la izquierda del cable */
+  .lv-wrap{padding-left:clamp(130px,14vw,180px)}
+  .sys-level{min-height:42vh;align-items:center}
+  .sys-level.ground-zero{align-items:start;padding-top:44px}
+  .sys-depth-marker{padding-top:0;padding-left:10px}
+  .sys-depth-marker::after{top:50%}
 }
-.sys-level.floor-active .depth-number{ color:var(--gold); transform:scale(1.08); }
-.sys-level.floor-active .sys-depth-marker::after{ background:var(--gold); }
-.sys-level.floor-active .sys-content-card{ border-left:3px solid var(--gold); background:linear-gradient(to right, rgba(223,181,106,.06), transparent); }
+.sys-level.floor-active .depth-number{color:var(--gold);transform:scale(1.08)}
+.sys-level.floor-active .sys-depth-marker::after{background:var(--gold)}
+.sys-level.floor-active .sys-content-card{border-left:3px solid var(--gold);background:linear-gradient(to right, rgba(223,181,106,.06), transparent)}
+
+/* BEDROCK */
+.bedrock{
+  position:relative;margin:10vh 0 0 110px;max-width:640px;
+  padding:22px 28px;border:1px dashed var(--line);border-radius:10px;
+  background:repeating-linear-gradient(45deg, rgba(223,181,106,.045) 0 10px, transparent 10px 20px);
+}
+.bedrock-tag{font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin:0 0 8px}
+.bedrock-tag b{color:var(--gold)}
+.bedrock-note{margin:0;font-size:.8rem;line-height:1.8;color:var(--muted)}
+.bedrock-note a{color:var(--gold);text-decoration:none;border-bottom:1px solid rgba(223,181,106,.35)}
+.bedrock-note a:hover{border-bottom-color:var(--gold)}
+
+/* toggle sonido + hint */
+#sysSoundBtn{
+  position:fixed;right:18px;bottom:18px;z-index:80;
+  font-family:var(--f-mono);font-size:.64rem;letter-spacing:.12em;text-transform:uppercase;
+  padding:9px 14px;border:1px solid var(--line);border-radius:99px;
+  background:var(--bg-2);color:var(--muted);cursor:pointer;
+  transition:border-color .25s,color .25s;
+}
+#sysSoundBtn:hover{border-color:var(--gold);color:var(--gold)}
+#sysSoundBtn.on{color:var(--gold)}
+#armHint{
+  position:fixed;right:18px;bottom:58px;z-index:80;
+  font-size:.62rem;letter-spacing:.08em;color:var(--muted);
+  background:var(--bg-2);border:1px solid var(--line);border-radius:8px;
+  padding:7px 12px;transition:opacity .5s ease;
+}
+#armHint b{color:var(--gold)}
+#armHint.gone{opacity:0}
+
+/* footer demo */
+.demo-footer{padding:36px 6vw;border-top:1px solid var(--line);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.demo-footer b{color:var(--gold)}
+.demo-footer a{color:var(--muted);text-decoration:none}
+.demo-footer a:hover{color:var(--gold)}
+
+/* reveal */
+[data-rv]{opacity:0;transform:translateY(16px);transition:opacity .7s ease,transform .7s ease}
+[data-rv].rv-in{opacity:1;transform:none}
 
 @media (max-width:768px){
-  .sys-shaft{ padding-left:0; } .sys-shaft::before{ display:none; }
-  .sys-level{ grid-template-columns:1fr; gap:16px; }
-  .sys-depth-marker{ flex-direction:row; align-items:baseline; gap:12px; padding-top:0; justify-content:flex-start; }
-  .sys-depth-marker::after{ display:none; }
-  .depth-number{ font-size:1.5rem; } .depth-elevation{ margin-top:0; }
-  .sys-content-card{ padding:24px; } .sys-access{ display:none; }
+  .lv-wrap{padding-left:28px}
+  .cable-rail{left:9px}
+  .sys-shaft{padding-left:0}
+  .sys-shaft::before{display:none}
+  .sys-level{grid-template-columns:1fr;gap:16px}
+  .sys-depth-marker{flex-direction:row;align-items:baseline;gap:12px;padding-top:0;justify-content:flex-start}
+  .sys-depth-marker::after{display:none}
+  .depth-number{font-size:1.5rem}
+  .depth-elevation{margin-top:0}
+  .sys-content-card{padding:24px}
+  .sys-access{display:none}
+  .cable-node::before{display:none} /* etiquetas ocultas en móvil */
+  .cable-car{width:44px;padding:5px 0 6px}
+  .cable-car .car-floor{font-size:.85rem}
+  .bedrock{margin-left:20px}
+}
+@media (prefers-reduced-motion:reduce){
+  [data-rv]{opacity:1;transform:none;transition:none}
+  .hero .line,.hero-eyebrow,.hero-sub,.hero-meta,.fn-jump,.hero-handshake{opacity:1;transform:none;animation:none}
+  .scroll-cue{animation:none}
 }
 </style>
 </head>
@@ -212,11 +344,18 @@ footer-label: "Field Notes"
 <div class="grain" aria-hidden="true"></div>
 <div class="depth-shade" aria-hidden="true"></div>
 
-{% include fieldnotes-nav.html %}
+<nav class="demo-nav">
+  <span class="tn-name">Jonathan Simon P.</span>
+  <span class="tn-dot">·</span>
+  <span class="tn-sub">Field Notes — Cable Preview v2</span>
+</nav>
 
 <!-- ============ HERO ============ -->
 <header class="hero" id="top">
   <p class="hero-eyebrow"><b>Field Notes</b> — Subterranean Profile · Welcome</p>
+  <p class="hero-handshake" aria-label="Hello, I am Jonathan Simon.">
+    <span id="hsText"></span><span class="hs-cursor" aria-hidden="true">_</span>
+  </p>
   <h1 class="hero-title" aria-label="Underground Exploration">
     <span class="line line-1">Underground</span>
     <span class="line line-2">Exploration.</span>
@@ -224,13 +363,13 @@ footer-label: "Field Notes"
   <p class="hero-sub">
     Welcome — navigate through <b>eight subterranean levels</b> of academic architecture.
     Each level represents a distinct domain of research, teaching, and professional practice.
-    <b>Take the elevator ↓</b>
+    <b>Take the cable ↓</b>
   </p>
   <div class="hero-meta">
     <span><b>08</b> Levels</span>
     <span><b>100</b> m Depth</span>
     <span><b>07</b> Destinations</span>
-    <span><b>v6.0</b> Architecture</span>
+    <span><b>v7.0</b> Architecture</span>
   </div>
   <div class="fn-jump">
     <a href="#levels">Descend ↓</a>
@@ -247,396 +386,318 @@ footer-label: "Field Notes"
   </div>
 </div>
 
-<!-- ============ ASCENSOR (widget fijo) ============ -->
-<div class="elevator-container" id="elevatorContainer">
-  <div class="elevator-shaft" id="elevatorShaft">
-    <div class="shaft-fill" aria-hidden="true"></div>
-    <div class="floor-marker" data-floor="0" data-label="GROUND" style="top: 0%"></div>
-    <div class="floor-marker" data-floor="1" data-label="LEVEL -01" style="top: 14.29%"></div>
-    <div class="floor-marker" data-floor="2" data-label="LEVEL -02" style="top: 28.57%"></div>
-    <div class="floor-marker" data-floor="3" data-label="LEVEL -03" style="top: 42.86%"></div>
-    <div class="floor-marker" data-floor="4" data-label="LEVEL -04" style="top: 57.14%"></div>
-    <div class="floor-marker" data-floor="5" data-label="LEVEL -05" style="top: 71.43%"></div>
-    <div class="floor-marker" data-floor="6" data-label="LEVEL -06" style="top: 85.71%"></div>
-    <div class="floor-marker" data-floor="7" data-label="LEVEL -07" style="top: 100%"></div>
+<!-- ============ NIVELES + EL CABLE ============ -->
+<main class="lv-wrap subterranean-system" id="levels">
+  <div class="sys-shaft">
 
-    <div class="elevator-cabin" id="elevatorCabin">
-      <div class="elevator-cable" aria-hidden="true"></div>
-      <svg viewBox="0 0 120 160" xmlns="http://www.w3.org/2000/svg" aria-label="Elevator">
-        <defs>
-          <linearGradient id="frameGrad" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stop-color="#e9e4da"/><stop offset="1" stop-color="#b9ae9a"/>
-          </linearGradient>
-          <linearGradient id="doorGrad" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0" stop-color="#f4f2ef"/><stop offset="1" stop-color="#ddd6cb"/>
-          </linearGradient>
-          <radialGradient id="lightSpill">
-            <stop offset="0" stop-color="#ffd98a" stop-opacity="0.9"/>
-            <stop offset="1" stop-color="#ffd98a" stop-opacity="0"/>
-          </radialGradient>
-        </defs>
-        <rect x="4" y="4" width="112" height="152" rx="10" fill="url(#frameGrad)" stroke="#8f8471"/>
-        <rect x="16" y="48" width="88" height="98" rx="3" fill="#191919"/>
-        <circle class="cabin-light" cx="60" cy="136" r="6" fill="#9a8d78"/>
-        <ellipse class="door-light" cx="60" cy="97" rx="48" ry="54" fill="url(#lightSpill)"/>
-        <rect class="svg-door-left"  x="16" y="48" width="44" height="98" fill="url(#doorGrad)" stroke="rgba(154,141,120,0.5)"/>
-        <rect class="svg-door-right" x="60" y="48" width="44" height="98" fill="url(#doorGrad)" stroke="rgba(154,141,120,0.5)"/>
-        <rect x="24" y="12" width="72" height="26" rx="4" fill="#161616" stroke="#3a3a3a"/>
-        <text id="svgFloorDisplay" x="60" y="31" text-anchor="middle">00</text>
-      </svg>
+    <div class="cable-rail" id="cableRail">
+      <div id="cableDraw"></div>
+      <div id="cableHead"></div>
+
+      <button class="cable-node" data-floor="0" data-label="GROUND"    aria-label="Go to ground floor — Jonathan Simon P."></button>
+      <button class="cable-node" data-floor="1" data-label="LEVEL −01" aria-label="Go to level 01 — About Me"></button>
+      <button class="cable-node" data-floor="2" data-label="LEVEL −02" aria-label="Go to level 02 — Essays and Op-Eds"></button>
+      <button class="cable-node" data-floor="3" data-label="LEVEL −03" aria-label="Go to level 03 — Mentorship"></button>
+      <button class="cable-node" data-floor="4" data-label="LEVEL −04" aria-label="Go to level 04 — Research Papers"></button>
+      <button class="cable-node" data-floor="5" data-label="LEVEL −05" aria-label="Go to level 05 — Books"></button>
+      <button class="cable-node" data-floor="6" data-label="LEVEL −06" aria-label="Go to level 06 — Curriculum Vitae"></button>
+      <button class="cable-node" data-floor="7" data-label="LEVEL −07" aria-label="Go to level 07 — Intellectual Foundations"></button>
+
+      <div class="cable-car" id="cableCar" aria-hidden="true">
+        <span class="car-floor" id="carFloor">00</span>
+        <span class="car-depth" id="carDepth">±0.0m</span>
+      </div>
+    </div>
+
+    <div class="sys-level ground-zero" id="level-00" data-reveal>
+      <div class="sys-depth-marker" data-rv><span class="depth-number">00</span><span class="depth-elevation">DEPTH ±0.0m</span></div>
+      <a href="#" class="sys-content-card" data-rv><span class="sys-tag">Main Entrance</span><h3 class="sys-title">Jonathan Simon P.</h3><p class="sys-desc">Interdisciplinary scholar specializing in law, economics, finance, accounting, and public policy. The foundation of the structure.</p><span class="sys-access">→</span></a>
+    </div>
+    <div class="sys-level" id="level-01" data-reveal>
+      <div class="sys-depth-marker" data-rv><span class="depth-number">01</span><span class="depth-elevation">DEPTH -14.3m</span></div>
+      <a href="#" class="sys-content-card" data-rv><span class="sys-tag">Academic Profile</span><h3 class="sys-title">About Me</h3><p class="sys-desc">Academic background, professional experience, research interests, and intellectual pursuits.</p><span class="sys-access">→</span></a>
+    </div>
+    <div class="sys-level" id="level-02" data-reveal>
+      <div class="sys-depth-marker" data-rv><span class="depth-number">02</span><span class="depth-elevation">DEPTH -28.6m</span></div>
+      <a href="#" class="sys-content-card" data-rv><span class="sys-tag">Signal Transmission</span><h3 class="sys-title">Essays &amp; Op-Eds</h3><p class="sys-desc">Analytical essays and opinion pieces addressing contemporary economic policy and institutional reform.</p><span class="sys-access">→</span></a>
+    </div>
+    <div class="sys-level" id="level-03" data-reveal>
+      <div class="sys-depth-marker" data-rv><span class="depth-number">03</span><span class="depth-elevation">DEPTH -42.9m</span></div>
+      <a href="#" class="sys-content-card" data-rv><span class="sys-tag">Guidance Center</span><h3 class="sys-title">Mentorship</h3><p class="sys-desc">Academic guidance and professional mentorship programs supporting students across disciplines.</p><span class="sys-access">→</span></a>
+    </div>
+    <div class="sys-level" id="level-04" data-reveal>
+      <div class="sys-depth-marker" data-rv><span class="depth-number">04</span><span class="depth-elevation">DEPTH -57.1m</span></div>
+      <a href="#" class="sys-content-card" data-rv><span class="sys-tag">Project Hall</span><h3 class="sys-title">Research Papers</h3><p class="sys-desc">Working papers and research in progress on fiscal policy, monetary stabilization, and the political economy of legal privilege.</p><span class="sys-access">→</span></a>
+    </div>
+    <div class="sys-level" id="level-05" data-reveal>
+      <div class="sys-depth-marker" data-rv><span class="depth-number">05</span><span class="depth-elevation">DEPTH -71.4m</span></div>
+      <a href="#" class="sys-content-card" data-rv><span class="sys-tag">Works Archive</span><h3 class="sys-title">Books</h3><p class="sys-desc">Scholarly books, monographs, and edited volumes exploring economic theory and institutional analysis.</p><span class="sys-access">→</span></a>
+    </div>
+    <div class="sys-level" id="level-06" data-reveal>
+      <div class="sys-depth-marker" data-rv><span class="depth-number">06</span><span class="depth-elevation">DEPTH -85.7m</span></div>
+      <a href="#" class="sys-content-card" data-rv><span class="sys-tag">Primary Access</span><h3 class="sys-title">Curriculum Vitae</h3><p class="sys-desc">Comprehensive professional dossier documenting academic credentials, research experience, and achievements.</p><span class="sys-access">→</span></a>
+    </div>
+    <div class="sys-level" id="level-07" data-reveal>
+      <div class="sys-depth-marker" data-rv><span class="depth-number">07</span><span class="depth-elevation">DEPTH -100.0m</span></div>
+      <a href="#" class="sys-content-card" data-rv><span class="sys-tag">Bedrock</span><h3 class="sys-title">Intellectual Foundations</h3><p class="sys-desc">The core ideas, thinkers, and intellectual traditions underpinning the entire structure: classical liberalism, the Austrian and Chicago schools, and the foundations of economic freedom.</p><span class="sys-access">→</span></a>
     </div>
   </div>
-</div>
 
-<!-- ============ NIVELES ============ -->
-<main class="lv-wrap subterranean-system" id="levels">
-
-  <div class="sys-level ground-zero" id="level-00" data-reveal>
-    <div class="sys-depth-marker" data-rv><span class="depth-number">00</span><span class="depth-elevation">DEPTH ±0.0m</span></div>
-    <a href="/" class="sys-content-card" data-rv><span class="sys-tag">Main Entrance</span><h3 class="sys-title">Jonathan Simon P.</h3><p class="sys-desc">Interdisciplinary scholar specializing in law, economics, finance, accounting, and public policy. The foundation of the structure.</p><span class="sys-access">→</span></a>
+  <div class="bedrock" data-reveal>
+    <p class="bedrock-tag" data-rv><b>—</b> Bedrock · −100.0m</p>
+    <p class="bedrock-note" data-rv>
+      End of the shaft. Everything above stands on the ideas below.
+      <a href="#top">Return to surface ↑</a>
+    </p>
   </div>
-  <div class="sys-level" id="level-01" data-reveal>
-    <div class="sys-depth-marker" data-rv><span class="depth-number">01</span><span class="depth-elevation">DEPTH -14.3m</span></div>
-    <a href="/about-me/" class="sys-content-card" data-rv><span class="sys-tag">Academic Profile</span><h3 class="sys-title">About Me</h3><p class="sys-desc">Academic background, professional experience, research interests, and intellectual pursuits.</p><span class="sys-access">→</span></a>
-  </div>
-  <div class="sys-level" id="level-02" data-reveal>
-    <div class="sys-depth-marker" data-rv><span class="depth-number">02</span><span class="depth-elevation">DEPTH -28.6m</span></div>
-    <a href="/essays-op-eds/" class="sys-content-card" data-rv><span class="sys-tag">Signal Transmission</span><h3 class="sys-title">Essays &amp; Op-Eds</h3><p class="sys-desc">Analytical essays and opinion pieces addressing contemporary economic policy and institutional reform.</p><span class="sys-access">→</span></a>
-  </div>
-  <div class="sys-level" id="level-03" data-reveal>
-    <div class="sys-depth-marker" data-rv><span class="depth-number">03</span><span class="depth-elevation">DEPTH -42.9m</span></div>
-    <a href="/mentorship/" class="sys-content-card" data-rv><span class="sys-tag">Guidance Center</span><h3 class="sys-title">Mentorship</h3><p class="sys-desc">Academic guidance and professional mentorship programs supporting students across disciplines.</p><span class="sys-access">→</span></a>
-  </div>
-  <div class="sys-level" id="level-04" data-reveal>
-    <div class="sys-depth-marker" data-rv><span class="depth-number">04</span><span class="depth-elevation">DEPTH -57.1m</span></div>
-    <a href="/research-papers/" class="sys-content-card" data-rv><span class="sys-tag">Project Hall</span><h3 class="sys-title">Research Papers</h3><p class="sys-desc">Working papers and research in progress on fiscal policy, monetary stabilization, and the political economy of legal privilege.</p><span class="sys-access">→</span></a>
-  </div>
-  <div class="sys-level" id="level-05" data-reveal>
-    <div class="sys-depth-marker" data-rv><span class="depth-number">05</span><span class="depth-elevation">DEPTH -71.4m</span></div>
-    <a href="/books/" class="sys-content-card" data-rv><span class="sys-tag">Works Archive</span><h3 class="sys-title">Books</h3><p class="sys-desc">Scholarly books, monographs, and edited volumes exploring economic theory and institutional analysis.</p><span class="sys-access">→</span></a>
-  </div>
-  <div class="sys-level" id="level-06" data-reveal>
-    <div class="sys-depth-marker" data-rv><span class="depth-number">06</span><span class="depth-elevation">DEPTH -85.7m</span></div>
-    <a href="/cv/" class="sys-content-card" data-rv><span class="sys-tag">Primary Access</span><h3 class="sys-title">Curriculum Vitae</h3><p class="sys-desc">Comprehensive professional dossier documenting academic credentials, research experience, and achievements.</p><span class="sys-access">→</span></a>
-  </div>
-  <div class="sys-level" id="level-07" data-reveal>
-    <div class="sys-depth-marker" data-rv><span class="depth-number">07</span><span class="depth-elevation">DEPTH -100.0m</span></div>
-    <a href="/intellectual-foundations/" class="sys-content-card" data-rv><span class="sys-tag">Bedrock</span><h3 class="sys-title">Intellectual Foundations</h3><p class="sys-desc">The core ideas, thinkers, and intellectual traditions underpinning the entire structure: classical liberalism, the Austrian and Chicago schools, and the foundations of economic freedom.</p><span class="sys-access">→</span></a>
-  </div>
-
 </main>
 
-<!-- ============ FOOTER ============ -->
-{% include fieldnotes-footer.html %}
+<!-- ============ FOOTER (demo) ============ -->
+<footer class="demo-footer" id="fin">
+  <span>© <b>Jonathan Simon P.</b> — Field Notes · MMXXV</span>
+  <a href="#top">Back to top ↑</a>
+</footer>
 
-<!-- Ascensor v4 — cable confinado + tope en piso 07 -->
+<div id="armHint">click once anywhere to <b>arm audio</b> 🔊</div>
+
 <script>
 (function(){
-  "use strict";
-  var cabin = document.getElementById('elevatorCabin');
-  var shaft = document.getElementById('elevatorShaft');
-  var fill = document.getElementById('shaftFill');
-  var display = document.getElementById('svgFloorDisplay');
-  var shade = document.querySelector('.depth-shade');
-  var container = document.getElementById('elevatorContainer');
-  var main = document.getElementById('levels');
-  var markers = Array.prototype.slice.call(document.querySelectorAll('.elevator-container .floor-marker'));
-  var levels = Array.prototype.slice.call(document.querySelectorAll('.subterranean-system .sys-level'));
-  if (!cabin || !shaft || !display || !levels.length) return;
+  const REDUCE = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var ease = reduce ? 1 : 0.14;
-  document.documentElement.style.setProperty('--cabin-width','84px');
-
-  /* inyectar estilos (botón ♪ dark + flecha de acceso) */
-  (function injectStyles(){
-    if (document.getElementById('elevator-fx-styles')) return;
-    var s = document.createElement('style');
-    s.id = 'elevator-fx-styles';
-    s.textContent =
-      '.svg-arrow{opacity:0;transition:opacity .25s ease;fill:var(--led-on)}' +
-      '.elevator-cabin.traveling-up .svg-arrow-up,' +
-      '.elevator-cabin.traveling-down .svg-arrow-down{opacity:1;animation:arrowBlink .6s steps(1,end) infinite}' +
-      '.elevator-cabin.doors-open .svg-arrow{opacity:0!important}' +
-      '@keyframes arrowBlink{0%,100%{opacity:1}50%{opacity:.15}}' +
-      '#svgDepthDisplay{fill:rgba(255,179,71,.65);font-family:"JetBrains Mono",monospace;' +
-      'font-weight:600;font-size:12px;letter-spacing:1px}' +
-      '.light-strip{animation:stripPulse 3.2s ease-in-out infinite}' +
-      '@keyframes stripPulse{0%,100%{opacity:.82}50%{opacity:1}}' +
-      '.elevator-mute{position:absolute;top:calc(100% + 12px);left:50%;transform:translateX(-50%);' +
-      'z-index:5;font-family:"JetBrains Mono",monospace;font-size:.5rem;letter-spacing:.12em;' +
-      'padding:3px 7px;border:1px solid var(--line,#3b3529);background:var(--bg-2,#171410);color:var(--muted,#a89a80);' +
-      'cursor:pointer;transition:all .25s ease;box-shadow:0 2px 8px rgba(0,0,0,.35);white-space:nowrap}' +
-      '.elevator-mute:hover{border-color:var(--led-on);color:var(--led-on)}' +
-      '.elevator-mute.off{color:#5c5443}' +
-      '.subterranean-system .sys-level .sys-content-card .sys-access{' +
-      'right:26px;top:50%;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;' +
-      'border:1px solid var(--sys-border);background:var(--sys-bg);color:var(--sys-accent);' +
-      'font-size:1rem;transform:translateY(-50%) translateX(-10px);' +
-      'box-shadow:0 2px 10px -6px rgba(0,0,0,.4)}' +
-      '.subterranean-system .sys-level .sys-content-card:hover .sys-access{' +
-      'opacity:1;transform:translateY(-50%) translateX(0) scale(1.05);' +
-      'background:var(--led-on);color:#191713;border-color:var(--led-on);' +
-      'box-shadow:0 0 20px rgba(255,179,71,.4)}' +
-      '.subterranean-system .sys-level.floor-active .sys-content-card .sys-access{' +
-      'opacity:1;transform:translateY(-50%)}' +
-      '@media (max-width:768px){.subterranean-system .sys-level .sys-content-card .sys-access{display:none}}';
-    document.head.appendChild(s);
-  })();
-
-  /* flechas ▲▼ */
-  (function injectArrows(){
-    var svg = cabin.querySelector('svg');
-    if (!svg || svg.querySelector('.svg-arrow')) return;
-    var NS = 'http://www.w3.org/2000/svg';
-    var up = document.createElementNS(NS, 'path');
-    up.setAttribute('class', 'svg-arrow svg-arrow-up');
-    up.setAttribute('d', 'M27 25 L32 18 L37 25 Z');
-    var down = document.createElementNS(NS, 'path');
-    down.setAttribute('class', 'svg-arrow svg-arrow-down');
-    down.setAttribute('d', 'M83 18 L93 18 L88 25 Z');
-    svg.appendChild(up);
-    svg.appendChild(down);
-  })();
-
-  /* pantallas por geometría */
-  var depthDisplay = null;
-  (function injectScreens(){
-    var svg = cabin.querySelector('svg');
-    if (!svg || svg.querySelector('#svgDepthDisplay')) return;
-    var rects = svg.querySelectorAll('rect');
-    var frame = null, backdrop = null, doorL = null, doorR = null, screens = [];
-    for (var i = 0; i < rects.length; i++){
-      var r = rects[i];
-      var x = r.getAttribute('x'), w = r.getAttribute('width');
-      if (x === '4' && w === '112'){ frame = r; continue; }
-      if (x === '24' && w === '72'){ screens.push(r); continue; }
-      if (x === '16' && w === '88'){ backdrop = r; continue; }
-      if (w === '44'){ if (x === '16') doorL = r; else if (x === '60') doorR = r; continue; }
-    }
-    svg.setAttribute('viewBox', '0 0 120 200');
-    if (frame) frame.setAttribute('height', '192');
-    if (screens[0]){ screens[0].setAttribute('y','8'); screens[0].setAttribute('height','28'); }
-    display.setAttribute('y','29'); display.style.fontSize = '20px'; display.style.letterSpacing = '1px';
-    if (doorL){ doorL.setAttribute('y','68'); doorL.setAttribute('height','118'); }
-    if (doorR){ doorR.setAttribute('y','68'); doorR.setAttribute('height','118'); }
-    var NS = 'http://www.w3.org/2000/svg';
-    if (!backdrop){
-      backdrop = document.createElementNS(NS, 'rect');
-      backdrop.setAttribute('x','16'); backdrop.setAttribute('width','88');
-      backdrop.setAttribute('rx','3'); backdrop.setAttribute('fill','#191919');
-      if (doorL) svg.insertBefore(backdrop, doorL); else svg.appendChild(backdrop);
-    }
-    backdrop.setAttribute('y','68'); backdrop.setAttribute('height','118');
-    var glow = svg.querySelector('.door-light');
-    if (glow){ glow.setAttribute('cy','127'); glow.setAttribute('ry','66'); }
-    var bulb = svg.querySelector('.cabin-light');
-    if (bulb) bulb.parentNode.removeChild(bulb);
-    var metersScreen = screens[1];
-    if (!metersScreen){
-      metersScreen = document.createElementNS(NS, 'rect');
-      metersScreen.setAttribute('x','24'); metersScreen.setAttribute('width','72');
-      metersScreen.setAttribute('rx','4'); metersScreen.setAttribute('fill','#161616');
-      metersScreen.setAttribute('stroke','#3a3a3a');
-      svg.appendChild(metersScreen);
-    }
-    metersScreen.setAttribute('y','40'); metersScreen.setAttribute('height','16');
-    var m = document.createElementNS(NS, 'text');
-    m.setAttribute('id','svgDepthDisplay'); m.setAttribute('x','60'); m.setAttribute('y','52');
-    m.setAttribute('text-anchor','middle'); m.textContent = '±0.0m';
-    svg.appendChild(m);
-    depthDisplay = m;
-  })();
-
-  /* interior iluminado */
-  (function injectInterior(){
-    var svg = cabin.querySelector('svg');
-    if (!svg || svg.querySelector('#intBase')) return;
-    var NS = 'http://www.w3.org/2000/svg';
-    var defs = svg.querySelector('defs');
-    if (!defs){ defs = document.createElementNS(NS, 'defs'); svg.insertBefore(defs, svg.firstChild); }
-    var intGrad = document.createElementNS(NS, 'linearGradient');
-    intGrad.setAttribute('id','intGrad');
-    intGrad.setAttribute('x1','0'); intGrad.setAttribute('y1','0');
-    intGrad.setAttribute('x2','0'); intGrad.setAttribute('y2','1');
-    [[0,'#d9a95e'],[0.18,'#8a6538'],[0.55,'#453117'],[1,'#1c1309']].forEach(function(st){
-      var stop = document.createElementNS(NS, 'stop');
-      stop.setAttribute('offset', st[0]); stop.setAttribute('stop-color', st[1]);
-      intGrad.appendChild(stop);
-    });
-    defs.appendChild(intGrad);
-    var intShade = document.createElementNS(NS, 'linearGradient');
-    intShade.setAttribute('id','intShade');
-    intShade.setAttribute('x1','0'); intShade.setAttribute('y1','0');
-    intShade.setAttribute('x2','1'); intShade.setAttribute('y2','0');
-    [['0','rgba(0,0,0,.55)'],['0.16','rgba(0,0,0,0)'],['0.84','rgba(0,0,0,0)'],['1','rgba(0,0,0,.55)']].forEach(function(st){
-      var stop = document.createElementNS(NS, 'stop');
-      stop.setAttribute('offset', st[0]); stop.setAttribute('stop-color', st[1]);
-      intShade.appendChild(stop);
-    });
-    defs.appendChild(intShade);
-    var doorL = svg.querySelector('.svg-door-left');
-    var anchor = doorL || null;
-    function add(el){ if (anchor) svg.insertBefore(el, anchor); else svg.appendChild(el); }
-    var base = document.createElementNS(NS, 'rect');
-    base.setAttribute('id','intBase');
-    base.setAttribute('x','16'); base.setAttribute('y','68');
-    base.setAttribute('width','88'); base.setAttribute('height','118');
-    base.setAttribute('fill','url(#intGrad)'); add(base);
-    var bloom1 = document.createElementNS(NS, 'ellipse');
-    bloom1.setAttribute('cx','60'); bloom1.setAttribute('cy','79');
-    bloom1.setAttribute('rx','36'); bloom1.setAttribute('ry','11');
-    bloom1.setAttribute('fill','rgba(255,224,150,.32)'); add(bloom1);
-    var strip = document.createElementNS(NS, 'rect');
-    strip.setAttribute('class','light-strip');
-    strip.setAttribute('x','38'); strip.setAttribute('y','73');
-    strip.setAttribute('width','44'); strip.setAttribute('height','5');
-    strip.setAttribute('rx','2.5'); strip.setAttribute('fill','#ffedbe'); add(strip);
-    var bloom2 = document.createElementNS(NS, 'ellipse');
-    bloom2.setAttribute('cx','60'); bloom2.setAttribute('cy','94');
-    bloom2.setAttribute('rx','30'); bloom2.setAttribute('ry','14');
-    bloom2.setAttribute('fill','rgba(255,214,130,.15)'); add(bloom2);
-    ['28','36','84','92'].forEach(function(lx){
-      var l = document.createElementNS(NS, 'line');
-      l.setAttribute('x1', lx); l.setAttribute('x2', lx);
-      l.setAttribute('y1','82'); l.setAttribute('y2','166');
-      l.setAttribute('stroke','rgba(255,220,160,.09)');
-      l.setAttribute('stroke-width','1'); add(l);
-    });
-    var refl1 = document.createElementNS(NS, 'ellipse');
-    refl1.setAttribute('cx','60'); refl1.setAttribute('cy','181');
-    refl1.setAttribute('rx','32'); refl1.setAttribute('ry','6');
-    refl1.setAttribute('fill','rgba(255,214,130,.15)'); add(refl1);
-    var refl2 = document.createElementNS(NS, 'ellipse');
-    refl2.setAttribute('cx','60'); refl2.setAttribute('cy','180');
-    refl2.setAttribute('rx','19'); refl2.setAttribute('ry','3.5');
-    refl2.setAttribute('fill','rgba(255,214,130,.22)'); add(refl2);
-    var shadeEl = document.createElementNS(NS, 'rect');
-    shadeEl.setAttribute('x','16'); shadeEl.setAttribute('y','68');
-    shadeEl.setAttribute('width','88'); shadeEl.setAttribute('height','118');
-    shadeEl.setAttribute('fill','url(#intShade)'); add(shadeEl);
-  })();
-
-  /* audio — doors.mp3 */
-  var soundOn = true;
-  try { soundOn = localStorage.getItem('elevSnd') !== 'off'; } catch (e) {}
-  var actx = null, master = null, doorsBuf = null;
-  function ensureCtx(){
-    if (!soundOn) return null;
-    if (!actx){
-      var AC = window.AudioContext || window.webkitAudioContext;
-      if (!AC) return null;
-      actx = new AC();
-      master = actx.createGain(); master.gain.value = 1; master.connect(actx.destination);
-    }
-    if (actx.state === 'suspended') actx.resume();
-    return actx;
+  /* ---------- reveal on scroll ---------- */
+  if(REDUCE){
+    document.querySelectorAll('[data-rv]').forEach(el=>el.classList.add('rv-in'));
+  } else {
+    const io = new IntersectionObserver(es=>{
+      es.forEach(e=>{
+        if(!e.isIntersecting) return;
+        e.target.querySelectorAll('[data-rv]').forEach((k,i)=>{
+          setTimeout(()=>k.classList.add('rv-in'), i*110);
+        });
+        io.unobserve(e.target);
+      });
+    },{threshold:.12});
+    document.querySelectorAll('[data-reveal]').forEach(s=>io.observe(s));
   }
-  ['pointerdown','keydown','touchstart'].forEach(function(ev){
-    window.addEventListener(ev, function(){ if (soundOn) ensureCtx(); }, { passive: true });
-  });
-  (function preload(){
-    var AC = window.AudioContext || window.webkitAudioContext;
-    if (!AC) return;
-    if (!actx){
+
+  /* ============================================================
+     EL CABLE — geometría, bucle, audio, handshake
+     ============================================================ */
+  const shaft  = document.querySelector('.sys-shaft');
+  const draw   = document.getElementById('cableDraw');
+  const head   = document.getElementById('cableHead');
+  const car    = document.getElementById('cableCar');
+  const carF   = document.getElementById('carFloor');
+  const carD   = document.getElementById('carDepth');
+  const shade  = document.querySelector('.depth-shade');
+  const levels = Array.from(document.querySelectorAll('.sys-level'));
+  const nodes  = Array.from(document.querySelectorAll('.cable-node'));
+  if(!shaft || !levels.length) return;
+
+  const last = levels.length - 1;
+  let centers = [], fracs = [], shaftTop = 0, shaftH = 1;
+
+  function measure(){
+    shaftTop = shaft.getBoundingClientRect().top + window.scrollY;
+    shaftH   = Math.max(shaft.offsetHeight, 1);
+    centers  = levels.map(l => l.getBoundingClientRect().top + window.scrollY + l.offsetHeight/2);
+    fracs    = centers.map(c => Math.min(Math.max((c - shaftTop)/shaftH, 0), 1));
+    nodes.forEach((n,i)=> n.style.top = (fracs[i]*100).toFixed(2)+'%');
+  }
+  measure();
+  window.addEventListener('load', measure);
+  setTimeout(measure, 700); setTimeout(measure, 1800);
+  window.addEventListener('resize', measure, { passive:true });
+  if('ResizeObserver' in window) new ResizeObserver(measure).observe(shaft);
+
+  /* ---------- audio: tu doors.mp3 + fallback sintetizado ---------- */
+  let sndOn = true;
+  try{ sndOn = localStorage.getItem('fn-sys-sound') !== 'off'; }catch(e){}
+  let actx = null, doorsBuf = null;
+  const armHint = document.getElementById('armHint');
+
+  function ensureCtx(){
+    if(!sndOn) return;
+    if(!actx){
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if(!AC) return;
       actx = new AC();
-      master = actx.createGain(); master.gain.value = 1; master.connect(actx.destination);
     }
-    fetch('/assets/sounds/doors.mp3').then(function(r){ if (!r.ok) throw new Error('HTTP ' + r.status); return r.arrayBuffer(); })
-      .then(function(ab){ return actx.decodeAudioData(ab); })
-      .then(function(buf){ doorsBuf = buf; })
-      .catch(function(){});
-  })();
-  function doorsSound(){
-    if (!ensureCtx() || !doorsBuf) return;
-    var src = actx.createBufferSource();
-    src.buffer = doorsBuf;
-    var g = actx.createGain(); g.gain.value = 0.20;
-    src.connect(g); g.connect(master);
+    if(actx.state === 'suspended') actx.resume().catch(()=>{});
+  }
+  function firstGesture(){
+    ensureCtx();
+    loadDoors();
+    if(armHint) armHint.classList.add('gone');
+  }
+  ['pointerdown','keydown','touchstart','wheel'].forEach(ev =>
+    window.addEventListener(ev, firstGesture, { passive:true })
+  );
+  function ok(){ return sndOn && actx && actx.state === 'running'; }
+
+  /* carga tu mp3 original (una sola vez) */
+  let doorsTried = false;
+  async function loadDoors(){
+    if(doorsTried) return;
+    doorsTried = true;
+    if(!actx) return;
+    const paths = ['/assets/sounds/doors.mp3', 'assets/sounds/doors.mp3'];
+    for(const path of paths){
+      try{
+        const r = await fetch(path);
+        if(!r.ok) throw 0;
+        doorsBuf = await actx.decodeAudioData(await r.arrayBuffer());
+        return;
+      }catch(e){ /* siguiente ruta o fallback */ }
+    }
+  }
+
+  function playBuf(buf, vol){
+    const src = actx.createBufferSource();
+    src.buffer = buf;
+    const g = actx.createGain();
+    g.gain.value = vol;
+    src.connect(g); g.connect(actx.destination);
     src.start(actx.currentTime);
   }
-  var muteBtn = document.createElement('button');
-  muteBtn.type = 'button';
-  muteBtn.className = 'elevator-mute' + (soundOn ? '' : ' off');
-  muteBtn.textContent = soundOn ? '♪ ON' : '♪ OFF';
-  muteBtn.setAttribute('aria-label', 'Sonido del ascensor');
-  muteBtn.addEventListener('click', function(){
-    soundOn = !soundOn;
-    try { localStorage.setItem('elevSnd', soundOn ? 'on' : 'off'); } catch (e) {}
-    muteBtn.textContent = soundOn ? '♪ ON' : '♪ OFF';
-    muteBtn.classList.toggle('off', !soundOn);
-    if (soundOn) ensureCtx();
-  });
-  if (container) container.appendChild(muteBtn);
 
-  /* ------- bucle: inercia + riel + sombra + pisos ------- */
-  var last = levels.length - 1;
-  var lerp = 0;
-  var lastDocked = -1;
+  function clack(kind){
+    if(!ok()) return;
+    const t = actx.currentTime, dur = 0.045;
+    const buf = actx.createBuffer(1, Math.ceil(actx.sampleRate*dur), actx.sampleRate);
+    const d = buf.getChannelData(0);
+    for(let i=0;i<d.length;i++){ const p=i/d.length; d[i]=(Math.random()*2-1)*Math.pow(1-p,3); }
+    const src = actx.createBufferSource(); src.buffer = buf;
+    const bp = actx.createBiquadFilter(); bp.type='bandpass'; bp.Q.value=.9;
+    bp.frequency.value = kind==='space' ? 900+Math.random()*200 : 2200+Math.random()*1200;
+    const g = actx.createGain();
+    g.gain.setValueAtTime(kind==='space' ? .24 : .15+Math.random()*.06, t);
+    g.gain.exponentialRampToValueAtTime(.0008, t+dur);
+    src.connect(bp); bp.connect(g); g.connect(actx.destination); src.start(t);
+    const o = actx.createOscillator(); o.type='triangle';
+    o.frequency.setValueAtTime(kind==='space'?120:170+Math.random()*50, t);
+    o.frequency.exponentialRampToValueAtTime(50, t+.05);
+    const g2 = actx.createGain(); g2.gain.setValueAtTime(.13, t);
+    g2.gain.exponentialRampToValueAtTime(.001, t+.06);
+    o.connect(g2); g2.connect(actx.destination); o.start(t); o.stop(t+.07);
+  }
+  function bell(){
+    if(!ok()) return;
+    const t = actx.currentTime;
+    [1567.98, 2093.00].forEach((f,i)=>{
+      const o = actx.createOscillator(); o.type='sine'; o.frequency.value = f*(1+i*.002);
+      const g = actx.createGain();
+      g.gain.setValueAtTime(.10/(i+1), t);
+      g.gain.exponentialRampToValueAtTime(.0008, t+.9);
+      o.connect(g); g.connect(actx.destination); o.start(t); o.stop(t+1);
+    });
+  }
+  /* dock: TU doors.mp3; si no cargó, tick sintetizado de respaldo */
+  function dockSound(){
+    if(!ok()) return;
+    if(doorsBuf){ playBuf(doorsBuf, 0.20); return; }
+    const t = actx.currentTime;
+    const o = actx.createOscillator(); o.type='triangle';
+    o.frequency.setValueAtTime(110+Math.random()*20, t);
+    o.frequency.exponentialRampToValueAtTime(46, t+.12);
+    const g = actx.createGain();
+    g.gain.setValueAtTime(.15, t);
+    g.gain.exponentialRampToValueAtTime(.001, t+.14);
+    o.connect(g); g.connect(actx.destination); o.start(t); o.stop(t+.15);
+  }
 
+  /* ---------- handshake: "Hello, I am Jonathan Simon." ---------- */
+  const hs = document.getElementById('hsText');
+  const HS_LINE = 'Hello, I am Jonathan Simon.';
+  if(hs){
+    if(REDUCE){ hs.textContent = HS_LINE; }
+    else{
+      let i = 0;
+      setTimeout(function tick(){
+        const ch = HS_LINE.charAt(i);
+        hs.textContent += ch;
+        clack(ch === ' ' ? 'space' : 'key');
+        i++;
+        if(i < HS_LINE.length){
+          setTimeout(tick, 42 + Math.random()*46 + (/[.,]/.test(ch) ? 140 : 0));
+        } else {
+          setTimeout(bell, 140);
+        }
+      }, 900);
+    }
+  }
+
+  /* ---------- bucle: cable + cápsula + dock ---------- */
+  let prevDocked = -1;
   function frame(){
-    var vh = window.innerHeight;
-    var sysRect = main.getBoundingClientRect();
+    const vh = window.innerHeight;
+    const vc = window.scrollY + vh/2;
 
-    /* zona: visible solo dentro de los niveles */
-    var off = !(sysRect.top < 0 && sysRect.bottom > vh * 0.30);
-    if (container) container.classList.toggle('elevator-off', off);
+    let p;
+    if(vc <= centers[0]) p = fracs[0];
+    else if(vc >= centers[last]) p = fracs[last];
+    else{
+      let i = 0;
+      while(i < last-1 && centers[i+1] < vc) i++;
+      const span = Math.max(centers[i+1]-centers[i], .0001);
+      p = fracs[i] + (fracs[i+1]-fracs[i]) * Math.min(Math.max((vc-centers[i])/span, 0), 1);
+    }
 
-    if (!off){
-      var centers = levels.map(function(l){
-        return l.getBoundingClientRect().top + window.scrollY + l.offsetHeight / 2;
-      });
-      var viewCenter = window.scrollY + vh / 2;
-      var progress;
-      /* [v4] PROGRESO FIJADO AL ÚLTIMO PISO:
-         al pasar el centro del piso 07, progress se queda en 7 —
-         el ascensor NO baja más allá de la última línea. */
-      if (viewCenter <= centers[0]) progress = 0;
-      else if (viewCenter >= centers[last]) progress = last;
-      else {
-        var i = 0;
-        while (i < last - 1 && centers[i+1] < viewCenter) i += 1;
-        var span = Math.max(centers[i+1] - centers[i], 0.0001);
-        progress = i + Math.min(Math.max((viewCenter - centers[i]) / span, 0), 1);
-      }
+    if(draw) draw.style.clipPath = 'inset(0 0 '+((1-p)*100).toFixed(2)+'% 0)';
+    if(head){
+      head.style.top = (p*100).toFixed(2)+'%';
+      head.style.opacity = (p > fracs[0]+.001) ? 1 : 0;
+    }
+    if(car) car.style.top = (p*100).toFixed(2)+'%';
 
-      /* inercia */
-      lerp += (progress - lerp) * ease;
-      if (lerp < 0) lerp = 0; if (lerp > last) lerp = last;
+    let best = 0, bd = Infinity;
+    for(let i=0;i<levels.length;i++){
+      const dd = Math.abs(centers[i]-vc);
+      if(dd < bd){ bd = dd; best = i; }
+    }
+    const near = bd < vh*0.20;
 
-      var maxT = Math.max(0, shaft.offsetHeight - cabin.offsetHeight);
-      cabin.style.transform = 'translate(-50%,' + (lerp / last * maxT) + 'px)';
+    if(carF) carF.textContent = best===0 ? '00' : '-0'+best;
+    if(carD) carD.textContent = best===0 ? '±0.0m' : '−'+(best*(100/last)).toFixed(1)+'m';
+    if(car) car.classList.toggle('docked', near);
+    if(shade) shade.style.opacity = (p*1.1).toFixed(3);
 
-      var fl = Math.round(lerp);
-      display.textContent = fl === 0 ? '00' : '-0' + fl;
-      var m = (lerp / last) * 100;
-      if (depthDisplay) depthDisplay.textContent = lerp < 0.005 ? '±0.0m' : '−' + m.toFixed(1) + 'm';
+    nodes.forEach((n,i)=> n.classList.toggle('active', near && i===best));
+    levels.forEach((l,i)=> l.classList.toggle('floor-active', near && i===best));
 
-      if (fill) fill.style.height = (lerp / last * 100) + '%';
-      if (shade) shade.style.opacity = (lerp / last * 1.1).toFixed(3);
-
-      var docked = Math.min(last, Math.max(0, Math.round(lerp)));
-      var near = Math.abs(lerp - docked) < 0.13;
-      if (near && docked !== lastDocked && lastDocked !== -1) doorsSound();
-      if (near) lastDocked = docked;
-
-      markers.forEach(function(mk, idx){ mk.classList.toggle('active', idx === docked && near); });
-      levels.forEach(function(l, idx){ l.classList.toggle('floor-active', near && idx === docked); });
-      cabin.classList.toggle('doors-open', near);
+    if(near && best !== prevDocked){
+      if(prevDocked !== -1) dockSound();   /* ← tu doors.mp3 aquí */
+      prevDocked = best;
     }
 
     requestAnimationFrame(frame);
   }
   requestAnimationFrame(frame);
 
-  markers.forEach(function(marker, i){
-    marker.addEventListener('click', function(){
-      levels[i].scrollIntoView({ behavior: 'smooth', block: 'center' });
-    });
+  /* ---------- nodos = navegación ---------- */
+  nodes.forEach((n,i)=> n.addEventListener('click', ()=>{
+    levels[i].scrollIntoView({ behavior: REDUCE ? 'auto' : 'smooth', block:'center' });
+  }));
+
+  /* ---------- toggle de sonido ---------- */
+  const sbtn = document.createElement('button');
+  sbtn.id = 'sysSoundBtn';
+  sbtn.type = 'button';
+  sbtn.setAttribute('aria-pressed', String(sndOn));
+  const paint = ()=>{
+    sbtn.textContent = sndOn ? '♪ sound on' : '♪ sound off';
+    sbtn.classList.toggle('on', sndOn);
+    sbtn.setAttribute('aria-pressed', String(sndOn));
+  };
+  paint();
+  sbtn.addEventListener('click', ()=>{
+    sndOn = !sndOn;
+    try{ localStorage.setItem('fn-sys-sound', sndOn ? 'on' : 'off'); }catch(e){}
+    if(sndOn) ensureCtx();
+    paint();
   });
+  document.body.appendChild(sbtn);
 })();
 </script>
-
-<script defer src="/assets/js/fieldnotes.js"></script>
 </body>
 </html>
