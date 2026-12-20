@@ -293,9 +293,12 @@ International tax law, domestic taxation, cross-border taxation, tax treaties an
 
 <script>
 /* ============================================================
-   SONIDO DE TECLEO — SOLO el "Hi, I'm Jonathan Simon P." (#fn-about)
-   No duplica el typing: un MutationObserver escucha cada letra que
-   fieldnotes.js escribe en ese <span> y dispara un clic sintetizado.
+   SONIDO DE TECLEO v2 — MP3 REAL (/assets/sounds/type.mp3)
+   - SOLO el "Hi, I'm Jonathan Simon P." (#fn-about)
+   - Decode UNA VEZ al cargar (fetch+decode no requieren gesto;
+     solo el play) → replay por letra con pitch/gain aleatorio
+     para que no suene a metralleta de sample idéntico
+   - Fallback sintetizado si el mp3 no carga (la página nunca muda)
    - Ding de campanita al completar la frase
    - Toggle 🔊 discreto, recuerda preferencia en localStorage
    - Respeta prefers-reduced-motion (sin sonido ni animación extra)
@@ -307,24 +310,42 @@ International tax law, domestic taxation, cross-border taxation, tax treaties an
 
   const FULL = target.getAttribute('data-type') || '';
 
-  /* ---------- audio: se arma con el primer gesto del usuario ---------- */
+  /* ---------- audio ---------- */
   let actx = null;
   let enabled = (localStorage.getItem('fn-type-sound') ?? 'on') === 'on';
+  let keyBuf = null, keyFailed = false;
 
   function ensureCtx(){
-    if(!actx) actx = new (window.AudioContext || window.webkitAudioContext)();
-    if(actx.state === 'suspended') actx.resume().catch(()=>{});
+    if(!actx){
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if(AC) actx = new AC();          /* nace suspendido; se despierta con el primer gesto */
+    }
+    if(actx && actx.state === 'suspended') actx.resume().catch(()=>{});
   }
   /* pointerdown/keydown/touchstart cuentan como gesto; wheel se intenta igual (algunos navegadores lo permiten) */
   ['pointerdown','keydown','touchstart','wheel'].forEach(ev =>
     window.addEventListener(ev, ensureCtx, { passive:true })
   );
 
-  /* ---------- sintetizador: clic de tecla mecánica ---------- */
-  function clack(kind){
-    if(!enabled || !actx || actx.state !== 'running') return;
+  /* ---------- TU mp3: /assets/sounds/type.mp3 (UN golpe de tecla) ---------- */
+  (function preloadKey(){
+    ensureCtx();
+    if(!actx || keyFailed) return;
+    const paths = ['/assets/sounds/type.mp3','assets/sounds/type.mp3'];
+    let i = 0;
+    (function next(){
+      if(i >= paths.length){ keyFailed = true; return; }
+      fetch(paths[i++])
+        .then(r  => { if(!r.ok) throw 0; return r.arrayBuffer(); })
+        .then(b  => actx.decodeAudioData(b))
+        .then(buf => { keyBuf = buf; })
+        .catch(next);
+    })();
+  })();
+
+  /* ---------- fallback sintetizado (solo si el mp3 falla) ---------- */
+  function clackSynth(kind){
     const t = actx.currentTime, dur = 0.045;
-    /* ráfaga de ruido filtrada = el "click" */
     const buf = actx.createBuffer(1, Math.ceil(actx.sampleRate*dur), actx.sampleRate);
     const d = buf.getChannelData(0);
     for(let i=0;i<d.length;i++){
@@ -341,7 +362,6 @@ International tax law, domestic taxation, cross-border taxation, tax treaties an
     g.gain.exponentialRampToValueAtTime(.0008, t+dur);
     src.connect(bp); bp.connect(g); g.connect(actx.destination);
     src.start(t);
-    /* golpe grave = el "thock" del mecanismo */
     const osc = actx.createOscillator();
     osc.type='triangle';
     osc.frequency.setValueAtTime(kind==='space'?120:170+Math.random()*50, t);
@@ -351,6 +371,21 @@ International tax law, domestic taxation, cross-border taxation, tax treaties an
     g2.gain.exponentialRampToValueAtTime(.001, t+.06);
     osc.connect(g2); g2.connect(actx.destination);
     osc.start(t); osc.stop(t+.07);
+  }
+
+  /* ---------- golpe de tecla = TU mp3, humanizado ---------- */
+  function clack(kind){
+    if(!enabled || !actx || actx.state !== 'running') return;
+    if(!keyBuf){ clackSynth(kind); return; }
+    const src = actx.createBufferSource();
+    src.buffer = keyBuf;
+    src.playbackRate.value = kind==='space'
+      ? 0.80 + Math.random()*0.12          /* espacio: más grave */
+      : 0.88 + Math.random()*0.28;         /* cada tecla distinta */
+    const g = actx.createGain();
+    g.gain.value = (kind==='space' ? .30 : .18) + Math.random()*.10;   /* ← VOLUMEN aquí */
+    src.connect(g); g.connect(actx.destination);
+    src.start(actx.currentTime);
   }
 
   /* ---------- campanita "ding" al completar ---------- */
