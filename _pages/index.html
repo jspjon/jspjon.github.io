@@ -42,24 +42,6 @@ footer-label: "Field Notes"
 }
 
 /* =========================================
-   HANDSHAKE — "Hello, I am Jonathan Simon."
-   ========================================= */
-.hero-handshake{
-  font-family: var(--f-mono);
-  font-size: .85rem;
-  letter-spacing: .04em;
-  color: var(--muted);
-  min-height: 1.7em;
-  margin: 16px 0 6px;
-}
-.hero-handshake .hs-cursor{
-  color: var(--gold);
-  font-weight: 700;
-  animation: hsBlink 1.1s steps(1,end) infinite;
-}
-@keyframes hsBlink{ 0%,54%{opacity:1} 55%,100%{opacity:0} }
-
-/* =========================================
    EL CABLE — hilo que se dibuja con el scroll
    ========================================= */
 .cable-rail{
@@ -135,9 +117,8 @@ footer-label: "Field Notes"
 }
 
 /* =========================================
-   SUBTERRANEAN SYSTEM — niveles
-   Layout anclado a la IZQUIERDA: carril del cable
-   + tarjetas fluidas que ocupan el resto del ancho
+   SUBTERRANEAN SYSTEM — láminas compactas
+   Layout anclado a la IZQUIERDA
    ========================================= */
 .lv-wrap{ max-width:1800px; margin:0; padding: 0 clamp(16px,4vw,56px) clamp(60px,9vh,100px); }
 .subterranean-system{ position:relative; }
@@ -146,19 +127,19 @@ footer-label: "Field Notes"
   content:''; position:absolute; left:16px; top:0; bottom:0; width:1px; z-index:0;
   background: repeating-linear-gradient(to bottom, var(--line) 0px, var(--line) 6px, transparent 6px, transparent 12px);
 }
-.sys-level{ display:grid; grid-template-columns:80px 1fr; gap:30px; margin-bottom:12px; position:relative; z-index:1; scroll-margin-top:96px; }
+.sys-level{ display:grid; grid-template-columns:96px minmax(0,1fr); gap:40px; margin-bottom:clamp(28px,5vh,56px); position:relative; z-index:1; scroll-margin-top:96px; }
 .sys-depth-marker{ display:flex; flex-direction:column; align-items:center; padding-top:24px; position:relative; }
-.sys-depth-marker::after{ content:''; position:absolute; top:32px; right:-30px; width:30px; height:1px; background:var(--line); transition:background .3s ease; }
+.sys-depth-marker::after{ content:''; position:absolute; top:32px; right:-40px; width:40px; height:1px; background:var(--line); transition:background .3s ease; }
 .sys-level:hover .sys-depth-marker::after{ background:var(--gold); }
 .depth-number{ font-size:2.2rem; font-weight:800; color:rgba(239,232,216,.14); line-height:1; letter-spacing:-.03em; transition:all .4s cubic-bezier(.23,1,.32,1); }
 .depth-elevation{ font-size:.6rem; color:var(--muted); letter-spacing:.1em; margin-top:8px; font-variant-numeric:tabular-nums; }
 .sys-content-card{
   display:block; text-decoration:none !important; color:inherit !important;
-  padding:30px 36px; border:1px solid var(--line); background:var(--bg-2);
+  padding:30px 32px; border:1px solid var(--line); border-radius:10px; background:var(--bg-2);
   transition:all .4s cubic-bezier(.23,1,.32,1); position:relative; overflow:hidden;
 }
 .sys-content-card:hover{
-  background:var(--sys-hover); border-color:var(--gold); transform:translateX(8px);
+  background:var(--sys-hover); border-color:var(--gold); transform:translateY(-2px);
   box-shadow:0 12px 30px -10px rgba(223,181,106,.15);
 }
 .sys-content-card::before, .sys-content-card::after{
@@ -195,22 +176,17 @@ footer-label: "Field Notes"
 .sys-level.ground-zero .depth-number{ color:var(--gold); }
 
 @media (min-width:769px){
-  /* carril del cable a la IZQUIERDA + tarjetas anchas hacia la derecha */
+  /* carril del cable a la IZQUIERDA + láminas fluidas hacia la derecha */
   .lv-wrap{
     padding-left:clamp(150px,16vw,240px);
     padding-right:clamp(24px,4vw,72px);
   }
-  .sys-level{
-    min-height:42vh; align-items:center;
-    grid-template-columns:110px minmax(0,1fr); gap:44px;
-  }
-  .sys-content-card{ padding:40px 52px; }
-  .sys-title{ font-size:1.6rem; }
-  .sys-desc{ max-width:72ch; font-size:.85rem; }
-  .sys-access{ right:36px; }
-  .depth-number{ font-size:2.6rem; }
-  .bedrock{ margin-left:154px; max-width:760px; }
-  .sys-level.ground-zero{ align-items:start; padding-top:44px; }
+  .sys-level{ align-items:center; }
+  .sys-title{ font-size:1.45rem; }
+  .sys-desc{ max-width:65ch; }
+  /* bedrock alineado con el borde izquierdo de las láminas:
+     64 (shaft) + 96 (marcador) + 40 (gap) = 200px */
+  .bedrock{ margin-left:200px; max-width:720px; }
   .sys-depth-marker{ padding-top:0; padding-left:10px; }
   .sys-depth-marker::after{ top:50%; }
 }
@@ -230,9 +206,9 @@ footer-label: "Field Notes"
 .bedrock-note a{ color:var(--gold); text-decoration:none; border-bottom:1px solid rgba(223,181,106,.35); }
 .bedrock-note a:hover{ border-bottom-color:var(--gold); }
 
-/* toggle de sonido */
+/* toggle de sonido — abajo IZQUIERDA, en el carril del cable */
 #sysSoundBtn{
-  position:fixed; right:18px; bottom:18px; z-index:80;
+  position:fixed; left:18px; bottom:18px; z-index:80;
   font-family:var(--f-mono); font-size:.64rem; letter-spacing:.12em; text-transform:uppercase;
   padding:9px 14px; border:1px solid var(--line); border-radius:99px;
   background:var(--bg-2); color:var(--muted); cursor:pointer;
@@ -241,17 +217,13 @@ footer-label: "Field Notes"
 #sysSoundBtn:hover{ border-color:var(--gold); color:var(--gold); }
 #sysSoundBtn.on{ color:var(--gold); }
 
-/* hint de armado — NO desaparece hasta que el audio está activo de verdad */
-#armHint{
-  position:fixed; right:18px; bottom:58px; z-index:80;
-  font-size:.62rem; letter-spacing:.08em; color:var(--muted);
-  background:var(--bg-2); border:1px solid var(--line); border-radius:8px;
-  padding:7px 12px; transition:opacity .5s ease;
-  animation:hintPulse 2.4s ease-in-out infinite;
+/* aviso de sonido — línea estática del hero */
+.hero-sound-hint{
+  font-family:var(--f-mono); font-size:.64rem; letter-spacing:.1em;
+  color:var(--muted); margin-top:14px; transition:opacity .5s ease;
 }
-@keyframes hintPulse{ 0%,100%{opacity:.7} 50%{opacity:1} }
-#armHint b{ color:var(--gold); }
-#armHint.gone{ opacity:0; animation:none; }
+.hero-sound-hint b{ color:var(--gold); }
+.hero-sound-hint.gone{ opacity:0; }
 
 @media (max-width:768px){
   .cable-rail{ left:10px; }
@@ -266,7 +238,7 @@ footer-label: "Field Notes"
   .cable-node::before{ display:none; } /* etiquetas ocultas en móvil */
   .cable-car{ width:34px; padding:5px 0 6px; }
   .cable-car .car-floor{ font-size:.85rem; }
-  .bedrock{ margin-left:20px; }
+  .bedrock{ margin-left:40px; } /* alineado con las láminas en móvil */
 }
 </style>
 </head>
@@ -281,9 +253,6 @@ footer-label: "Field Notes"
 <!-- ============ HERO ============ -->
 <header class="hero" id="top">
   <p class="hero-eyebrow"><b>Field Notes</b> — Subterranean Profile · Welcome</p>
-  <p class="hero-handshake" aria-label="Hello, I am Jonathan Simon.">
-    <span id="hsText"></span><span class="hs-cursor" aria-hidden="true">_</span>
-  </p>
   <h1 class="hero-title" aria-label="Underground Exploration">
     <span class="line line-1">Underground</span>
     <span class="line line-2">Exploration.</span>
@@ -303,6 +272,7 @@ footer-label: "Field Notes"
     <a href="#levels">Descend ↓</a>
     <a href="#fin">System ↓</a>
   </div>
+  <p class="hero-sound-hint" id="soundHint">🔊 Click once anywhere to enable <b>sound</b> — elevator doors</p>
   <div class="scroll-cue">Scroll to descend ↓</div>
 </header>
 
@@ -372,7 +342,7 @@ footer-label: "Field Notes"
     </div>
   </div>
 
-  <!-- BEDROCK — donde el cable ancla -->
+  <!-- BEDROCK — alineado con las láminas -->
   <div class="bedrock" data-reveal>
     <p class="bedrock-tag" data-rv><b>—</b> Bedrock · −100.0m</p>
     <p class="bedrock-note" data-rv>
@@ -385,14 +355,11 @@ footer-label: "Field Notes"
 <!-- ============ FOOTER ============ -->
 {% include fieldnotes-footer.html %}
 
-<div id="armHint">🔊 click once to enable <b>sound</b></div>
-
 <script>
 /* ============================================================
-   EL CABLE v7.1 — hilo que se dibuja + cápsula que desciende
-   + handshake con sonido + TU doors.mp3 en cada dock
-   Audio: solo click/tecla/touch activan el sonido (regla de los
-   navegadores); el aviso persiste hasta que esté REALMENTE activo.
+   EL CABLE v7.2 — hilo que se dibuja + cápsula que desciende
+   + TU doors.mp3 en cada dock (fallback sintetizado)
+   (Los reveals data-rv y .fn-type los maneja fieldnotes.js)
    ============================================================ */
 (function(){
   "use strict";
@@ -425,11 +392,11 @@ footer-label: "Field Notes"
   window.addEventListener('resize', measure, { passive:true });
   if('ResizeObserver' in window) new ResizeObserver(measure).observe(shaft);
 
-  /* ---------- audio: handshake + TU doors.mp3 ---------- */
+  /* ---------- audio: TU doors.mp3 + fallback ---------- */
   let sndOn = true;
   try{ sndOn = localStorage.getItem('fn-sys-sound') !== 'off'; }catch(e){}
   let actx = null, doorsBuf = null, doorsTried = false;
-  const armHint = document.getElementById('armHint');
+  const soundHint = document.getElementById('soundHint');
 
   function ensureCtx(){
     if(!sndOn) return;
@@ -456,24 +423,16 @@ footer-label: "Field Notes"
   }
   /* el aviso SOLO se oculta cuando el contexto está corriendo de verdad */
   function updateHint(){
-    if(!armHint) return;
+    if(!soundHint) return;
     const running = actx && actx.state === 'running';
-    armHint.classList.toggle('gone', running);
+    soundHint.classList.toggle('gone', running);
   }
-  /* SOLO click / tecla / touch son gestos reales que desbloquean audio.
-     El scroll con rueda NO cuenta en los navegadores — por eso el aviso
-     insistía en el preview anterior. */
+  /* SOLO click / tecla / touch desbloquean el audio (regla de navegadores);
+     la rueda intenta armar pero no oculta el aviso */
   ['pointerdown','keydown','touchstart'].forEach(ev =>
     window.addEventListener(ev, ()=>{ ensureCtx(); loadDoors(); updateHint(); }, { passive:true })
   );
-  /* la rueda intenta armar (por si el navegador lo permite) pero no oculta el aviso */
   window.addEventListener('wheel', ()=>{ ensureCtx(); loadDoors(); }, { passive:true });
-
-  function ok(){
-    if(!sndOn || !actx) return false;
-    if(actx.state === 'suspended') actx.resume().catch(()=>{});
-    return actx.state === 'running';
-  }
 
   function playBuf(buf, vol){
     const src = actx.createBufferSource();
@@ -484,38 +443,6 @@ footer-label: "Field Notes"
     src.start(actx.currentTime);
   }
 
-  /* clic de tecla mecánica (handshake) */
-  function clack(kind){
-    if(!ok()) return;
-    const t = actx.currentTime, dur = 0.045;
-    const buf = actx.createBuffer(1, Math.ceil(actx.sampleRate*dur), actx.sampleRate);
-    const d = buf.getChannelData(0);
-    for(let i=0;i<d.length;i++){ const p=i/d.length; d[i]=(Math.random()*2-1)*Math.pow(1-p,3); }
-    const src = actx.createBufferSource(); src.buffer = buf;
-    const bp = actx.createBiquadFilter(); bp.type='bandpass'; bp.Q.value=.9;
-    bp.frequency.value = kind==='space' ? 900+Math.random()*200 : 2200+Math.random()*1200;
-    const g = actx.createGain();
-    g.gain.setValueAtTime(kind==='space' ? .24 : .15+Math.random()*.06, t);
-    g.gain.exponentialRampToValueAtTime(.0008, t+dur);
-    src.connect(bp); bp.connect(g); g.connect(actx.destination); src.start(t);
-    const o = actx.createOscillator(); o.type='triangle';
-    o.frequency.setValueAtTime(kind==='space'?120:170+Math.random()*50, t);
-    o.frequency.exponentialRampToValueAtTime(50, t+.05);
-    const g2 = actx.createGain(); g2.gain.setValueAtTime(.13, t);
-    g2.gain.exponentialRampToValueAtTime(.001, t+.06);
-    o.connect(g2); g2.connect(actx.destination); o.start(t); o.stop(t+.07);
-  }
-  function bell(){
-    if(!ok()) return;
-    const t = actx.currentTime;
-    [1567.98, 2093.00].forEach((f,i)=>{
-      const o = actx.createOscillator(); o.type='sine'; o.frequency.value = f*(1+i*.002);
-      const g = actx.createGain();
-      g.gain.setValueAtTime(.10/(i+1), t);
-      g.gain.exponentialRampToValueAtTime(.0008, t+.9);
-      o.connect(g); g.connect(actx.destination); o.start(t); o.stop(t+1);
-    });
-  }
   /* dock: TU doors.mp3; reintenta despertar el contexto; fallback sintetizado */
   function dockSound(attempt){
     if(!sndOn || !actx) return;
@@ -534,27 +461,6 @@ footer-label: "Field Notes"
     g.gain.setValueAtTime(.15, t);
     g.gain.exponentialRampToValueAtTime(.001, t+.14);
     o.connect(g); g.connect(actx.destination); o.start(t); o.stop(t+.15);
-  }
-
-  /* ---------- handshake: "Hello, I am Jonathan Simon." ---------- */
-  const hs = document.getElementById('hsText');
-  const HS_LINE = 'Hello, I am Jonathan Simon.';
-  if(hs){
-    if(REDUCE){ hs.textContent = HS_LINE; }
-    else{
-      let i = 0;
-      setTimeout(function tick(){
-        const ch = HS_LINE.charAt(i);
-        hs.textContent += ch;
-        clack(ch === ' ' ? 'space' : 'key');
-        i++;
-        if(i < HS_LINE.length){
-          setTimeout(tick, 42 + Math.random()*46 + (/[.,]/.test(ch) ? 140 : 0));
-        } else {
-          setTimeout(bell, 140);
-        }
-      }, 900);
-    }
   }
 
   /* ---------- bucle: cable + cápsula + dock ---------- */
