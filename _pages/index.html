@@ -184,7 +184,7 @@ footer-label: "Field Notes"
   .sys-level{ align-items:center; }
   .sys-title{ font-size:1.45rem; }
   .sys-desc{ max-width:65ch; }
-  /* bedrock = misma geometría que las láminas */
+  /* bedrock alineado con el borde izquierdo de las láminas */
   .bedrock{ margin-left:200px; }
   .sys-depth-marker{ padding-top:0; padding-left:10px; }
   .sys-depth-marker::after{ top:50%; }
@@ -193,7 +193,7 @@ footer-label: "Field Notes"
 .sys-level.floor-active .sys-depth-marker::after{ background:var(--gold); }
 .sys-level.floor-active .sys-content-card{ border-left:3px solid var(--gold); background:linear-gradient(to right, rgba(223,181,106,.06), transparent); }
 
-/* BEDROCK — idéntico a las láminas: mismo padding, borde, radio y ancho */
+/* BEDROCK — idéntico a las láminas */
 .bedrock{
   position:relative; margin:0 0 0 200px;
   padding:30px 32px; border:1px solid var(--line); border-radius:10px; background:var(--bg-2);
@@ -204,26 +204,29 @@ footer-label: "Field Notes"
 .bedrock-note a{ color:var(--gold); text-decoration:none; border-bottom:1px solid rgba(223,181,106,.35); }
 .bedrock-note a:hover{ border-bottom-color:var(--gold); }
 
-/* toggle de sonido — pequeño, círculo ♪, abajo-izquierda en el carril */
+/* toggle de sonido — ESTÁTICO en el hero, junto al aviso (no flota) */
+.hero-sound-row{ display:flex; align-items:center; gap:12px; margin-top:14px; flex-wrap:wrap; }
+.hero-sound-hint{
+  font-family:var(--f-mono); font-size:.64rem; letter-spacing:.1em;
+  color:var(--muted); transition:opacity .5s ease;
+}
+.hero-sound-hint b{ color:var(--gold); }
+.hero-sound-hint.gone{ opacity:0; }
 #sysSoundBtn{
-  position:fixed; left:14px; bottom:14px; z-index:80;
-  width:38px; height:38px; border-radius:50%;
+  flex:none; width:30px; height:30px; border-radius:50%;
   display:grid; place-items:center;
-  font-family:var(--f-mono); font-size:.9rem;
+  font-family:var(--f-mono); font-size:.8rem;
   border:1px solid var(--line);
   background:var(--bg-2); color:var(--muted); cursor:pointer;
   transition:border-color .25s, color .25s, transform .25s;
 }
-#sysSoundBtn:hover{ border-color:var(--gold); color:var(--gold); transform:scale(1.06); }
+#sysSoundBtn:hover{ border-color:var(--gold); color:var(--gold); transform:scale(1.08); }
 #sysSoundBtn.on{ color:var(--gold); border-color:rgba(223,181,106,.5); }
-
-/* aviso de sonido — línea estática del hero */
-.hero-sound-hint{
-  font-family:var(--f-mono); font-size:.64rem; letter-spacing:.1em;
-  color:var(--muted); margin-top:14px; transition:opacity .5s ease;
+/* cuando está OFF: raya tachada sobre el símbolo */
+#sysSoundBtn:not(.on){
+  text-decoration: line-through;
+  text-decoration-thickness: 2px;
 }
-.hero-sound-hint b{ color:var(--gold); }
-.hero-sound-hint.gone{ opacity:0; }
 
 @media (max-width:768px){
   .cable-rail{ left:10px; }
@@ -272,7 +275,10 @@ footer-label: "Field Notes"
     <a href="#levels">Descend ↓</a>
     <a href="#fin">System ↓</a>
   </div>
-  <p class="hero-sound-hint" id="soundHint">🔊 Click once anywhere to enable <b>sound</b> — elevator doors</p>
+  <div class="hero-sound-row">
+    <p class="hero-sound-hint" id="soundHint">🔊 Click once anywhere to enable <b>sound</b> — elevator doors</p>
+    <button id="sysSoundBtn" type="button" aria-pressed="true" title="Sound: on — click to mute">♪</button>
+  </div>
   <div class="scroll-cue">Scroll to descend ↓</div>
 </header>
 
@@ -357,8 +363,9 @@ footer-label: "Field Notes"
 
 <script>
 /* ============================================================
-   EL CABLE v7.3 — hilo que se dibuja + cápsula que desciende
+   EL CABLE v7.4 — hilo que se dibuja + cápsula que desciende
    + TU doors.mp3 (preload inmediato al cargar la página)
+   + toggle de sonido ESTÁTICO en el hero (nunca flota)
    (Los reveals data-rv y .fn-type los maneja fieldnotes.js)
    ============================================================ */
 (function(){
@@ -392,9 +399,7 @@ footer-label: "Field Notes"
   window.addEventListener('resize', measure, { passive:true });
   if('ResizeObserver' in window) new ResizeObserver(measure).observe(shaft);
 
-  /* ---------- audio: TU doors.mp3 con PRELOAD inmediato ----------
-     El fetch y el decode NO requieren gesto del usuario; solo el
-     "play". Así el sample está listo antes del primer dock. */
+  /* ---------- audio: TU doors.mp3 con PRELOAD inmediato ---------- */
   let sndOn = true;
   try{ sndOn = localStorage.getItem('fn-sys-sound') !== 'off'; }catch(e){}
   let actx = null, doorsBuf = null, doorsAttempts = 0;
@@ -425,14 +430,13 @@ footer-label: "Field Notes"
     if(!doorsBuf) setTimeout(loadDoors, 3000);  /* reintento acotado */
   }
 
-  /* el aviso SOLO se oculta cuando el contexto está corriendo de verdad */
+  /* el aviso se oculta cuando el audio corre O cuando lo apagaste tú */
   function updateHint(){
     if(!soundHint) return;
     const running = actx && actx.state === 'running';
-    soundHint.classList.toggle('gone', running);
+    soundHint.classList.toggle('gone', running || !sndOn);
   }
-  /* SOLO click / tecla / touch desbloquean el audio (regla de navegadores);
-     la rueda intenta armar pero no oculta el aviso */
+  /* SOLO click / tecla / touch desbloquean el audio (regla de navegadores) */
   ['pointerdown','keydown','touchstart'].forEach(ev =>
     window.addEventListener(ev, ()=>{ ensureCtx(); loadDoors(); updateHint(); }, { passive:true })
   );
@@ -455,7 +459,6 @@ footer-label: "Field Notes"
       if((attempt||0) < 5) setTimeout(()=>dockSound((attempt||0)+1), 120);
       return;
     }
-    updateHint();
     if(doorsBuf){ playBuf(doorsBuf, 0.20); return; }
     const t = actx.currentTime;
     const o = actx.createOscillator(); o.type='triangle';
@@ -522,11 +525,8 @@ footer-label: "Field Notes"
     levels[i].scrollIntoView({ behavior: REDUCE ? 'auto' : 'smooth', block:'center' });
   }));
 
-  /* ---------- toggle de sonido — círculo ♪ pequeño ---------- */
-  const sbtn = document.createElement('button');
-  sbtn.id = 'sysSoundBtn';
-  sbtn.type = 'button';
-  sbtn.setAttribute('aria-pressed', String(sndOn));
+  /* ---------- toggle de sonido — estático en el hero ---------- */
+  const sbtn = document.getElementById('sysSoundBtn');
   const paint = ()=>{
     sbtn.textContent = '♪';
     sbtn.classList.toggle('on', sndOn);
@@ -542,7 +542,6 @@ footer-label: "Field Notes"
     updateHint();
     paint();
   });
-  document.body.appendChild(sbtn);
 
   /* PRELOAD inmediato de doors.mp3 al cargar la página */
   ensureCtx();
