@@ -24,7 +24,21 @@ footer-label: "Mentorship"
 /* FIX aire entre 01 y 02: anula el espacio vertical que .section pone
    entre ambas secciones y fija uno normal (mismo ritmo que el sitio) */
 #mt-program{ margin-bottom:0 !important; padding-bottom:0 !important; }
-#mt-areas{ margin-top:clamp(44px,7vh,76px) !important; padding-top:0 !important; }
+#mt-areas{
+  margin-top:clamp(44px,7vh,76px) !important;
+  padding-top:0 !important;
+  margin-bottom:0 !important;   /* evita doble aire entre 02 → 03 */
+  padding-bottom:0 !important;
+}
+
+/* FIX aire en 03: neutraliza el ritmo de .section
+   y deja un aire contenido y controlado antes del footer */
+#mt-impact{
+  margin-top:clamp(44px,7vh,76px) !important;
+  padding-top:0 !important;
+  margin-bottom:0 !important;
+  padding-bottom:clamp(44px,7vh,76px) !important;
+}
 
 /* 01 · The Program */
 .mentor-card{ padding:30px 32px; border:1px solid var(--line); border-radius:10px; background:var(--bg-2); }
