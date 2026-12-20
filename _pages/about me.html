@@ -18,6 +18,17 @@ permalink: /about-me/
 /* ---- Ritmo vertical compacto (About) ---- */
 .section{ padding-top: clamp(40px, 6vh, 70px); padding-bottom: clamp(40px, 6vh, 70px); }
 #fn-about{ padding-top: clamp(16px, 3vh, 40px); }
+
+/* ---- Toggle de sonido de tecleo (solo intro del perfil) ---- */
+#typeSoundBtn{
+  position:fixed; right:18px; bottom:18px; z-index:80;
+  font-family:'JetBrains Mono',monospace; font-size:.64rem; letter-spacing:.12em; text-transform:uppercase;
+  padding:9px 14px; border:1px solid var(--line); border-radius:99px;
+  background:var(--bg-2); color:var(--muted); cursor:pointer;
+  transition:border-color .25s, color .25s;
+}
+#typeSoundBtn:hover{ border-color:var(--gold); color:var(--gold); }
+#typeSoundBtn.on{ color:var(--gold); }
 </style>
 <script defer src="https://cdn.jsdelivr.net/npm/animejs@3.2.2/lib/anime.min.js"></script>
 </head>
@@ -279,5 +290,120 @@ International tax law, domestic taxation, cross-border taxation, tax treaties an
 </footer>
 
 <script defer src="/assets/js/fieldnotes.js"></script>
+
+<script>
+/* ============================================================
+   SONIDO DE TECLEO — SOLO el "Hi, I'm Jonathan Simon P." (#fn-about)
+   No duplica el typing: un MutationObserver escucha cada letra que
+   fieldnotes.js escribe en ese <span> y dispara un clic sintetizado.
+   - Ding de campanita al completar la frase
+   - Toggle 🔊 discreto, recuerda preferencia en localStorage
+   - Respeta prefers-reduced-motion (sin sonido ni animación extra)
+   ============================================================ */
+(function(){
+  const REDUCE = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const target = document.querySelector('#fn-about .fn-type-text');
+  if(REDUCE || !target) return;
+
+  const FULL = target.getAttribute('data-type') || '';
+
+  /* ---------- audio: se arma con el primer gesto del usuario ---------- */
+  let actx = null;
+  let enabled = (localStorage.getItem('fn-type-sound') ?? 'on') === 'on';
+
+  function ensureCtx(){
+    if(!actx) actx = new (window.AudioContext || window.webkitAudioContext)();
+    if(actx.state === 'suspended') actx.resume().catch(()=>{});
+  }
+  /* pointerdown/keydown/touchstart cuentan como gesto; wheel se intenta igual (algunos navegadores lo permiten) */
+  ['pointerdown','keydown','touchstart','wheel'].forEach(ev =>
+    window.addEventListener(ev, ensureCtx, { passive:true })
+  );
+
+  /* ---------- sintetizador: clic de tecla mecánica ---------- */
+  function clack(kind){
+    if(!enabled || !actx || actx.state !== 'running') return;
+    const t = actx.currentTime, dur = 0.045;
+    /* ráfaga de ruido filtrada = el "click" */
+    const buf = actx.createBuffer(1, Math.ceil(actx.sampleRate*dur), actx.sampleRate);
+    const d = buf.getChannelData(0);
+    for(let i=0;i<d.length;i++){
+      const p = i/d.length;
+      d[i] = (Math.random()*2-1) * Math.pow(1-p, 3);
+    }
+    const src = actx.createBufferSource(); src.buffer = buf;
+    const bp  = actx.createBiquadFilter();
+    bp.type = 'bandpass';
+    bp.frequency.value = kind==='space' ? 900+Math.random()*200 : 2200+Math.random()*1200;
+    bp.Q.value = .9;
+    const g = actx.createGain();
+    g.gain.setValueAtTime(kind==='space' ? .24 : .15+Math.random()*.06, t);
+    g.gain.exponentialRampToValueAtTime(.0008, t+dur);
+    src.connect(bp); bp.connect(g); g.connect(actx.destination);
+    src.start(t);
+    /* golpe grave = el "thock" del mecanismo */
+    const osc = actx.createOscillator();
+    osc.type='triangle';
+    osc.frequency.setValueAtTime(kind==='space'?120:170+Math.random()*50, t);
+    osc.frequency.exponentialRampToValueAtTime(50, t+.05);
+    const g2 = actx.createGain();
+    g2.gain.setValueAtTime(.13, t);
+    g2.gain.exponentialRampToValueAtTime(.001, t+.06);
+    osc.connect(g2); g2.connect(actx.destination);
+    osc.start(t); osc.stop(t+.07);
+  }
+
+  /* ---------- campanita "ding" al completar ---------- */
+  function bell(){
+    if(!enabled || !actx || actx.state !== 'running') return;
+    const t = actx.currentTime;
+    [1567.98, 2093.00].forEach((f,i)=>{
+      const o = actx.createOscillator();
+      o.type='sine'; o.frequency.value = f*(1 + i*.002);
+      const g = actx.createGain();
+      g.gain.setValueAtTime(.10/(i+1), t);
+      g.gain.exponentialRampToValueAtTime(.0008, t+.9);
+      o.connect(g); g.connect(actx.destination);
+      o.start(t); o.stop(t+1);
+    });
+  }
+
+  /* ---------- escuchar CADA letra que escribe fieldnotes.js ---------- */
+  let lastLen = 0, bellDone = false;
+  new MutationObserver(()=>{
+    const len = target.textContent.length;
+    if(len > lastLen){
+      const ch = target.textContent.charAt(len-1);
+      clack(ch === ' ' ? 'space' : 'key');       /* sonido por carácter nuevo */
+    }
+    if(len === 0) bellDone = false;              /* si se reinicia el typing */
+    if(FULL && len >= FULL.length && !bellDone){
+      bellDone = true;
+      setTimeout(bell, 140);                     /* ¡ding! al terminar la frase */
+    }
+    lastLen = len;
+  }).observe(target, { childList:true, characterData:true, subtree:true });
+
+  /* ---------- toggle discreto ---------- */
+  const btn = document.createElement('button');
+  btn.id = 'typeSoundBtn';
+  btn.type = 'button';
+  btn.setAttribute('aria-pressed', String(enabled));
+  btn.title = 'Typewriter sound — Hi, I\'m Jonathan Simon P.';
+  const paint = ()=>{
+    btn.textContent = enabled ? '🔊 type sound' : '🔇 type sound';
+    btn.classList.toggle('on', enabled);
+    btn.setAttribute('aria-pressed', String(enabled));
+  };
+  paint();
+  btn.addEventListener('click', ()=>{
+    enabled = !enabled;
+    localStorage.setItem('fn-type-sound', enabled ? 'on' : 'off');
+    if(enabled) ensureCtx();
+    paint();
+  });
+  document.body.appendChild(btn);
+})();
+</script>
 </body>
 </html>
