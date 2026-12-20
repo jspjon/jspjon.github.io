@@ -136,8 +136,10 @@ footer-label: "Field Notes"
 
 /* =========================================
    SUBTERRANEAN SYSTEM — niveles
+   Layout anclado a la IZQUIERDA: carril del cable
+   + tarjetas fluidas que ocupan el resto del ancho
    ========================================= */
-.lv-wrap{ max-width:900px; margin:0 auto; padding: 0 clamp(16px,5vw,56px) clamp(60px,9vh,100px); }
+.lv-wrap{ max-width:1800px; margin:0; padding: 0 clamp(16px,4vw,56px) clamp(60px,9vh,100px); }
 .subterranean-system{ position:relative; }
 .sys-shaft{ display:flex; flex-direction:column; position:relative; padding-left:64px; }
 .sys-shaft::before{
@@ -193,9 +195,21 @@ footer-label: "Field Notes"
 .sys-level.ground-zero .depth-number{ color:var(--gold); }
 
 @media (min-width:769px){
-  /* carril propio para las etiquetas a la izquierda del cable */
-  .lv-wrap{ padding-left:clamp(130px,14vw,180px); }
-  .sys-level{ min-height:42vh; align-items:center; }
+  /* carril del cable a la IZQUIERDA + tarjetas anchas hacia la derecha */
+  .lv-wrap{
+    padding-left:clamp(150px,16vw,240px);
+    padding-right:clamp(24px,4vw,72px);
+  }
+  .sys-level{
+    min-height:42vh; align-items:center;
+    grid-template-columns:110px minmax(0,1fr); gap:44px;
+  }
+  .sys-content-card{ padding:40px 52px; }
+  .sys-title{ font-size:1.6rem; }
+  .sys-desc{ max-width:72ch; font-size:.85rem; }
+  .sys-access{ right:36px; }
+  .depth-number{ font-size:2.6rem; }
+  .bedrock{ margin-left:154px; max-width:760px; }
   .sys-level.ground-zero{ align-items:start; padding-top:44px; }
   .sys-depth-marker{ padding-top:0; padding-left:10px; }
   .sys-depth-marker::after{ top:50%; }
@@ -227,18 +241,19 @@ footer-label: "Field Notes"
 #sysSoundBtn:hover{ border-color:var(--gold); color:var(--gold); }
 #sysSoundBtn.on{ color:var(--gold); }
 
-/* hint de armado de audio */
+/* hint de armado — NO desaparece hasta que el audio está activo de verdad */
 #armHint{
   position:fixed; right:18px; bottom:58px; z-index:80;
   font-size:.62rem; letter-spacing:.08em; color:var(--muted);
   background:var(--bg-2); border:1px solid var(--line); border-radius:8px;
   padding:7px 12px; transition:opacity .5s ease;
+  animation:hintPulse 2.4s ease-in-out infinite;
 }
+@keyframes hintPulse{ 0%,100%{opacity:.7} 50%{opacity:1} }
 #armHint b{ color:var(--gold); }
-#armHint.gone{ opacity:0; }
+#armHint.gone{ opacity:0; animation:none; }
 
 @media (max-width:768px){
-  .lv-wrap{ padding-left:28px; }
   .cable-rail{ left:10px; }
   .sys-shaft{ padding-left:40px; }
   .sys-shaft::before{ display:none; }
@@ -370,13 +385,14 @@ footer-label: "Field Notes"
 <!-- ============ FOOTER ============ -->
 {% include fieldnotes-footer.html %}
 
-<div id="armHint">click once anywhere to <b>arm audio</b> 🔊</div>
+<div id="armHint">🔊 click once to enable <b>sound</b></div>
 
 <script>
 /* ============================================================
-   EL CABLE v7 — hilo que se dibuja + cápsula que desciende
+   EL CABLE v7.1 — hilo que se dibuja + cápsula que desciende
    + handshake con sonido + TU doors.mp3 en cada dock
-   (los reveals data-rv y .fn-type los maneja fieldnotes.js)
+   Audio: solo click/tecla/touch activan el sonido (regla de los
+   navegadores); el aviso persiste hasta que esté REALMENTE activo.
    ============================================================ */
 (function(){
   "use strict";
@@ -412,7 +428,7 @@ footer-label: "Field Notes"
   /* ---------- audio: handshake + TU doors.mp3 ---------- */
   let sndOn = true;
   try{ sndOn = localStorage.getItem('fn-sys-sound') !== 'off'; }catch(e){}
-  let actx = null, doorsBuf = null;
+  let actx = null, doorsBuf = null, doorsTried = false;
   const armHint = document.getElementById('armHint');
 
   function ensureCtx(){
@@ -424,18 +440,6 @@ footer-label: "Field Notes"
     }
     if(actx.state === 'suspended') actx.resume().catch(()=>{});
   }
-  function firstGesture(){
-    ensureCtx();
-    loadDoors();
-    if(armHint) armHint.classList.add('gone');
-  }
-  ['pointerdown','keydown','touchstart','wheel'].forEach(ev =>
-    window.addEventListener(ev, firstGesture, { passive:true })
-  );
-  function ok(){ return sndOn && actx && actx.state === 'running'; }
-
-  /* carga tu mp3 original (una sola vez, tras el primer gesto) */
-  let doorsTried = false;
   async function loadDoors(){
     if(doorsTried) return;
     doorsTried = true;
@@ -449,6 +453,26 @@ footer-label: "Field Notes"
         return;
       }catch(e){ /* siguiente ruta o fallback */ }
     }
+  }
+  /* el aviso SOLO se oculta cuando el contexto está corriendo de verdad */
+  function updateHint(){
+    if(!armHint) return;
+    const running = actx && actx.state === 'running';
+    armHint.classList.toggle('gone', running);
+  }
+  /* SOLO click / tecla / touch son gestos reales que desbloquean audio.
+     El scroll con rueda NO cuenta en los navegadores — por eso el aviso
+     insistía en el preview anterior. */
+  ['pointerdown','keydown','touchstart'].forEach(ev =>
+    window.addEventListener(ev, ()=>{ ensureCtx(); loadDoors(); updateHint(); }, { passive:true })
+  );
+  /* la rueda intenta armar (por si el navegador lo permite) pero no oculta el aviso */
+  window.addEventListener('wheel', ()=>{ ensureCtx(); loadDoors(); }, { passive:true });
+
+  function ok(){
+    if(!sndOn || !actx) return false;
+    if(actx.state === 'suspended') actx.resume().catch(()=>{});
+    return actx.state === 'running';
   }
 
   function playBuf(buf, vol){
@@ -492,9 +516,15 @@ footer-label: "Field Notes"
       o.connect(g); g.connect(actx.destination); o.start(t); o.stop(t+1);
     });
   }
-  /* dock: TU doors.mp3; si no cargó, tick sintetizado de respaldo */
-  function dockSound(){
-    if(!ok()) return;
+  /* dock: TU doors.mp3; reintenta despertar el contexto; fallback sintetizado */
+  function dockSound(attempt){
+    if(!sndOn || !actx) return;
+    if(actx.state !== 'running'){
+      actx.resume().catch(()=>{});
+      if((attempt||0) < 5) setTimeout(()=>dockSound((attempt||0)+1), 120);
+      return;
+    }
+    updateHint();
     if(doorsBuf){ playBuf(doorsBuf, 0.20); return; }
     const t = actx.currentTime;
     const o = actx.createOscillator(); o.type='triangle';
@@ -596,7 +626,8 @@ footer-label: "Field Notes"
   sbtn.addEventListener('click', ()=>{
     sndOn = !sndOn;
     try{ localStorage.setItem('fn-sys-sound', sndOn ? 'on' : 'off'); }catch(e){}
-    if(sndOn) ensureCtx();
+    if(sndOn){ ensureCtx(); loadDoors(); }
+    updateHint();
     paint();
   });
   document.body.appendChild(sbtn);
