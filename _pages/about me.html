@@ -299,7 +299,6 @@ International tax law, domestic taxation, cross-border taxation, tax treaties an
      solo el play) → replay por letra con pitch/gain aleatorio
      para que no suene a metralleta de sample idéntico
    - Fallback sintetizado si el mp3 no carga (la página nunca muda)
-   - Ding de campanita al completar la frase
    - Toggle 🔊 discreto, recuerda preferencia en localStorage
    - Respeta prefers-reduced-motion (sin sonido ni animación extra)
    ============================================================ */
@@ -307,8 +306,6 @@ International tax law, domestic taxation, cross-border taxation, tax treaties an
   const REDUCE = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const target = document.querySelector('#fn-about .fn-type-text');
   if(REDUCE || !target) return;
-
-  const FULL = target.getAttribute('data-type') || '';
 
   /* ---------- audio ---------- */
   let actx = null;
@@ -388,33 +385,13 @@ International tax law, domestic taxation, cross-border taxation, tax treaties an
     src.start(actx.currentTime);
   }
 
-  /* ---------- campanita "ding" al completar ---------- */
-  function bell(){
-    if(!enabled || !actx || actx.state !== 'running') return;
-    const t = actx.currentTime;
-    [1567.98, 2093.00].forEach((f,i)=>{
-      const o = actx.createOscillator();
-      o.type='sine'; o.frequency.value = f*(1 + i*.002);
-      const g = actx.createGain();
-      g.gain.setValueAtTime(.10/(i+1), t);
-      g.gain.exponentialRampToValueAtTime(.0008, t+.9);
-      o.connect(g); g.connect(actx.destination);
-      o.start(t); o.stop(t+1);
-    });
-  }
-
   /* ---------- escuchar CADA letra que escribe fieldnotes.js ---------- */
-  let lastLen = 0, bellDone = false;
+  let lastLen = 0;
   new MutationObserver(()=>{
     const len = target.textContent.length;
     if(len > lastLen){
       const ch = target.textContent.charAt(len-1);
       clack(ch === ' ' ? 'space' : 'key');       /* sonido por carácter nuevo */
-    }
-    if(len === 0) bellDone = false;              /* si se reinicia el typing */
-    if(FULL && len >= FULL.length && !bellDone){
-      bellDone = true;
-      setTimeout(bell, 140);                     /* ¡ding! al terminar la frase */
     }
     lastLen = len;
   }).observe(target, { childList:true, characterData:true, subtree:true });
