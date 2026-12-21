@@ -28,7 +28,11 @@
     document.querySelectorAll('.hero-title .line').forEach(split);
   }
 
-  /* máquina de escribir + cursor */
+  /* máquina de escribir + cursor
+     Ritmo lento y humano (los golpes deben ser audibles):
+     - base: 90–145 ms por carácter
+     - +40–70 ms extra tras un espacio
+     - +90–150 ms extra tras coma o punto  */
   function typeText(el, startDelay){
     var text = el.getAttribute('data-type') || '';
     var i = 0;
@@ -37,8 +41,12 @@
       (function tick(){
         if (i <= text.length){
           el.textContent = text.slice(0, i);
+          var prev = (i > 0) ? text.charAt(i - 1) : '';
           i++;
-          setTimeout(tick, 38 + Math.random() * 46);
+          var pause = 90 + Math.random() * 55;
+          if (prev === ' ')                pause += 40 + Math.random() * 30;
+          if (prev === ',' || prev === '.') pause += 90 + Math.random() * 60;
+          setTimeout(tick, pause);
         }
       })();
     }, startDelay || 0);
